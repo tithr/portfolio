@@ -11,7 +11,7 @@
     'lp.nav.status': 'progress',
     'lp.nav.off': 'beta on 12/12',
     'lp.hero.h': 'log what you eat with a photo<span>.</span>',
-    'lp.hero.p': 'nevy brings food, workouts and runs into the same day. Take a photo of the plate or type “two apples”, and the meal is in.',
+    'lp.hero.p': 'nevy brings food, workouts and runs into one app. Take a photo of the plate or type “two apples”, and the meal is in.',
     'lp.cta.off': 'beta list · 12/12',
     'lp.soon': 'from 12/12, nevy will be open to the beta list. A chance to test the app before everyone else.',
     'lp.hero.more': 'see how it works ↓',
