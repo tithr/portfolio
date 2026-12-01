@@ -29,7 +29,8 @@ h1, h2, p { margin-top: 0; }
 .skip:focus { top: 12px; }
 
 /* ============ vidro ============ */
-.lang-switch, .round-link, .orb, .nevy-grid > div {
+/* vidro só no que flutua sobre o conteúdo (barra, controles, orb do hero). cartões de conteúdo ficam opacos. */
+.lang-switch, .round-link, .orb {
   background-color: rgba(255,255,255,.05);
   background-image: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.05) 42%, rgba(255,255,255,.12));
   border: 1px solid rgba(255,255,255,.22);
@@ -48,7 +49,9 @@ h1, h2, p { margin-top: 0; }
   padding: 0 max(24px, calc((100% - 1180px) / 2));
   display: flex; align-items: center; gap: 36px;
   font-size: 13px; font-weight: 500; letter-spacing: -.01em;
-  background: rgba(7,9,14,.97);
+  background: rgba(7,9,14,.72);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(255,255,255,.1);
   transform: translateZ(0);
 }
@@ -141,7 +144,7 @@ h1 em {
 .nevy { padding: 110px 0 125px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .nevy-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; margin-top: 46px; align-items: start; }
 .nevy h2, .nevy-grid strong { color: var(--sky); }
-.nevy-grid > div { padding: 40px 36px 36px; }
+.nevy-grid > div { padding: 40px 36px 36px; background: #10151d; border: 1px solid rgba(255,255,255,.1); }
 .nevy-grid p { max-width: 400px; margin-bottom: 30px; color: #d2d2d7; font-size: 17px; letter-spacing: -.015em; line-height: 1.55; }
 .nevy-grid strong { font-weight: 600; }
 .nevy-sign { color: var(--muted); font-size: 13px; transition: color .2s; }
@@ -306,10 +309,12 @@ footer a { color: var(--ink); }
   .hero::before, .hero::after, .orb, h1 em, .project-art { animation: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .lang-switch, .round-link, .orb, .nevy-grid > div { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #121821; }
+  .lang-switch, .round-link, .orb { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #121821; }
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(7,9,14,.97); }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .lang-switch, .round-link, .orb, .nevy-grid > div { background-color: rgba(18,24,33,.88); }
+  .lang-switch, .round-link, .orb { background-color: rgba(18,24,33,.88); }
+  .nav { background: rgba(7,9,14,.97); }
 }
 
 
