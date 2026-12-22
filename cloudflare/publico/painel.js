@@ -4,7 +4,7 @@
   const nf = new Intl.NumberFormat('pt-BR'), pct = (a, b) => (b ? nf.format(Math.round(a / b * 1000) / 10) + '%' : '0%');
   const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, '0')).join('');
   const code = (/^#criar=([0-9a-f]{64})$/.exec(location.hash) || [])[1];
-  if (code) history.replaceState(null, '', '/painel');
+  if (code) history.replaceState(null, '', '/metricspanel');
   let days = 30, rows = [];
 
   async function derive(pass, salt) {

@@ -24,7 +24,7 @@ write('lp-lista.js', read('lp-lista.js').replace(/var ENDPOINT = '[^']*'/, "var 
 write('site.js', read('site.js').replace('page: window.location.pathname', "page: 'nevy' + window.location.pathname"));
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
 for (const d of ['img/nevy', 'img/og']) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true, filter: (s) => !/\.(jpg|webp)$/.test(s) || (/nevy/.test(s.slice(root.length)) && !/nevy-case/.test(s)) });
-for (const f of fs.readdirSync(path.join(root, 'cloudflare/publico'))) write(f, read('cloudflare/publico/' + f)); // painel do dono (/painel)
+for (const f of fs.readdirSync(path.join(root, 'cloudflare/publico'))) write(f, read('cloudflare/publico/' + f)); // painel do dono (/metricspanel)
 fs.copyFileSync(path.join(root, 'cloudflare/icon.png'), path.join(out, 'icon.png'));
 // cabeçalhos de segurança: só o próprio site roda código aqui, e ninguém embute a página em outra
 write('_headers', `/*
@@ -36,5 +36,6 @@ write('_headers', `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 `);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /painel\nSitemap: ${SITE}/sitemap.xml\n`);
+write('_redirects', '/painel /metricspanel 301\n'); // endereço antigo do painel
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /metricspanel\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);
