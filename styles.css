@@ -523,3 +523,7 @@ a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
 .legal p, .legal li { color: #d2d2d7; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; } .legal ul { padding-left: 20px; } .legal li { margin: 6px 0; } .legal a { color: #9dbcff; }
 .legal-en, html[lang="en"] .legal-pt { display: none; } html[lang="en"] .legal-en { display: block; }
 @media (max-width: 650px) { .lp-form-row { flex-direction: column; } }
+
+.footer-note a { text-decoration: underline; text-underline-offset: 2px; }
+.legal-site { margin: 36px 0 0; padding: 4px 24px 18px; border: 1px solid var(--line); background: #0b0e14; scroll-margin-top: 90px; }
+.legal-site h2 { margin-top: 22px; }

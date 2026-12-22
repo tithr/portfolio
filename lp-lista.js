@@ -19,7 +19,7 @@
     }
     btn.disabled = true; tell(say('form.sending', 'enviando…'));
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, lang: document.documentElement.lang, site: form.site.value }) })
-      .then(function (r) { if (!r.ok) throw 0; form.reset(); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.')); })
+      .then(function (r) { if (!r.ok) throw 0; form.reset(); if (window.nevyMark) window.nevyMark('inscreveu'); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.')); })
       .catch(function () { tell(say('form.fail', 'não deu para salvar agora. Tente de novo daqui a pouco.'), true); })
       .then(function () { btn.disabled = false; });
   });

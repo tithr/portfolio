@@ -8,7 +8,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, s) 
 const page = (s) => s
   .replaceAll(`${OLD}/nevy-privacidade`, `${SITE}/privacidade`).replaceAll(`${OLD}/nevy-termos`, `${SITE}/termos`)
   .replaceAll(`${OLD}/nevy"`, `${SITE}/"`).replaceAll(`${OLD}/nevy#`, `${SITE}/#`).replaceAll(`${OLD}/img/`, `${SITE}/img/`)
-  .replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
+  .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
   .replaceAll('href="nevy-case"', `href="${OLD}/nevy-case"`).replaceAll('href="nevy"', 'href="/"')
   .replaceAll('<link rel="icon" type="image/svg+xml" href="favicon.svg" />', '<link rel="icon" type="image/png" href="/icon.png" />\n    <link rel="apple-touch-icon" href="/icon.png" />')
   .replace(/(href|src|data-share)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
@@ -19,7 +19,7 @@ write('404.html', page(read('nevy-termos.html'))
   .replace(/<article class="legal wrap">[\s\S]*<\/article>/, '<article class="legal wrap"><h1 data-i18n="e404.h">página não encontrada</h1><p><a href="/" data-i18n="e404.a">voltar para o início</a></p></article>')
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />')
   .replace(/<title[^>]*>[^<]*/, '<title data-i18n="e404.t">nevy · página não encontrada'));
-for (const f of ['i18n.js', 'lenis.min.js', 'lp-mesh.js', 'lp-natal.js', 'styles.css']) write(f, read(f));
+for (const f of ['i18n.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-natal.js', 'styles.css']) write(f, read(f));
 write('lp-lista.js', read('lp-lista.js').replace(/var ENDPOINT = '[^']*'/, "var ENDPOINT = '/api/lista'"));
 write('site.js', read('site.js').replace('page: window.location.pathname', "page: 'nevy' + window.location.pathname"));
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });

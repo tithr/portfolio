@@ -4,3 +4,11 @@ CREATE TABLE IF NOT EXISTS beta_list (
   consent_text TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
+
+CREATE TABLE IF NOT EXISTS visitas (
+  id TEXT PRIMARY KEY, dia TEXT NOT NULL, hora INTEGER NOT NULL, pagina TEXT, site TEXT, origem TEXT,
+  utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, pais TEXT, estado TEXT, aparelho TEXT, navegador TEXT, versao_ios TEXT,
+  idioma TEXT, largura INTEGER, carregou_ms INTEGER,
+  segundos INTEGER NOT NULL DEFAULT 0, rolagem INTEGER NOT NULL DEFAULT 0, secoes TEXT NOT NULL DEFAULT '', acoes TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS visitas_dia ON visitas (dia);

@@ -1,5 +1,12 @@
 (() => {
   const EN = {
+    'lp.data.note': 'no cookies. We measure visits anonymously.',
+    'lp.data.more': 'what we measure',
+    'site.h': 'about this website',
+    'site.p1': 'The rest of this page is about the app. This website is simpler:',
+    'site.l1': '<b>visits:</b> we measure where the visit came from, the state, the type of device and browser, the language, time on the page, sections seen and buttons tapped. We do not store IP or city, do not use cookies and do not link the visit to your email. We keep this for 12 months.',
+    'site.l2': '<b>beta list:</b> we keep your email, language, the date and the text you agreed to, only to talk about the beta. To leave the list, write to the contact below.',
+    'site.l3': '<b>where it lives:</b> on Cloudflare, which hosts the site and may process data outside Brazil. A simple visit count also goes through Google.',
     'e404.h': 'page not found', 'e404.a': 'back to the start', 'e404.t': 'nevy · page not found',
     'lp.cta': 'join the beta list',
     'form.label': 'your email',
