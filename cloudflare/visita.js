@@ -36,5 +36,9 @@ export async function visita(request, env) {
   return 200;
 }
 
-// guarda as visitas por 12 meses
-export const limpar = (env) => env.DB.prepare("DELETE FROM visitas WHERE dia < date('now', '-12 months')").run();
+// guarda as visitas por 12 meses e o que está na lixeira do painel por 30 dias
+export const limpar = (env) => env.DB.batch([
+  "DELETE FROM visitas WHERE dia < date('now', '-12 months')",
+  "DELETE FROM visitas_lixeira WHERE dia < date('now', '-12 months') OR lote IN (SELECT id FROM lixeira WHERE quando < datetime('now', '-30 days'))",
+  "DELETE FROM lixeira WHERE quando < datetime('now', '-30 days')"
+].map((s) => env.DB.prepare(s)));
