@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#07090e" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/nevy/03-hoje.webp" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=57" />
+    <link rel="stylesheet" href="styles.css?v=58" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"nevy","operatingSystem":"iOS, iPadOS","applicationCategory":"HealthApplication","inLanguage":"pt-BR","description":"App de iPhone e iPad para registrar comida, treino e corrida com poucos toques. Em desenvolvimento.","author":{"@type":"Person","name":"Tiago Rosario","url":"https://tithr.github.io/portfolio/"}}</script>
   </head>
   <body class="case-page lp">
@@ -34,7 +34,7 @@
         <a href="#privacidade" data-i18n="lp.nav.privacy">privacidade</a>
         <a href="#andamento" data-i18n="lp.nav.status">andamento</a>
       </nav>
-      <span class="status lp-off" aria-disabled="true" data-i18n="lp.nav.off">lista beta · 12/01</span>
+      <a class="status lp-off" href="#avisar" data-i18n="lp.nav.off">lista beta · 12/01</a>
     </header>
     <div class="lang-switch" role="group" aria-label="idioma" data-i18n-attr="aria-label:aria.lang"><button type="button" data-lang="pt" aria-pressed="true">por</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">en</button></div>
 
@@ -45,13 +45,13 @@
           <h1 data-i18n="lp.hero.h">registre o que você come com uma foto<span>.</span></h1>
           <p class="case-lead" data-i18n="lp.hero.p">o nevy junta comida, treino e corrida num app só. Fotografe o prato ou escreva “duas maçãs”, e a refeição entra.</p>
           <div class="lp-cta">
-            <button class="lp-btn" type="button" disabled data-i18n="lp.cta.off">lista beta · 12/01</button>
+            <a class="lp-btn" href="#avisar" data-i18n="lp.cta">entrar na lista beta</a>
             <a class="lp-link" href="#como" data-i18n="lp.hero.more">ver como funciona ↓</a>
           </div>
           <p class="lp-soon" data-i18n="lp.soon">a partir do dia 12/01, o nevy estará disponível para a lista beta. Uma chance de testar o app antes de todo mundo.</p>
           <ul class="lp-trust">
             <li data-i18n="lp.trust1">sem anúncios</li>
-            <li data-i18n="lp.trust2">registros no seu aparelho</li>
+            <li data-i18n="lp.trust2">sem venda de dados</li>
             <li data-i18n="lp.trust3">feito em português</li>
           </ul>
         </div>
@@ -140,14 +140,18 @@
           <li><b data-i18n="lp.f4.h">números com origem</b><span data-i18n="lp.f4.p">toda caloria mostra de onde veio: estimativa do nevy ou valor informado por você.</span></li>
           <li><b data-i18n="lp.f5.h">histórico em calendário</b><span data-i18n="lp.f5.p">cada dia com a comida, o treino e a corrida no mesmo lugar.</span></li>
           <li><b data-i18n="lp.f6.h">para compartilhar</b><span data-i18n="lp.f6.p">gere uma imagem do seu dia, treino ou corrida e mande para quem quiser.</span></li>
+          <li><b data-i18n="lp.f7.h">Apple Watch</b><span data-i18n="lp.f7.p">veja o seu dia e comece o treino ou a corrida pelo relógio.</span></li>
+          <li><b data-i18n="lp.f8.h">widgets e Siri</b><span data-i18n="lp.f8.p">acompanhe o dia pela tela de início e registre a refeição falando.</span></li>
+          <li><b data-i18n="lp.f9.h">resumo da semana</b><span data-i18n="lp.f9.p">os últimos sete dias em números, sem julgamento.</span></li>
         </ul>
       </section>
 
       <section class="lp-section lp-split wrap" id="privacidade">
         <div class="lp-split-copy">
           <p class="eyebrow" data-i18n="lp.priv.e">privacidade</p>
-          <h2 data-i18n="lp.priv.h">seus registros ficam com você.</h2>
-          <p data-i18n="lp.priv.p">refeições, treinos, corridas e peso ficam guardados no seu aparelho. O nevy não tem anúncios nem rastreamento e não vende dados. Os termos de uso e a política de privacidade ficam dentro do app, em linguagem comum, e você apaga a conta e tudo o que ela guardou com um toque.</p>
+          <h2 data-i18n="lp.priv.h">você decide o que sai do aparelho.</h2>
+          <p data-i18n="lp.priv.p">para reconhecer um prato, a foto é enviada a uma inteligência artificial, sem seu nome nem e-mail e só com a sua permissão. Treinos, corridas e peso ficam no seu iPhone. A análise de uso é opcional, e o nevy não tem anúncios, não vende dados e não segue você em outros apps.</p>
+          <p class="lp-legal"><a href="nevy-privacidade" data-i18n="legal.npriv">política de privacidade</a><a href="nevy-termos" data-i18n="legal.nterms">termos de uso</a></p>
         </div>
         <ul class="lp-feats lp-feats-col">
           <li><b data-i18n="lp.p1.h">sem anúncios</b><span data-i18n="lp.p1.p">nada de propaganda dentro do app.</span></li>
@@ -175,6 +179,16 @@
         <p class="eyebrow" data-i18n="lp.end.e">lista beta</p>
         <p class="lp-big" data-i18n="lp.end.cta">beta em 12/01<span>.</span></p>
         <p class="lp-note" data-i18n="lp.end.note">a partir do dia 12/01, o nevy estará disponível para a lista beta. Uma chance de testar o app antes de todo mundo.</p>
+        <form class="lp-form" id="lista" novalidate>
+          <label for="lista-email" data-i18n="form.label">seu e-mail</label>
+          <div class="lp-form-row">
+            <input id="lista-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="voce@exemplo.com" data-i18n-attr="placeholder:form.ph" />
+            <button class="lp-btn" type="submit" data-i18n="lp.cta">entrar na lista beta</button>
+          </div>
+          <input class="lp-hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="lp-check"><input type="checkbox" name="consent" required /><span data-i18n="form.consent">tenho 18 anos ou mais e aceito receber e-mails sobre a beta do nevy. Posso sair da lista quando quiser.</span></label>
+          <p class="lp-form-msg" role="status" aria-live="polite"></p>
+        </form>
         <a class="case-more" href="nevy-case" data-i18n="lp.end.case">como o nevy foi desenhado e programado: <b>ver o case</b> →</a>
         <button class="share" type="button" data-share-toggle aria-expanded="false" aria-controls="share-picker"><span data-i18n="share.btn">compartilhar no story</span></button>
         <div class="share-picker" id="share-picker" hidden>
@@ -198,14 +212,17 @@
     <footer class="wrap">
       <span>© 2026 tithr, Tiago Rosario</span>
       <span data-i18n="footer.made">feito em minúsculas</span>
+      <a href="nevy-privacidade" data-i18n="footer.npriv">privacidade</a>
+      <a href="nevy-termos" data-i18n="footer.nterms">termos</a>
       <a href="mailto:tiagorosario345@gmail.com?subject=nevy" data-i18n="footer.contact">contato</a>
       <a href="https://github.com/tithr" target="_blank" rel="noreferrer">github ↗</a>
       <span class="footer-note" data-i18n="footer.privacy">sem cookies. As visitas são contadas de forma anônima.</span>
     </footer>
-    <script src="i18n.js?v=21" defer></script>
+    <script src="i18n.js?v=22" defer></script>
     <script src="lenis.min.js" defer></script>
     <script src="lp-mesh.js?v=2" defer></script>
     <script src="lp-natal.js?v=1" defer></script>
+    <script src="lp-lista.js?v=1" defer></script>
     <script src="site.js?v=3" defer></script>
   </body>
 </html>
