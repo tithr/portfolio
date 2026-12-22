@@ -529,3 +529,5 @@ a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
 .legal-site h2 { margin-top: 22px; }
 
 .lp-robo:not(:empty) { margin-top: 16px; }
+
+.lp .lp-one { --pw: 290px; width: min(290px, 74%); margin: 0 auto; }

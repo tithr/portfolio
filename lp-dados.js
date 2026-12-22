@@ -1,11 +1,13 @@
 /* medição anônima da landing do nevy: de onde a visita veio, tipo de aparelho e o que foi visto. Sem cookies e sem nada
-   gravado no navegador: o número da visita é sorteado a cada abertura. Quem liga o "não rastrear" (GPC) fica de fora. */
+   gravado no navegador: o número da visita é sorteado a cada abertura. Quem recusa na página de
+   privacidade, ou liga o "não rastrear" do navegador (GPC), fica de fora. */
 (function () {
   if (navigator.globalPrivacyControl || navigator.webdriver || !navigator.sendBeacon) return;
+  try { if (localStorage.getItem('tr-sem-medicao')) return; } catch (e) {}
   if (!/(^|\.)(tithr\.github\.io|workers\.dev)$/.test(location.hostname)) return;
   var URL_ = /workers\.dev$/.test(location.hostname) ? '/api/visita' : 'https://nevy.tithr.workers.dev/api/visita';
   var id = ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, function (c) { return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
-  var send = function (o) { o.id = id; navigator.sendBeacon(URL_, JSON.stringify(o)); };
+  var send = function (o) { if (window.nevyParar) return; o.id = id; navigator.sendBeacon(URL_, JSON.stringify(o)); };
   var q = new URLSearchParams(location.search), ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   if (ref === location.hostname) ref = 'interno';
@@ -33,7 +35,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a, button'); if (!a) return;
     var h = a.getAttribute('href') || '';
-    add(acts, a.dataset.lang ? 'idioma-' + a.dataset.lang : a.dataset.share ? 'story' : a.hasAttribute('data-share-toggle') ? 'compartilhar' : h === '#avisar' ? 'botao-lista' : h === '#como' ? 'como-funciona' : /nevy-case/.test(h) ? 'case' : /privacidade$/.test(h) ? 'privacidade' : /termos$/.test(h) ? 'termos' : /^mailto/.test(h) ? 'contato' : /github\.com/.test(h) ? 'github' : '');
+    add(acts, a.dataset.lang ? 'idioma-' + a.dataset.lang : 'share' in a.dataset ? 'story' : a.hasAttribute('data-share-toggle') ? 'compartilhar' : h === '#avisar' ? 'botao-lista' : h === '#como' ? 'como-funciona' : /nevy-case/.test(h) ? 'case' : /privacidade$/.test(h) ? 'privacidade' : /termos$/.test(h) ? 'termos' : /^mailto/.test(h) ? 'contato' : /github\.com/.test(h) ? 'github' : '');
   }, true);
   document.addEventListener('focusin', function (e) { if (e.target.id === 'lista-email') add(acts, 'form-comecou'); });
 

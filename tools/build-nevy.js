@@ -11,7 +11,7 @@ const page = (s) => s
   .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
   .replaceAll('href="nevy-case"', `href="${OLD}/nevy-case"`).replaceAll('href="nevy"', 'href="/"')
   .replaceAll('<link rel="icon" type="image/svg+xml" href="favicon.svg" />', '<link rel="icon" type="image/png" href="/icon.png" />\n    <link rel="apple-touch-icon" href="/icon.png" />')
-  .replace(/(href|src|data-share)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
+  .replace(/(href|src)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
 write('index.html', page(read('nevy.html')));
 write('privacidade.html', page(read('nevy-privacidade.html')));
 write('termos.html', page(read('nevy-termos.html')));
@@ -19,11 +19,12 @@ write('404.html', page(read('nevy-termos.html'))
   .replace(/<article class="legal wrap">[\s\S]*<\/article>/, '<article class="legal wrap"><h1 data-i18n="e404.h">página não encontrada</h1><p><a href="/" data-i18n="e404.a">voltar para o início</a></p></article>')
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />')
   .replace(/<title[^>]*>[^<]*/, '<title data-i18n="e404.t">nevy · página não encontrada'));
-for (const f of ['i18n.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-natal.js', 'styles.css']) write(f, read(f));
+for (const f of ['i18n.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-natal.js', 'lp-story.js', 'styles.css']) write(f, read(f));
 write('lp-lista.js', read('lp-lista.js').replace(/var ENDPOINT = '[^']*'/, "var ENDPOINT = '/api/lista'"));
 write('site.js', read('site.js').replace('page: window.location.pathname', "page: 'nevy' + window.location.pathname"));
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
-for (const d of ['img/nevy', 'img/story', 'img/og']) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true, filter: (s) => !/\.(jpg|webp)$/.test(s) || (/nevy/.test(s.slice(root.length)) && !/nevy-case/.test(s)) });
+for (const d of ['img/nevy', 'img/og']) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true, filter: (s) => !/\.(jpg|webp)$/.test(s) || (/nevy/.test(s.slice(root.length)) && !/nevy-case/.test(s)) });
+for (const f of fs.readdirSync(path.join(root, 'cloudflare/publico'))) write(f, read('cloudflare/publico/' + f)); // painel do dono (/painel)
 fs.copyFileSync(path.join(root, 'cloudflare/icon.png'), path.join(out, 'icon.png'));
 // cabeçalhos de segurança: só o próprio site roda código aqui, e ninguém embute a página em outra
 write('_headers', `/*
@@ -35,5 +36,5 @@ write('_headers', `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 `);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /painel\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);

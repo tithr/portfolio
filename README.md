@@ -10,7 +10,7 @@ Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages em https:/
 - `i18n.js`: textos em inglês.
 - `fonts/manrope.woff2`: fonte hospedada aqui, sem Google Fonts (licença em `fonts/OFL.txt`).
 - `img/og/`: imagens de 1200 × 630 que aparecem ao compartilhar os links.
-- `img/story/`: prints 1080 × 1920 do início de cada página, usados pelo botão "compartilhar no story". Para refazer depois de mudar o site: `node tools/make-story.js`.
+- `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página (textos, prints, idioma e Natal).
 - `sitemap.xml`: para enviar ao Google Search Console.
 
 ## regras

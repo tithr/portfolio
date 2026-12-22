@@ -2,6 +2,7 @@
 // Guarda e-mail, idioma, texto aceito e data. O IP serve só para limitar envios e não é gravado.
 import { confirmation } from './email.js';
 import { visita, limpar } from './visita.js';
+import { painel } from './painel.js';
 
 const ORIGINS = ['https://tithr.github.io'];
 const CONSENT = 'v1: tenho 18 anos ou mais e aceito receber e-mails sobre a beta do nevy. Posso sair da lista quando quiser.';
@@ -26,6 +27,7 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/painel/')) { try { return await painel(request, env, url, who(request)); } catch (e) { console.error('painel', e.message); return new Response('{"ok":false}', { status: 500 }); } }
     if (url.pathname !== '/api/lista' && url.pathname !== '/api/visita') return env.ASSETS.fetch(request);
 
     const origin = request.headers.get('Origin') || '';

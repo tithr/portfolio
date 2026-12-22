@@ -37,17 +37,19 @@
       if (btn.getAttribute('aria-busy') === 'true') return;
       btn.setAttribute('aria-busy', 'true');
       tell('');
-      const url = btn.dataset.shareUrl;
+      const id = btn.dataset.share;
+      const url = (document.querySelector('link[rel="canonical"]')?.href || location.href.split('#')[0]) + (id ? '#' + id : '');
+      const name = document.body.classList.contains('lp') ? 'nevy' : 'tiago-rosario';
       try {
-        const blob = await (await fetch(btn.dataset.share)).blob();
-        const file = new File([blob], 'tiago-rosario.jpg', { type: 'image/jpeg' });
+        const blob = await window.nevyStory(id);
+        const file = new File([blob], name + '.jpg', { type: 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'Tiago Rosario', text: url });
+          await navigator.share({ files: [file], title: name === 'nevy' ? 'nevy' : 'Tiago Rosario', text: url });
           tell(say('share.shared', 'compartilhado.'));
         } else {
           const link = document.createElement('a');
           link.href = URL.createObjectURL(blob);
-          link.download = 'tiago-rosario.jpg';
+          link.download = name + '.jpg';
           document.body.appendChild(link);
           link.click();
           link.remove();
@@ -64,9 +66,18 @@
     });
   });
 
+  // recusar a medição de visitas: a escolha fica só neste navegador e vale para as duas contagens
+  document.querySelectorAll('[data-medicao]').forEach((b) => {
+    const off = () => { try { return !!localStorage.getItem('tr-sem-medicao'); } catch (e) { return false; } };
+    const paint = () => { b.textContent = off() ? say('site.on', 'voltar a permitir a medição') : say('site.off', 'não medir minhas visitas'); };
+    b.addEventListener('click', () => { try { if (off()) localStorage.removeItem('tr-sem-medicao'); else localStorage.setItem('tr-sem-medicao', '1'); } catch (e) {} window.nevyParar = off(); paint(); });
+    document.querySelectorAll('[data-lang]').forEach((l) => l.addEventListener('click', () => setTimeout(paint, 0)));
+    paint();
+  });
+
   // uma contagem anônima por visita, sem cookies, em qualquer página em que a pessoa chegar
   try {
-    if (!sessionStorage.getItem('tr-visit-notified')) {
+    if (!sessionStorage.getItem('tr-visit-notified') && !navigator.globalPrivacyControl && !localStorage.getItem('tr-sem-medicao')) {
       const visit = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
       const query = new URLSearchParams({ visit, page: window.location.pathname });
       const beacon = new Image();

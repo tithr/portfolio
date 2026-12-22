@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#07090e" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/nevy/16-hoje.webp" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=60" />
+    <link rel="stylesheet" href="styles.css?v=61" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"nevy","operatingSystem":"iOS, iPadOS","applicationCategory":"HealthApplication","inLanguage":"pt-BR","description":"App de iPhone e iPad para registrar comida, treino e corrida com poucos toques. Em desenvolvimento.","author":{"@type":"Person","name":"Tiago Rosario","url":"https://tithr.github.io/portfolio/"}}</script>
   </head>
   <body class="case-page lp">
@@ -130,6 +130,15 @@
         </div>
       </section>
 
+      <section class="lp-section lp-split wrap" id="watch">
+        <div class="lp-split-copy">
+          <p class="eyebrow" data-i18n="lp.watch.e">Apple Watch</p>
+          <h2 data-i18n="lp.watch.h">seu dia no pulso.</h2>
+          <p data-i18n="lp.watch.p">veja calorias, proteína e água do dia sem pegar o iPhone, some um copo de água com um toque e comece a corrida, a caminhada ou o treino pelo relógio.</p>
+        </div>
+        <figure class="phone lp-one"><div class="phone-screen"><img data-i18n-attr="alt:alt.watch" src="img/nevy/22-watch.webp" alt="tela do nevy que apresenta o app no Apple Watch, com corrida, caminhada e academia." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
+      </section>
+
       <section class="lp-section wrap" id="dia">
         <p class="eyebrow" data-i18n="lp.feat.e">no dia a dia</p>
         <h2 data-i18n="lp.feat.h">pensado para não atrapalhar.</h2>
@@ -140,7 +149,7 @@
           <li><b data-i18n="lp.f4.h">números com origem</b><span data-i18n="lp.f4.p">toda caloria mostra de onde veio: estimativa do nevy ou valor informado por você.</span></li>
           <li><b data-i18n="lp.f5.h">histórico em calendário</b><span data-i18n="lp.f5.p">cada dia com a comida, o treino e a corrida no mesmo lugar.</span></li>
           <li><b data-i18n="lp.f6.h">para compartilhar</b><span data-i18n="lp.f6.p">gere uma imagem do seu dia, treino ou corrida e mande para quem quiser.</span></li>
-          <li><b data-i18n="lp.f7.h">Apple Watch</b><span data-i18n="lp.f7.p">veja o seu dia e comece o treino ou a corrida pelo relógio.</span></li>
+          <li><b data-i18n="lp.f7.h">comida brasileira</b><span data-i18n="lp.f7.p">arroz, feijão, pf e marmita: os valores vêm de tabelas brasileiras de alimentos.</span></li>
           <li><b data-i18n="lp.f8.h">widgets e Siri</b><span data-i18n="lp.f8.p">acompanhe o dia pela tela de início e registre a refeição falando.</span></li>
           <li><b data-i18n="lp.f9.h">resumo da semana</b><span data-i18n="lp.f9.p">os últimos sete dias em números, sem julgamento.</span></li>
         </ul>
@@ -194,16 +203,17 @@
         <div class="share-picker" id="share-picker" hidden>
           <p data-i18n="share.pick">escolha o que mostrar no story</p>
           <ul>
-          <li><button type="button" data-share="img/story/nevy.jpg" data-share-url="https://tithr.github.io/portfolio/nevy"><span data-i18n="share.s.top">início da página</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-como.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#como"><span data-i18n="share.s.como">como funciona</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-treino.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#treino"><span data-i18n="share.s.treino">treino e corrida</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-corrida.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#corrida"><span data-i18n="share.s.corrida">corrida</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-metas.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#metas"><span data-i18n="share.s.metas">metas</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-ipad.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#ipad"><span data-i18n="share.s.ipad">nevy no iPad</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-dia.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#dia"><span data-i18n="share.s.dia">no dia a dia</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-privacidade.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#privacidade"><span data-i18n="share.s.priv">privacidade</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-andamento.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#andamento"><span data-i18n="share.s.status">andamento</span></button></li>
-          <li><button type="button" data-share="img/story/nevy-avisar.jpg" data-share-url="https://tithr.github.io/portfolio/nevy#avisar"><span data-i18n="share.s.beta">beta em 12/01</span></button></li>
+          <li><button type="button" data-share=""><span data-i18n="share.s.top">início da página</span></button></li>
+          <li><button type="button" data-share="como"><span data-i18n="share.s.como">como funciona</span></button></li>
+          <li><button type="button" data-share="treino"><span data-i18n="share.s.treino">treino e corrida</span></button></li>
+          <li><button type="button" data-share="corrida"><span data-i18n="share.s.corrida">corrida</span></button></li>
+          <li><button type="button" data-share="metas"><span data-i18n="share.s.metas">metas</span></button></li>
+          <li><button type="button" data-share="ipad"><span data-i18n="share.s.ipad">nevy no iPad</span></button></li>
+          <li><button type="button" data-share="watch"><span data-i18n="share.s.watch">Apple Watch</span></button></li>
+          <li><button type="button" data-share="dia"><span data-i18n="share.s.dia">no dia a dia</span></button></li>
+          <li><button type="button" data-share="privacidade"><span data-i18n="share.s.priv">privacidade</span></button></li>
+          <li><button type="button" data-share="andamento"><span data-i18n="share.s.status">andamento</span></button></li>
+          <li><button type="button" data-share="avisar"><span data-i18n="share.s.beta">beta em 12/01</span></button></li>
           </ul>
         </div><span class="share-note" role="status" aria-live="polite"></span>
       </section>
@@ -216,14 +226,15 @@
       <a href="nevy-termos" data-i18n="footer.nterms">termos</a>
       <a href="mailto:tiagorosario345@gmail.com?subject=nevy" data-i18n="footer.contact">contato</a>
       <a href="https://github.com/tithr" target="_blank" rel="noreferrer">github ↗</a>
-      <span class="footer-note"><span data-i18n="lp.data.note">sem cookies. Medimos as visitas de forma anônima.</span> <a href="nevy-privacidade#site" data-i18n="lp.data.more">o que medimos</a></span>
+      <span class="footer-note"><span data-i18n="lp.data.note">sem cookies. Medimos as visitas de forma anônima.</span> <a href="nevy-privacidade#site" data-i18n="lp.data.more">ver ou recusar</a></span>
     </footer>
-    <script src="i18n.js?v=26" defer></script>
-    <script src="lp-dados.js?v=1" defer></script>
+    <script src="i18n.js?v=28" defer></script>
+    <script src="lp-dados.js?v=2" defer></script>
     <script src="lenis.min.js" defer></script>
     <script src="lp-mesh.js?v=2" defer></script>
     <script src="lp-natal.js?v=1" defer></script>
     <script src="lp-lista.js?v=4" defer></script>
-    <script src="site.js?v=3" defer></script>
+    <script src="lp-story.js?v=1" defer></script>
+    <script src="site.js?v=4" defer></script>
   </body>
 </html>
