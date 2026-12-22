@@ -25,5 +25,15 @@ write('site.js', read('site.js').replace('page: window.location.pathname', "page
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
 for (const d of ['img/nevy', 'img/story', 'img/og']) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true, filter: (s) => !/\.(jpg|webp)$/.test(s) || (/nevy/.test(s.slice(root.length)) && !/nevy-case/.test(s)) });
 fs.copyFileSync(path.join(root, 'cloudflare/icon.png'), path.join(out, 'icon.png'));
+// cabeçalhos de segurança: só o próprio site roda código aqui, e ninguém embute a página em outra
+write('_headers', `/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://script.google.com https://script.googleusercontent.com; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);

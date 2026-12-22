@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS visitas (
   id TEXT PRIMARY KEY, dia TEXT NOT NULL, hora INTEGER NOT NULL, pagina TEXT, site TEXT, origem TEXT,
   utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, pais TEXT, estado TEXT, aparelho TEXT, navegador TEXT, versao_ios TEXT,
   idioma TEXT, largura INTEGER, carregou_ms INTEGER,
-  segundos INTEGER NOT NULL DEFAULT 0, rolagem INTEGER NOT NULL DEFAULT 0, secoes TEXT NOT NULL DEFAULT '', acoes TEXT NOT NULL DEFAULT ''
+  segundos INTEGER NOT NULL DEFAULT 0, rolagem INTEGER NOT NULL DEFAULT 0, secoes TEXT NOT NULL DEFAULT '', acoes TEXT NOT NULL DEFAULT '', resumos INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS visitas_dia ON visitas (dia);
+CREATE TABLE IF NOT EXISTS visitas_dia_total (dia TEXT PRIMARY KEY, n INTEGER NOT NULL);

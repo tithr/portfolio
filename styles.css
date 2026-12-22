@@ -527,3 +527,5 @@ a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
 .footer-note a { text-decoration: underline; text-underline-offset: 2px; }
 .legal-site { margin: 36px 0 0; padding: 4px 24px 18px; border: 1px solid var(--line); background: #0b0e14; scroll-margin-top: 90px; }
 .legal-site h2 { margin-top: 22px; }
+
+.lp-robo:not(:empty) { margin-top: 16px; }

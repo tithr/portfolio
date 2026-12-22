@@ -7,6 +7,27 @@
   var msg = form.querySelector('.lp-form-msg'), btn = form.querySelector('button');
   var say = function (k, pt) { return window.trI18n ? window.trI18n.say(k, pt) : pt; };
   var tell = function (text, bad) { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+  // Turnstile (proteção contra robôs): só carrega quando a pessoa toca no formulário
+  var SITEKEY = '0x4AAAAAAG7hK2uveb90cvnc', widget = null, token = '', waiting = null, loading = null;
+  var box = document.createElement('div'); box.className = 'lp-robo'; msg.parentNode.insertBefore(box, msg);
+  function load() {
+    return loading || (loading = new Promise(function (ok, no) {
+      window.nevyRobo = function () {
+        widget = window.turnstile.render(box, { sitekey: SITEKEY, action: 'lista', theme: 'dark', size: 'flexible', appearance: 'interaction-only', language: document.documentElement.lang === 'en' ? 'en' : 'pt-br',
+          callback: function (t) { token = t; if (waiting) { waiting(t); waiting = null; } }, 'expired-callback': function () { token = ''; }, 'error-callback': function () { token = ''; if (waiting) { waiting(''); waiting = null; } return true; } });
+        ok();
+      };
+      var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nevyRobo'; s.async = true;
+      s.onerror = function () { loading = null; s.remove(); no(new Error('robo')); };
+      document.head.appendChild(s);
+    }));
+  }
+  function getToken() {
+    return load().then(function () { return token || new Promise(function (ok) { waiting = ok; setTimeout(function () { if (waiting === ok) { waiting = null; ok(''); } }, 60000); }); })
+      .then(function (t) { if (!t) throw new Error('robo'); return t; });
+  }
+  form.addEventListener('focusin', function () { load().catch(function () {}); });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = form.email.value.trim();
@@ -18,9 +39,9 @@
       return;
     }
     btn.disabled = true; tell(say('form.sending', 'enviando…'));
-    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, lang: document.documentElement.lang, site: form.site.value }) })
+    getToken().then(function (t) { return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, lang: document.documentElement.lang, site: form.site.value, token: t }) }); })
       .then(function (r) { if (!r.ok) throw 0; form.reset(); if (window.nevyMark) window.nevyMark('inscreveu'); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.')); })
       .catch(function () { tell(say('form.fail', 'não deu para salvar agora. Tente de novo daqui a pouco.'), true); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.disabled = false; token = ''; if (widget !== null) window.turnstile.reset(widget); });
   });
 })();

@@ -6,7 +6,8 @@
   "build": { "command": "node ../tools/build-nevy.js" },
   "assets": { "directory": "../dist-nevy", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
   "d1_databases": [{ "binding": "DB", "database_name": "nevy-beta", "database_id": "ad0913ca-0d62-43d7-8c84-3dfa6a95411c" }],
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }, { "name": "LIMIT_VISITA", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }, { "name": "LIMIT_VISITA", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }],
   "triggers": { "crons": ["17 6 * * *"] }
+  // segredo TURNSTILE_SECRET: fica só na Cloudflare, nunca aqui
   // quando houver domínio e o plano pago, somar "send_email": [{ "name": "EMAIL" }] e a variável MAIL_FROM
 }

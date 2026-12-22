@@ -21,12 +21,16 @@ export async function visita(request, env) {
   const ua = request.headers.get('User-Agent') || '';
   if (/bot|crawl|spider|headless|preview|lighthouse/i.test(ua)) return 200;
   if (d.t === 'inicio') {
+    // teto por dia: uma enxurrada de visitas falsas não pode gastar a cota de gravação da lista beta
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    if (((await env.DB.prepare('SELECT n FROM visitas_dia_total WHERE dia = ?').bind(hoje).first('n')) || 0) >= 8000) return 200;
+    await env.DB.prepare('INSERT INTO visitas_dia_total (dia, n) VALUES (?, 1) ON CONFLICT(dia) DO UPDATE SET n = n + 1').bind(hoje).run();
     const cf = request.cf || {}, now = new Date(Date.now() - 3 * 3600e3).toISOString(), { os, app, v } = device(ua, d.touch === true); // horário de Brasília
     await env.DB.prepare(`INSERT INTO visitas (id, dia, hora, pagina, site, origem, utm_source, utm_medium, utm_campaign, pais, estado, aparelho, navegador, versao_ios, idioma, largura, carregou_ms)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`)
       .bind(d.id, now.slice(0, 10), Number(now.slice(11, 13)), str(d.page), str(d.site), str(d.ref) || 'direto', str(d.src), str(d.med), str(d.camp), str(cf.country, 2), str(cf.region, 40), os, app, v, str(d.lang, 5), num(d.w, 9999), num(d.load, 60000)).run();
   } else if (d.t === 'fim') {
-    await env.DB.prepare('UPDATE visitas SET segundos = max(segundos, ?), rolagem = max(rolagem, ?), secoes = ?, acoes = ? WHERE id = ?')
+    await env.DB.prepare('UPDATE visitas SET segundos = max(segundos, ?), rolagem = max(rolagem, ?), secoes = ?, acoes = ?, resumos = resumos + 1 WHERE id = ? AND resumos < 20')
       .bind(num(d.secs, 7200), num(d.scroll, 100), list(d.seen), list(d.acts), d.id).run();
   } else return 400;
   return 200;
