@@ -6,13 +6,22 @@ const SITE = process.argv[2] || 'https://nevy.tithr.workers.dev', OLD = 'https:/
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, s) => fs.writeFileSync(path.join(out, f), s);
 const page = (s) => s
-  .replaceAll(`${OLD}/nevy-privacidade`, `${SITE}/privacidade`).replaceAll(`${OLD}/nevy-termos`, `${SITE}/termos`)
+  .replaceAll(`${OLD}/nevy-case`, `${SITE}/case`).replaceAll(`${OLD}/nevy-privacidade`, `${SITE}/privacidade`).replaceAll(`${OLD}/nevy-termos`, `${SITE}/termos`)
   .replaceAll(`${OLD}/nevy"`, `${SITE}/"`).replaceAll(`${OLD}/nevy#`, `${SITE}/#`).replaceAll(`${OLD}/img/`, `${SITE}/img/`)
   .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
-  .replaceAll('href="nevy-case"', `href="${OLD}/nevy-case"`).replaceAll('href="nevy"', 'href="/"')
+  .replaceAll('href="nevy-case"', 'href="/case"').replaceAll('href="nevy"', 'href="/"')
   .replaceAll('<link rel="icon" type="image/svg+xml" href="favicon.svg" />', '<link rel="icon" type="image/png" href="/icon.png" />\n    <link rel="apple-touch-icon" href="/icon.png" />')
   .replace(/(href|src)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
 write('index.html', page(read('nevy.html')));
+// o case usa a barra e o rodapé do nevy, sem links para o portfólio no GitHub
+const top = /<header class="nav wrap">[\s\S]*?<\/header>/, foot = /<footer class="wrap">[\s\S]*?<\/footer>/;
+write('case.html', page(read('nevy-case.html')
+  .replace(top, () => read('nevy.html').match(top)[0].replaceAll('href="#', 'href="/#'))
+  .replace(foot, () => read('nevy.html').match(foot)[0])
+  .replace(/<a class="case-more"[\s\S]*?<\/a>/, '')
+  .replace(/<a href="\.\/#contato" data-i18n="case\.follow\.cta">[\s\S]*?<\/a>/, '<a href="/#avisar" data-i18n="lp.cta">entrar na lista beta</a>')
+  .replace('content="Tiago Rosario" />', 'content="nevy" />')
+  .replace(/( *)<script src="lenis/, '$1<script src="lp-dados.js?v=2" defer></script>\n$1<script src="lenis')));
 write('privacidade.html', page(read('nevy-privacidade.html')));
 write('termos.html', page(read('nevy-termos.html')));
 write('404.html', page(read('nevy-termos.html'))
@@ -36,6 +45,6 @@ write('_headers', `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 `);
-write('_redirects', '/painel /metricspanel 301\n'); // endereço antigo do painel
+write('_redirects', '/painel /metricspanel 301\n/nevy-case /case 301\n'); // endereço antigo do painel
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /metricspanel\nSitemap: ${SITE}/sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'case', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);

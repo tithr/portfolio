@@ -38,6 +38,7 @@
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     return size * .82 + (l.length - 1) * lh + size * .3;
   }
+  var snowy = false;
   function box(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
   function device(ctx, img, x, y, w, tablet, dim) {
@@ -52,7 +53,9 @@
     if (dim) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(x, y, w, h); }
     ctx.restore();
     if (!tablet) { ctx.fillStyle = '#000'; box(ctx, x + w * .345, y + w * .032, w * .31, w * .088, w * .05); ctx.fill(); }
-    return { x: x - p, y: y - p, w: w + 2 * p, r: r + p };
+    var d = { x: x - p, y: y - p, w: w + 2 * p, r: r + p };
+    if (snowy) cap(ctx, d, x % 7); // cada aparelho com a sua neve, antes de desenhar o próximo por cima
+    return d;
   }
 
   /* ---- Natal ---- */
@@ -113,6 +116,7 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d'), rnd = random(77), g;
 
+    snowy = xmas;
     ctx.fillStyle = '#07090e'; ctx.fillRect(0, 0, W, H);
     var mesh = document.querySelector('.lp-mesh canvas');
     if (nevy && mesh) { // o mesmo gradiente da abertura, no quadro em que está agora
@@ -124,21 +128,22 @@
     }
     g.addColorStop(0, 'rgba(7,9,14,0)'); g.addColorStop(1, '#07090e'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    // topo e rodapé ficam livres: o Instagram põe botões por cima
-    var y = 230, mark = clean(document.querySelector('.mark'));
+    // topo, rodapé e a faixa da direita ficam livres: o Instagram põe botões por cima
+    if (xmas) snow(ctx, rnd, 90, 1560, 110); // a neve fica atrás do texto e dos aparelhos
+    var y = 230, wide = W - M - 200, mark = clean(document.querySelector('.mark'));
     y += write(ctx, mark, M, y, { size: 52, min: 52, rows: 1, max: 600, weight: 700, track: -.05, lead: 1, color: '#fff', dot: '#2997ff' }) + 56;
     if (s.eyebrow && !s.hero) y += write(ctx, s.eyebrow, M, y, { size: 32, min: 26, rows: 1, max: W - 2 * M, weight: 600, lead: 1, color: '#9dbcff' }) + 22;
-    y += write(ctx, s.title, M, y, { size: s.imgs.length || s.items.length ? 104 : 150, min: 64, rows: 3, max: W - 2 * M, weight: 700, track: -.065, lead: .98, color: '#f5f5f7', dot: '#2997ff' }) + 34;
-    if (s.text) y += write(ctx, s.text, M, y, { size: s.imgs.length || s.items.length ? 38 : 50, min: 34, rows: s.imgs.length || s.items.length ? 4 : 9, max: W - 2 * M, weight: 500, track: -.02, lead: 1.42, color: '#e0e3ee' }) + 10;
+    y += write(ctx, s.title, M, y, { size: s.imgs.length || s.items.length ? 104 : 150, min: 64, rows: 3, max: wide, weight: 700, track: -.065, lead: .98, color: '#f5f5f7', dot: '#2997ff' }) + 34;
+    if (s.text) y += write(ctx, s.text, M, y, { size: s.imgs.length || s.items.length ? 38 : 50, min: 34, rows: s.imgs.length || s.items.length ? 5 : 10, max: wide, weight: 500, track: -.02, lead: 1.42, color: '#e0e3ee' }) + 10;
 
-    var tops = [], top = y + 96;
+    var top = y + 96;
     if (s.tablet) {
-      var tw = Math.min(840, (H - top + 260) / 1.45); tops.push(device(ctx, s.imgs[0], (W - tw) / 2, top, tw, true));
+      var tw = Math.min(840, (H - top + 260) / 1.45); device(ctx, s.imgs[0], (W - tw) / 2, top, tw, true);
     } else if (s.imgs.length >= 2) {
       var front = s.hero ? s.imgs[1] : s.imgs[0], back = s.hero ? s.imgs[0] : s.imgs[1], fw = 520;
-      tops.push(device(ctx, back, s.hero ? M + 6 : W - M - 440, top + 150, 440, false, true));
-      tops.push(device(ctx, front, s.hero ? W - M - fw - 6 : M + 6, top, fw, false));
-    } else if (s.imgs.length === 1) tops.push(device(ctx, s.imgs[0], (W - 600) / 2, top, 600, false));
+      device(ctx, back, s.hero ? M + 6 : W - M - 440, top + 150, 440, false, true);
+      device(ctx, front, s.hero ? W - M - fw - 6 : M + 6, top, fw, false);
+    } else if (s.imgs.length === 1) device(ctx, s.imgs[0], (W - 600) / 2, top, 600, false);
     else if (s.items.length) {
       top = y + 40;
       var room = H - 330 - top, count = Math.min(s.items.length, Math.max(2, Math.floor(room / 158))), step = Math.min(210, room / count);
@@ -152,7 +157,7 @@
       });
     }
 
-    if (xmas) { tops.forEach(function (d, i) { cap(ctx, d, i * 3); }); snow(ctx, rnd, 90, 1500, 90); lights(ctx); }
+    if (xmas) lights(ctx);
 
     // endereço, por cima de um fundo que apaga os prints
     g = ctx.createLinearGradient(0, H - 420, 0, H - 230); g.addColorStop(0, 'rgba(7,9,14,0)'); g.addColorStop(1, '#07090e'); ctx.fillStyle = g; ctx.fillRect(0, H - 420, W, 420);

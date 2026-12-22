@@ -45,7 +45,7 @@
     'footer.nterms': 'terms',
     'title.index': 'Tiago Rosario · portfolio',
     'meta.index': 'portfolio of Tiago Rosario, a Computer Science student who designs and codes. Featuring nevy, an iOS app in progress.',
-    'meta.nevy': 'nevy: an iOS app in progress to log meals with a photo. Case by Tiago Rosario.',
+    'meta.nevy': 'nevy: an iPhone and iPad app in progress to log meals with a photo. Case by Tiago Rosario.',
     'title.lp': 'nevy · log what you eat with a photo',
     'meta.lp': 'nevy is an iPhone and iPad app to log food, workouts and runs in a few taps. Take a photo of your plate and the meal is in. Beta list from Jan 12.',
     'lp.aria.top': 'nevy, back to the top',

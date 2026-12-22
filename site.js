@@ -39,7 +39,7 @@
       tell('');
       const id = btn.dataset.share;
       const url = (document.querySelector('link[rel="canonical"]')?.href || location.href.split('#')[0]) + (id ? '#' + id : '');
-      const name = document.body.classList.contains('lp') ? 'nevy' : 'tiago-rosario';
+      const name = document.querySelector('.mark')?.textContent.startsWith('nevy') ? 'nevy' : 'tiago-rosario';
       try {
         const blob = await window.nevyStory(id);
         const file = new File([blob], name + '.jpg', { type: 'image/jpeg' });

@@ -339,13 +339,13 @@ footer a { color: var(--ink); }
 .lp-front { width: 54%; right: 4%; top: 0; z-index: 2; }
 .lp-back { width: 46%; left: 0; top: 17%; z-index: 1; filter: brightness(.72); }
 /* aparelho da landing: moldura fina e escura, sem inclinação */
-.lp .phone { padding: 1.35%; border-radius: 15% / 7%; background: linear-gradient(160deg, #3a404c, #12151c 38%, #1d222c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 0 1px #000, 0 40px 70px -30px rgba(0,0,0,.9); }
-.lp .phone::before { background: linear-gradient(90deg, #1d222c, #343b49); }
-.lp .phone::after { background: linear-gradient(270deg, #1d222c, #343b49); box-shadow: 0 calc(var(--pw, 300px) * .2) 0 #232934, 0 calc(var(--pw, 300px) * .36) 0 #232934; }
-.lp .phone-screen { border-radius: 13.6% / 6.3%; box-shadow: 0 0 0 1.5px #000; }
-.lp .phone { aspect-ratio: auto; }
-.lp .phone-screen { height: auto; aspect-ratio: 402 / 874; }
-.lp .phone-screen img, .lp .scroll-track { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.phone { padding: 1.35%; border-radius: 15% / 7%; background: linear-gradient(160deg, #3a404c, #12151c 38%, #1d222c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 0 1px #000, 0 40px 70px -30px rgba(0,0,0,.9); }
+.phone::before { background: linear-gradient(90deg, #1d222c, #343b49); }
+.phone::after { background: linear-gradient(270deg, #1d222c, #343b49); box-shadow: 0 calc(var(--pw, 300px) * .2) 0 #232934, 0 calc(var(--pw, 300px) * .36) 0 #232934; }
+.phone-screen { border-radius: 13.6% / 6.3%; box-shadow: 0 0 0 1.5px #000; }
+.phone { aspect-ratio: auto; }
+.phone-screen { height: auto; aspect-ratio: 402 / 874; }
+.phone-screen img, .scroll-track { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .lp-static .scroll-track img { position: absolute; left: 0; top: 0; width: 100%; height: auto; animation: none; }
 .lp-section { padding: 120px 0 0; }
 .lp-section h2 { max-width: 760px; margin: 14px 0 0; font-size: clamp(32px, 4.4vw, 58px); font-weight: 700; letter-spacing: -.065em; line-height: 1; }
