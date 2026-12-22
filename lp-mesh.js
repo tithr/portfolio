@@ -1,5 +1,5 @@
-/* fundo em gradiente dinâmico do nevy, igual ao da abertura do app: grade 4×4 de cores com os pontos
-   passeando em ciclos lentos, grão fino por cima e um fade na entrada. Para com movimento reduzido. */
+/* fundo em gradiente dinâmico do nevy, com as cores da abertura do app: grade 4×4 de cores com os pontos
+   passeando sem parar, grão fino por cima e um fade na entrada. Para com movimento reduzido. */
 (function () {
   var host = document.querySelector('.lp-mesh');
   if (!host) return;
@@ -13,7 +13,8 @@
     0x26388E, 0x8C7A9A, 0x6A86D2, 0x22307E,
     0x1F2C86, 0x3A52B4, 0x7590D6, 0x263384
   ].map(hex);
-  var W = 112, H = 72, SIGMA = 0.15;
+  var W = 112, H = 72, SIGMA = 0.135;
+  var SPEED = 1.9, REACH = 1.75; // mais rápido e mais longe que no app, para o movimento aparecer atrás do texto
   canvas.width = W; canvas.height = H;
   var img = ctx.createImageData(W, H);
   var pts = new Array(16);
@@ -24,8 +25,8 @@
       var sx = 0.35 + 0.05 * ((row + col) % 4), sy = 0.3 + 0.05 * ((row * 3 + col) % 5);
       var ix = col > 0 && col < 3, iy = row > 0 && row < 3;
       var warm = row === 2 && col === 1;
-      var rx = ix ? (iy ? (warm ? 0.22 : 0.12) : 0.06) : 0;
-      var ry = iy ? (ix ? (warm ? 0.18 : 0.1) : 0.06) : 0;
+      var rx = ix ? (iy ? (warm ? 0.22 : 0.12) : 0.06) * REACH : 0;
+      var ry = iy ? (ix ? (warm ? 0.18 : 0.1) : 0.06) * REACH : 0;
       pts[seed] = [
         col / 3 + (Math.sin(t * sx + seed * 1.7) - Math.sin(seed * 1.7)) * rx,
         row / 3 + (Math.cos(t * sy + seed * 2.3) - Math.cos(seed * 2.3)) * ry
@@ -65,7 +66,7 @@
   var start = performance.now(), last = 0, visible = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
   (function loop(now) {
-    if (visible && !document.hidden && now - last > 33) { last = now; draw(((now - start) / 1000) % 3600); }
+    if (visible && !document.hidden && now - last > 30) { last = now; draw(((now - start) / 1000 * SPEED) % 7200); }
     requestAnimationFrame(loop);
   })(start);
 })();
