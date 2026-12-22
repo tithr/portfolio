@@ -1,0 +1,2 @@
+/painel /metricspanel 301
+/nevy-case /case 301

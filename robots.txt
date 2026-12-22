@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /metricspanel
+Sitemap: https://nevy.tithr.workers.dev/sitemap.xml
