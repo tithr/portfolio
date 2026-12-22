@@ -7,7 +7,7 @@ const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 // name = prefixo do arquivo; sections = ids das seções (gera name-id.jpg)
 const pages = [
   { name: 'home', file: 'index.html', url: 'tithr.github.io/portfolio', sections: ['manifesto', 'trabalhos', 'sobre', 'contato'] },
-  { name: 'nevy', file: 'nevy.html', url: 'tithr.github.io/portfolio/nevy', sections: ['como', 'treino', 'corrida', 'metas', 'dia', 'privacidade', 'andamento', 'avisar'] },
+  { name: 'nevy', file: 'nevy.html', url: 'tithr.github.io/portfolio/nevy', sections: ['como', 'treino', 'corrida', 'metas', 'ipad', 'dia', 'privacidade', 'andamento', 'avisar'] },
   { name: 'nevy-case', file: 'nevy-case.html', url: 'tithr.github.io/portfolio/nevy-case', sections: [] },
   { name: 'primeiro-commit', file: 'primeiro-commit.html', url: 'tithr.github.io/portfolio/primeiro-commit', sections: [] }
 ];
@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   for (const pg of pages) {
     const ctx = await browser.newContext({ viewport: { width: 430, height: 764 }, deviceScaleFactor: scale, locale: 'pt-BR' });
     const page = await ctx.newPage();
-    await page.goto(`${base}/${pg.file}`);
+    await page.goto(`${base}/${pg.file}?natal=0`);
     await page.evaluate(() => document.fonts.ready);
     await page.addStyleTag({ content: `.lang-switch,.share,.share-picker,.share-note{display:none!important}
       html{scroll-behavior:auto!important}

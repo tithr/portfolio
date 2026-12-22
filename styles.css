@@ -493,3 +493,9 @@ footer a { color: var(--ink); }
 .lp .ipad { --iw: min(100%, 440px); margin: 0 auto; width: var(--iw); padding: 2.2%; border-radius: 5.2% / 3.8%; background: linear-gradient(160deg, #3a404c, #12151c 38%, #1d222c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 0 1px #000, 0 40px 70px -30px rgba(0,0,0,.9); }
 .lp .ipad-screen { position: relative; aspect-ratio: 1200 / 1741; border-radius: 3.6% / 2.6%; overflow: hidden; box-shadow: 0 0 0 1.5px #000; background: #000; }
 .lp .ipad-screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* Natal: luzes sob a barra e neve no topo da landing (lp-natal.js, só de 1/12 a 6/1) */
+.lp-natal { position: absolute; z-index: 1; left: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease-out; }
+.lp-natal.on { opacity: 1; }
+.lp .lang-switch, .lp-hero-copy { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .lp-natal { transition: none; } }
