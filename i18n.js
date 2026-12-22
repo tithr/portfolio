@@ -1,5 +1,6 @@
 (() => {
   const EN = {
+    'e404.h': 'page not found', 'e404.a': 'back to the start', 'e404.t': 'nevy · page not found',
     'lp.cta': 'join the beta list',
     'form.label': 'your email',
     'form.ph': 'you@example.com',

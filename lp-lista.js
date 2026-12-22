@@ -1,7 +1,7 @@
 /* inscrição na lista beta. ENDPOINT recebe um POST em JSON { email, consent, lang, site } e responde 200.
    Se ficar vazio, o formulário abre o app de e-mail com a mensagem pronta. */
 (function () {
-  var ENDPOINT = 'https://nevy-beta.tithr.workers.dev/';
+  var ENDPOINT = 'https://nevy.tithr.workers.dev/api/lista';
   var form = document.getElementById('lista');
   if (!form) return;
   var msg = form.querySelector('.lp-form-msg'), btn = form.querySelector('button');
