@@ -116,6 +116,7 @@
     'share.s.ipad': 'nevy on iPad', 'share.s.dia': 'day to day', 'share.s.priv': 'privacy', 'share.s.status': 'progress', 'share.s.beta': 'beta on Jan 12',
     'share.s.manifesto': 'manifesto', 'share.s.trabalhos': 'work', 'share.s.sobre': 'about', 'share.s.contato': 'contact',
     'share.btn': 'share to a story',
+    'share.wa': 'share on WhatsApp', 'share.wahref': 'https://wa.me/?text=found%20nevy%2C%20an%20app%20that%20logs%20what%20you%20eat%20from%20a%20photo.%20the%20beta%20list%20opens%20on%20Jan%2012%3A%20https%3A//nevy.tithr.workers.dev/%3Futm_source%3Dwhatsapp%26utm_campaign%3Dindicacao',
     'share.shared': 'shared.',
     'share.saved': 'image saved and link copied. Now add it to your story.',
     'share.fail': 'could not share right now. Link: ',

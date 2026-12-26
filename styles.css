@@ -171,6 +171,9 @@ h1 em {
 .share-picker button[aria-busy="true"] { opacity: .6; cursor: progress; }
 .share-note { display: block; min-height: 20px; margin-top: 12px; color: var(--muted); font-size: 13px; }
 .case-next .share { margin-top: 28px; }
+.case-next a.share-wa { display: inline-block; margin: 28px 10px 0 0; font-size: 14px; line-height: normal; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.case-next a.share-wa:hover { color: var(--sky); }
+.case-next a.share-wa span { font: inherit; }
 
 footer { display: flex; flex-wrap: wrap; row-gap: 10px; justify-content: space-between; padding: 28px 0 40px; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
 footer a { color: var(--ink); }
