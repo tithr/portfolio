@@ -1,22 +1,79 @@
+<p align="center">
+  <a href="https://tithr.github.io/portfolio/"><img src="img/og/home.jpg" alt="portfólio de Tiago Rosario" width="100%"></a>
+</p>
+
 # portfólio
 
-Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages em https://tithr.github.io/portfolio/.
+portfólio de Tiago Rosario, estudante de Ciência da Computação que desenha e programa. este repositório guarda dois sites, feitos em HTML, CSS e JavaScript, sem framework.
+
+| site | endereço | onde roda |
+|---|---|---|
+| portfólio | [tithr.github.io/portfolio](https://tithr.github.io/portfolio/) | GitHub Pages |
+| nevy, o app | [nevy.tithr.workers.dev](https://nevy.tithr.workers.dev) | Cloudflare |
+
+## nevy
+
+<a href="https://nevy.tithr.workers.dev"><img src="img/og/nevy-beta.jpg" alt="nevy: registre o que você come com uma foto. Lista beta a partir de 12/02" width="100%"></a>
+
+app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com a versão para Android em desenvolvimento. a beta abre em 12 de fevereiro de 2027.
+
+- [entrar na lista beta](https://nevy.tithr.workers.dev/#avisar)
+- [ler o case de design e código](https://nevy.tithr.workers.dev/case)
+
+## outros projetos
+
+- [primeiro commit](https://tithr.github.io/portfolio/primeiro-commit): cinco passos para publicar a primeira ideia no GitHub.
 
 ## arquivos
 
-- `index.html`, `nevy.html` (landing do app), `nevy-case.html` (case de design e código), `primeiro-commit.html`: as páginas. Os links não levam o `.html` (o GitHub Pages serve `nevy.html` em `/nevy`); use `nevy`, `nevy-case`, `primeiro-commit` e `./` nos links. `404.html` usa caminhos absolutos (`/portfolio/...`) porque o GitHub Pages a serve em qualquer endereço.
-- `styles.css`: um arquivo só, organizado por seção (base, vidro, home, case, iPhone, primeiro commit, animações, tablet, celular).
-- `site.js`: rolagem suave (Lenis, em `lenis.min.js`), pausa das animações fora da tela e a contagem anônima de visitas.
+**páginas**
+
+- `index.html`: o portfólio.
+- `primeiro-commit.html`: o guia.
+- `nevy.html` e `nevy-case.html`: a landing e o case do app. no GitHub Pages, as duas mandam para o site novo.
+- `nevy-privacidade.html` e `nevy-termos.html`: política de privacidade e termos de uso.
+- `404.html`: usa caminhos absolutos (`/portfolio/...`), porque o GitHub Pages a serve em qualquer endereço.
+
+**estilo e scripts**
+
+- `styles.css`: um arquivo só, organizado por seção.
+- `site.js`: rolagem suave (Lenis, em `lenis.min.js`), pausa das animações fora da tela, compartilhar no story e contagem de visitas.
 - `i18n.js`: textos em inglês.
-- `fonts/manrope.woff2`: fonte hospedada aqui, sem Google Fonts (licença em `fonts/OFL.txt`).
+- `lp-mesh.js`: o gradiente em movimento do topo do nevy.
+- `lp-natal.js`: luzes e neve de fim de ano.
+- `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página.
+- `lp-lista.js`: a inscrição na lista beta.
+- `lp-dados.js`: a medição de visitas, anônima e sem cookies. dá para [recusar](https://nevy.tithr.workers.dev/privacidade#site).
+
+**imagens e fonte**
+
 - `img/og/`: imagens de 1200 × 630 que aparecem ao compartilhar os links.
-- `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página (textos, prints, idioma e Natal).
-- `sitemap.xml`: para enviar ao Google Search Console.
+- `fonts/manrope.woff2`: fonte hospedada aqui, sem Google Fonts (licença em `fonts/OFL.txt`).
+
+**servidor do nevy**
+
+- `cloudflare/`: o Worker, com a lista beta, a medição e o painel de métricas, e o esquema do banco D1.
+- `tools/build-nevy.js`: monta o site do nevy em `dist-nevy/`, a partir das páginas da raiz.
+- `tools/legal-do-app.py`: copia a política e os termos do código do app para o site.
+
+## rodando
+
+```bash
+python3 -m http.server          # portfólio, em http://localhost:8000
+node tools/build-nevy.js        # monta o site do nevy em dist-nevy/
+node tools/check-i18n.js        # aponta texto sem tradução
+```
+
+## publicação
+
+- **portfólio:** cada push na `main` atualiza o GitHub Pages.
+- **nevy:** ainda não publica sozinho. depois de montar com `build-nevy.js`, é preciso enviar para a Cloudflare. o branch `nevy-dist` guarda o último site montado.
 
 ## regras
 
-- sem cantos arredondados. A única exceção é o iPhone (`.phone`).
 - texto em minúsculas, com maiúscula depois de ponto e em nomes.
+- no portfólio, sem cantos arredondados, a não ser nos aparelhos. na landing do nevy, os botões são arredondados e de cor sólida.
+- os links entre páginas não levam o `.html`.
 
 ## tradução (pt/en)
 
@@ -24,8 +81,7 @@ Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages em https:/
 - todo texto visível leva `data-i18n="chave"`; atributos usam `data-i18n-attr="alt:chave"`. Texto que não se traduz (código, nomes) leva `data-i18n-skip`.
 - o idioma escolhido vale para todas as páginas (fica salvo no navegador).
 - página nova: inclua `i18n.js`, `lenis.min.js`, `site.js` e o seletor `.lang-switch`.
-- antes de publicar, rode `node tools/check-i18n.js`: ele aponta texto sem chave ou sem tradução.
 
 ## cache
 
-Ao mudar `styles.css`, `i18n.js` ou `site.js`, aumente o número do `?v=` nas páginas.
+ao mudar um `.css` ou `.js`, aumente o número do `?v=` nas páginas.
