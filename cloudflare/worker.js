@@ -33,7 +33,7 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const allowed = origin === url.origin || ORIGINS.includes(origin);
     const headers = { 'Content-Type': 'application/json', Vary: 'Origin', ...(allowed && { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' }) };
-    const reply = (status) => new Response(JSON.stringify({ ok: status === 200 }), { status, headers });
+    const reply = (status, extra) => new Response(JSON.stringify({ ok: status === 200, ...extra }), { status, headers });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return reply(405);
     if (!allowed) return reply(403);
@@ -61,7 +61,7 @@ export default {
 
     let isNew;
     try {
-      // quem já está na lista recebe a mesma resposta, para não revelar quem se inscreveu
+      // um cadastro por e-mail; quem já está na lista é avisado na página. O Turnstile e o limite por IP dificultam usar isso para descobrir inscritos
       const r = await env.DB.prepare('INSERT INTO beta_list (email, lang, consent_text) VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING').bind(email, lang, CONSENT).run();
       isNew = r.meta.changes === 1;
     } catch { return reply(500); }
@@ -70,6 +70,6 @@ export default {
     if (isNew && env.EMAIL && env.MAIL_FROM) {
       ctx.waitUntil(env.EMAIL.send({ from: env.MAIL_FROM, to: email, ...confirmation(lang) }).catch((e) => console.error('confirmação não enviada', e.code || e.message)));
     }
-    return reply(200);
+    return reply(200, isNew ? {} : { ja: true });
   }
 };
