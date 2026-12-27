@@ -52,7 +52,7 @@
     ctx.save(); box(ctx, x, y, w, h, r); ctx.clip(); ctx.drawImage(img, x, y, w, h);
     if (dim) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(x, y, w, h); }
     ctx.restore();
-    if (!tablet) { ctx.fillStyle = '#000'; box(ctx, x + w * .345, y + w * .032, w * .31, w * .088, w * .05); ctx.fill(); }
+    if (!tablet && !(img.currentSrc || img.src).includes('android')) { ctx.fillStyle = '#000'; box(ctx, x + w * .345, y + w * .032, w * .31, w * .088, w * .05); ctx.fill(); }
     var d = { x: x - p, y: y - p, w: w + 2 * p, r: r + p };
     if (snowy) cap(ctx, d, x % 7); // cada aparelho com a sua neve, antes de desenhar o próximo por cima
     return d;
@@ -99,7 +99,7 @@
     var el = id ? document.getElementById(id) : document.querySelector('main section');
     var pick = function (s) { return [].slice.call(el.querySelectorAll(s)).filter(shown); };
     var title = pick('h1, h2, .lp-big')[0] || pick('a[href^="mailto"]')[0];
-    var text = pick('p').filter(function (p) { return !p.matches('.eyebrow, .lp-big, .lp-legal, .contact-note, .share-note, .lp-form-msg') && !p.closest('.guide-step, .share-picker, form, li, figure') && clean(p).length > 24; })[0];
+    var text = pick('p').filter(function (p) { return !p.matches('.eyebrow, .lp-plat, .lp-big, .lp-legal, .contact-note, .share-note, .lp-form-msg') && !p.closest('.guide-step, .share-picker, form, li, figure') && clean(p).length > 24; })[0];
     var items = pick('.lp-feats li, .case-timeline li, .projects .project-info span:first-child').map(function (li) {
       var b = li.querySelector('b'), s = li.querySelector('span'), i = li.querySelector('i');
       return b ? { t: clean(b), d: clean(s), s: clean(i) } : { t: clean(li), d: '', s: '' };
