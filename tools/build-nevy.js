@@ -6,6 +6,7 @@ const SITE = process.argv[2] || 'https://nevy.tithr.workers.dev', OLD = 'https:/
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, s) => fs.writeFileSync(path.join(out, f), s);
 const page = (s) => s
+  .replace(/ *<script data-github>[\s\S]*?<\/script>\n/, '') // no GitHub, o nevy e o case mandam para o site novo
   .replaceAll(`${OLD}/nevy-case`, `${SITE}/case`).replaceAll(`${OLD}/nevy-privacidade`, `${SITE}/privacidade`).replaceAll(`${OLD}/nevy-termos`, `${SITE}/termos`)
   .replaceAll(`${OLD}/nevy"`, `${SITE}/"`).replaceAll(`${OLD}/nevy#`, `${SITE}/#`).replaceAll(`${OLD}/img/`, `${SITE}/img/`)
   .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')

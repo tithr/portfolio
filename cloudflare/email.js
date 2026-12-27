@@ -3,13 +3,13 @@ const TEXT = {
   pt: {
     subject: 'você está na lista beta do nevy',
     title: 'você está na lista.',
-    body: ['obrigado por querer testar o nevy antes de todo mundo.', 'a beta começa em 12/01. No dia, você recebe outro e-mail com o convite e o passo a passo para instalar no iPhone ou no iPad.', 'até lá, não precisa fazer nada.'],
+    body: ['obrigado por querer testar o nevy antes de todo mundo.', 'a beta começa em 12/02. No dia, você recebe outro e-mail com o convite e o passo a passo para instalar no iPhone ou no iPad.', 'até lá, não precisa fazer nada.'],
     foot: 'você recebeu este e-mail porque este endereço entrou na lista beta do nevy. Não foi você, ou quer sair? Responda este e-mail com "sair" e a gente apaga o seu endereço.'
   },
   en: {
     subject: 'you are on the nevy beta list',
     title: 'you are on the list.',
-    body: ['thank you for wanting to test nevy before everyone else.', 'the beta starts on January 12. On that day you will get another email with the invite and the steps to install it on your iPhone or iPad.', 'until then, there is nothing you need to do.'],
+    body: ['thank you for wanting to test nevy before everyone else.', 'the beta starts on February 12. On that day you will get another email with the invite and the steps to install it on your iPhone or iPad.', 'until then, there is nothing you need to do.'],
     foot: 'you got this email because this address joined the nevy beta list. Was it not you, or do you want to leave? Reply with "leave" and we will delete your address.'
   }
 };
