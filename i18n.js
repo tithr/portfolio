@@ -23,7 +23,7 @@
     'form.need': 'tick the box to join the list.',
     'form.sending': 'sending…',
     'form.ok': 'done, you are on the list. We will write when the beta opens.',
-    'form.dup': 'this email is already on the list, no need to sign up again. We will write when the beta opens.',
+    'form.dup': 'this email is already on the list, we have it saved. There is no need to sign up again. We will let you know when the beta is available.',
     'form.fail': 'could not save right now. Try again in a moment.',
     'form.mail': 'your email app will open with the message ready. Send it to join the list.',
     'form.subject': 'nevy beta list',
