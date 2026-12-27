@@ -23,7 +23,7 @@
     <meta name="theme-color" content="#07090e" />
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/img/nevy/16-hoje.webp" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="/styles.css?v=64" />
+    <link rel="stylesheet" href="/styles.css?v=65" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"nevy","operatingSystem":"iOS, iPadOS","applicationCategory":"HealthApplication","inLanguage":"pt-BR","description":"App de iPhone e iPad para registrar comida, treino e corrida com poucos toques. Em desenvolvimento.","author":{"@type":"Person","name":"Tiago Rosario","url":"https://tithr.github.io/portfolio/"}}</script>
   </head>
   <body class="case-page lp">
@@ -58,7 +58,7 @@
           </ul>
         </div>
         <div class="lp-hero-art" aria-hidden="false">
-          <figure class="phone lp-back"><div class="phone-screen"><img data-i18n-attr="alt:alt.camera" src="/img/nevy/04-camera.webp" alt="câmera apontada para um prato com brócolis, cenoura, repolho, arroz e carne moída." width="402" height="874" decoding="async" /></div></figure>
+          <figure class="phone android lp-back"><div class="phone-screen"><img data-i18n-attr="alt:alt.and2" src="/img/nevy/31-android-resultado.webp" alt="resultado no Android: prato identificado com arroz, feijão, frango e salada, e o botão registrar." width="804" height="1789" decoding="async" /></div></figure>
           <figure class="phone lp-front"><div class="phone-screen"><img data-i18n-attr="alt:alt.hoje" src="/img/nevy/16-hoje.webp" alt="tela do dia com a lista de refeições, o total de calorias, os macros e o botão de câmera no centro." width="402" height="874" fetchpriority="high" decoding="async" /></div></figure>
         </div>
       </section>
@@ -132,10 +132,17 @@
         </div>
       </section>
 
-      <section class="lp-section lp-android wrap" id="android">
-        <p class="eyebrow" data-i18n="lp.and.e">Android</p>
-        <h2 data-i18n="lp.and.h">o nevy também vai para o Android.</h2>
-        <p data-i18n="lp.and.p">a versão para Android está em desenvolvimento. A beta de 12/01 começa pelo iPhone e pelo iPad.</p>
+      <section class="lp-section lp-split lp-split-rev wrap" id="android">
+        <div class="case-trio">
+          <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and1" src="/img/nevy/30-android-hoje.webp" alt="tela do dia no Android, com tapioca, arroz, feijão e frango, água e o total de 752 kcal." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
+          <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and3" src="/img/nevy/32-android-widgets.webp" alt="widgets do nevy na tela inicial do Android, com calorias, proteína e água." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
+          <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and4" src="/img/nevy/33-android-treino.webp" alt="treino no Android, com o calendário e os botões de corrida e treino." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
+        </div>
+        <div class="lp-split-copy">
+          <p class="eyebrow" data-i18n="lp.and.e">Android</p>
+          <h2 data-i18n="lp.and.h">o nevy também vai para o Android.</h2>
+          <p data-i18n="lp.and.p">a versão para Android está em desenvolvimento, com widgets na tela inicial e o mesmo jeito simples de registrar. Estas são as telas do projeto. A beta de 12/01 começa pelo iPhone e pelo iPad.</p>
+        </div>
       </section>
 
       <section class="lp-section lp-split wrap" id="watch">
@@ -180,7 +187,7 @@
         <p class="eyebrow" data-i18n="lp.build.e">em construção</p>
         <div class="case-copy">
           <h2 data-i18n="lp.build.h">onde o projeto está.</h2>
-          <p data-i18n="lp.build.p">o nevy ainda não está na App Store. Ele está em desenvolvimento e em testes no iPhone e no iPad. A versão para Android também está em desenvolvimento. As telas desta página são do app de verdade, rodando. Algumas coisas ainda vão mudar até o lançamento.</p>
+          <p data-i18n="lp.build.p">o nevy ainda não está na App Store. Ele está em desenvolvimento e em testes no iPhone e no iPad. A versão para Android também está em desenvolvimento. As telas de iPhone e iPad desta página são do app de verdade, rodando. As de Android são do projeto. Algumas coisas ainda vão mudar até o lançamento.</p>
         </div>
         <ol class="case-timeline">
           <li><b data-i18n="t1.b">definição</b><span data-i18n="t1.s">escopo, revisão do Figma e arquitetura</span><i data-i18n="st.done">feito</i></li>
@@ -218,6 +225,7 @@
           <li><button type="button" data-share="corrida"><span data-i18n="share.s.corrida">corrida</span></button></li>
           <li><button type="button" data-share="metas"><span data-i18n="share.s.metas">metas</span></button></li>
           <li><button type="button" data-share="ipad"><span data-i18n="share.s.ipad">nevy no iPad</span></button></li>
+          <li><button type="button" data-share="android"><span data-i18n="share.s.and">nevy no Android</span></button></li>
           <li><button type="button" data-share="watch"><span data-i18n="share.s.watch">Apple Watch</span></button></li>
           <li><button type="button" data-share="dia"><span data-i18n="share.s.dia">no dia a dia</span></button></li>
           <li><button type="button" data-share="privacidade"><span data-i18n="share.s.priv">privacidade</span></button></li>
@@ -237,13 +245,13 @@
       <a href="https://github.com/tithr" target="_blank" rel="noreferrer">github ↗</a>
       <span class="footer-note"><span data-i18n="lp.data.note">sem cookies. Medimos as visitas de forma anônima.</span> <a href="/privacidade#site" data-i18n="lp.data.more">ver ou recusar</a></span>
     </footer>
-    <script src="/i18n.js?v=34" defer></script>
+    <script src="/i18n.js?v=35" defer></script>
     <script src="/lp-dados.js?v=3" defer></script>
     <script src="/lenis.min.js" defer></script>
     <script src="/lp-mesh.js?v=3" defer></script>
     <script src="/lp-natal.js?v=1" defer></script>
     <script src="/lp-lista.js?v=4" defer></script>
-    <script src="/lp-story.js?v=2" defer></script>
+    <script src="/lp-story.js?v=3" defer></script>
     <script src="/site.js?v=5" defer></script>
   </body>
 </html>
