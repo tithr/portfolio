@@ -58,7 +58,7 @@
     'lp.hero.p': 'nevy brings food, workouts and runs into one app. Take a photo of the plate or type “two apples”, and the meal is in.',
     'lp.cta.off': 'beta list · Feb 12',
     'lp.plat': 'iPhone and iPad <span>·</span> Android in development',
-    'lp.and.e': 'Android', 'lp.and.h': 'nevy is coming to Android too.', 'lp.and.p': 'the Android version is in development, with home screen widgets and the same simple way to log. These are the project screens. The Feb 12 beta starts on iPhone and iPad.', 'share.s.and': 'nevy on Android',
+    'lp.and.e': 'Android', 'lp.and.h': 'nevy is coming to Android too.', 'lp.and.p': 'the Android version is in development, with home screen widgets and the same simple way to log. These are the project screens. The beta opens on Feb 12 on iPhone, iPad and Android.', 'share.s.and': 'nevy on Android',
     'alt.and1': 'the day screen on Android, with tapioca, rice, beans and chicken, water and a 752 kcal total.', 'alt.and2': 'a day on Android, with the run, the macros and the logged meals.', 'alt.and3': 'nevy widgets on the Android home screen, with calories, protein and water.', 'alt.and4': 'training on Android, with the calendar and the run and workout buttons.',
     'lp.soon': 'from Feb 12, nevy will be open to the beta list. A chance to test the app before everyone else.',
     'lp.hero.more': 'see how it works ↓',
