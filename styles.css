@@ -534,3 +534,9 @@ a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
 .lp-robo:not(:empty) { margin-top: 16px; }
 
 .lp .lp-one { --pw: 290px; width: min(290px, 74%); margin: 0 auto; }
+
+/* plataformas no topo e seção do Android */
+.lp-hero .lp-plat { margin: 0 0 18px; color: #dfe2f0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.lp-plat span { margin: 0 4px; color: var(--sky); }
+.lp-android { text-align: center; } .lp-android h2 { margin-inline: auto; }
+.lp-android p:not(.eyebrow) { max-width: 520px; margin: 22px auto 0; color: #d2d2d7; font-size: 17px; letter-spacing: -.015em; line-height: 1.58; }
