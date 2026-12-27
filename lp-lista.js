@@ -42,7 +42,7 @@
     getToken().then(function (t) { return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, lang: document.documentElement.lang, site: form.site.value, token: t }) }); })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
-        if (d.ja) { if (window.nevyMark) window.nevyMark('ja-inscrito'); return tell(say('form.dup', 'esse e-mail já está na lista, não precisa se inscrever de novo. A gente escreve quando a beta abrir.')); }
+        if (d.ja) { if (window.nevyMark) window.nevyMark('ja-inscrito'); return tell(say('form.dup', 'esse e-mail já está na lista, já salvamos. Não é necessária uma nova inscrição. Quando a versão beta for disponibilizada, avisaremos.')); }
         form.reset(); if (window.nevyMark) window.nevyMark('inscreveu'); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.')); })
       .catch(function () { tell(say('form.fail', 'não deu para salvar agora. Tente de novo daqui a pouco.'), true); })
       .then(function () { btn.disabled = false; token = ''; if (widget !== null) window.turnstile.reset(widget); });
