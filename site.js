@@ -40,7 +40,7 @@
 
   // o desenho da imagem do story só é baixado quando alguém abre o compartilhar
   let story = null;
-  const getStory = () => story || (story = add('lp-story.js?v=5').catch((e) => { story = null; throw e; }));
+  const getStory = () => story || (story = add('lp-story.js?v=6').catch((e) => { story = null; throw e; }));
 
   // demonstração do nevy: só é baixada no toque
   document.querySelectorAll('[data-demo]').forEach((go) => {

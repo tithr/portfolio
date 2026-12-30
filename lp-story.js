@@ -52,7 +52,7 @@
     ctx.save(); box(ctx, x, y, w, h, r); ctx.clip(); ctx.drawImage(img, x, y, w, h);
     if (dim) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(x, y, w, h); }
     ctx.restore();
-    if (!tablet && !(img.currentSrc || img.src).includes('android')) { ctx.fillStyle = '#000'; box(ctx, x + w * .345, y + w * .032, w * .31, w * .088, w * .05); ctx.fill(); }
+    if (!tablet && !(img.currentSrc || img.src).includes('android')) { ctx.fillStyle = '#000'; box(ctx, x + w * .38, y + w * .042, w * .24, w * .067, w * .034); ctx.fill(); }
     var d = { x: x - p, y: y - p, w: w + 2 * p, r: r + p };
     if (party) party.drawRest(ctx, d, 11 + x % 50); // cada aparelho com o seu confete, antes de desenhar o próximo por cima
     return d;

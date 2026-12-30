@@ -244,7 +244,7 @@ footer a { color: var(--ink); }
   box-shadow: 0 calc(var(--pw, 300px) * .2) 0 #2b3d5c, 0 calc(var(--pw, 300px) * .36) 0 #2b3d5c; }
 .phone-screen { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 14% / 6.5%; background: #000; box-shadow: 0 0 0 2.5px #05070b; }
 .phone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
-.phone-screen::after { content: ""; position: absolute; left: 34.5%; top: 1.4%; width: 31%; height: 4.1%; border-radius: 999px; background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.phone-screen::after { content: ""; position: absolute; left: 38%; top: 1.9%; width: 24%; height: 3.1%; border-radius: 999px; background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 .case-trio .phone { --pw: 240px; } .case-strip .phone { --pw: 340px; } .case-decision .phone { --pw: 300px; } .case-pair .phone { --pw: 260px; }
 
 /* ============ primeiro commit ============ */
