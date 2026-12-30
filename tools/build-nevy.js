@@ -29,13 +29,25 @@ write('404.html', page(read('nevy-termos.html'))
   .replace(/<article class="legal wrap">[\s\S]*<\/article>/, '<article class="legal wrap"><h1 data-i18n="e404.h">página não encontrada</h1><p><a href="/" data-i18n="e404.a">voltar para o início</a></p></article>')
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />')
   .replace(/<title[^>]*>[^<]*/, '<title data-i18n="e404.t">nevy · página não encontrada'));
-for (const f of ['i18n.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-ano-novo.js', 'lp-story.js', 'styles.css']) write(f, read(f));
+for (const f of ['i18n.js', 'i18n-en.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-ano-novo.js', 'lp-story.js', 'styles.css']) write(f, read(f));
 write('lp-lista.js', read('lp-lista.js').replace(/var ENDPOINT = '[^']*'/, "var ENDPOINT = '/api/lista'"));
 write('site.js', read('site.js').replace('page: window.location.pathname', "page: 'nevy' + window.location.pathname"));
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
 for (const d of ['img/nevy', 'img/og']) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true, filter: (s) => !/\.(jpg|webp)$/.test(s) || (/nevy/.test(s.slice(root.length)) && !/nevy-case/.test(s)) });
 for (const f of fs.readdirSync(path.join(root, 'cloudflare/publico'))) write(f, read('cloudflare/publico/' + f)); // painel do dono (/metricspanel)
 fs.copyFileSync(path.join(root, 'cloudflare/icon.png'), path.join(out, 'icon.png'));
+// cache: o endereço de cada arquivo leva a impressão do conteúdo (?h=...), então o navegador pode guardá-lo por um ano.
+// mudou o arquivo, muda o endereço
+const hash = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 10);
+const stamp = (f, re) => write(f, fs.readFileSync(path.join(out, f), 'utf8').replace(re, (all, a, file, z) => (fs.existsSync(path.join(out, file)) ? a + file + '?h=' + hash(file) + z : all)));
+const code = fs.readdirSync(out).filter((f) => /\.(js|css)$/.test(f));
+stamp('styles.css', /(url\(["']?\/?)(fonts\/[\w.-]+)(?:\?[^"')]*)?(["']?\))/g);
+for (const f of ['i18n.js', 'site.js']) stamp(f, /(')((?:i18n-en|lenis\.min|lp-story)\.js)(?:\?v=\d+)?(')/g);
+for (const f of fs.readdirSync(out).filter((n) => n.endsWith('.html'))) {
+  stamp(f, /((?:src|href)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png))(?:\?v=\d+)?(")/g);
+  stamp(f, /((?:srcset|imagesrcset)="|, )\/?(img\/nevy\/[\w.-]+\.webp)( \d+w)/g);
+}
+const forever = ['/fonts/*', '/img/nevy/*', '/icon.png', ...code.map((f) => '/' + f)].map((p) => `${p}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('');
 // cabeçalhos de segurança: só o próprio site roda código aqui, e ninguém embute a página em outra
 write('_headers', `/*
   Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://script.google.com https://script.googleusercontent.com; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
@@ -45,7 +57,7 @@ write('_headers', `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-`);
+${forever}`);
 write('_redirects', '/painel /metricspanel 301\n/nevy-case /case 301\n'); // endereço antigo do painel
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /metricspanel\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'case', 'privacidade', 'termos'].map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>\n`);

@@ -14,13 +14,21 @@
     if (fade <= 0) return;
     var g = ctx.createRadialGradient(x, y, 0, x, y, R * .9); g.addColorStop(0, rgba(color, .38 * fade)); g.addColorStop(1, rgba(color, 0));
     ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2);
-    ctx.lineCap = 'round';
+    // todos os riscos num traço só, e as pontas em dois grupos que piscam alternados
+    var heads = [[], []];
+    ctx.lineCap = 'round'; ctx.globalAlpha = fade * .9; ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, R * .014); ctx.beginPath();
     for (var i = 0; i < n; i++) {
-      var a = (i + rnd() * .7) / n * 6.283, k = R * (i % 3 ? .82 + rnd() * .18 : .45 + rnd() * .16), blink = .6 + .4 * Math.sin(life * 34 + i * 2.1), cx = Math.cos(a) * k, cy = Math.sin(a) * k;
-      var hx = x + cx * open, hy = y + cy * open + R * .3 * life * life, tx = x + cx * tail, ty = y + cy * tail + R * .16 * life * life;
-      ctx.globalAlpha = fade * .9; ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, R * .014); ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
-      ctx.globalAlpha = fade * blink; ctx.fillStyle = i % 2 ? '#fff' : color; ctx.beginPath(); ctx.arc(hx, hy, Math.max(1.1, R * .018), 0, 6.3); ctx.fill();
+      var a = (i + rnd() * .7) / n * 6.283, k = R * (i % 3 ? .82 + rnd() * .18 : .45 + rnd() * .16), cx = Math.cos(a) * k, cy = Math.sin(a) * k;
+      var hx = x + cx * open, hy = y + cy * open + R * .3 * life * life;
+      ctx.moveTo(x + cx * tail, y + cy * tail + R * .16 * life * life); ctx.lineTo(hx, hy); heads[i % 2].push(hx, hy);
     }
+    ctx.stroke();
+    var dot = Math.max(1.1, R * .018);
+    heads.forEach(function (h, j) {
+      ctx.globalAlpha = fade * (.7 + .3 * Math.sin(life * 34 + j * 3.1)); ctx.fillStyle = j ? '#fff' : color; ctx.beginPath();
+      for (var q = 0; q < h.length; q += 2) { ctx.moveTo(h[q] + dot, h[q + 1]); ctx.arc(h[q], h[q + 1], dot, 0, 6.3); }
+      ctx.fill();
+    });
     ctx.globalAlpha = 1;
   }
 
@@ -68,56 +76,59 @@
   window.nevyFesta.on = true;
 
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canvas = document.createElement('canvas');
-  canvas.className = 'lp-festa';
-  canvas.setAttribute('aria-hidden', 'true');
-  main.insertBefore(canvas, main.firstChild);
-  var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, wireY = 0, swags = 2, sag = 30, big = false, bulbs = [], digits = [], phones = [], bits = [], fires = [], next = .4, side = 0;
+  // duas camadas: o céu (fogos e confete) e, por cima, só a faixa do cordão. O que não se mexe é desenhado uma vez
+  function layer() { var c = document.createElement('canvas'); c.className = 'lp-festa'; c.setAttribute('aria-hidden', 'true'); main.insertBefore(c, main.firstChild); return c; }
+  var strip = layer(), sky = layer(), sx = strip.getContext('2d'), ctx = sky.getContext('2d');
+  var W = 0, H = 0, SH = 0, top = 0, dpr = 1, sdpr = 1, swags = 2, sag = 30, big = false, bulbs = [], digits = [], phones = [], bits = [], fires = [], next = .4, side = 0, wireArt = null, restArt = null, globes = [];
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
-  // altura do fio em x: cada barriga é uma parábola presa nas pontas
-  function wire(x) { var u = (x / (W / swags)) % 1; return wireY + sag * 4 * u * (1 - u); }
-  function newBit(any) { var z = Math.random(); return { x: rnd(0, W), y: any ? rnd(wireY, H) : wireY - rnd(0, 60), z: z, s: 4 + z * 4.5, v: 24 + z * 34, r: rnd(0, 6.28), vr: rnd(-1.6, 1.6), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
+  // altura do fio em x: cada barriga é uma parábola presa nas pontas. y = 0 é a base da barra
+  function wire(x) { var u = (x / (W / swags)) % 1; return sag * 4 * u * (1 - u); }
+  function newBit(any) { var z = Math.random(); return { x: rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 24 + z * 34, r: rnd(0, 6.28), vr: rnd(-1.6, 1.6), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
+  function art(w, h, k, paint) { var c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var g = c.getContext('2d'); g.scale(k, k); paint(g); return c; }
+  function size(c, h, k) { c.style.top = top + 'px'; c.style.width = W + 'px'; c.style.height = h + 'px'; c.width = Math.round(W * k); c.height = Math.round(h * k); c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); }
 
   function layout() {
-    var width = main.offsetWidth, mr = main.getBoundingClientRect(), k = width / mr.width; // o body tem zoom: tudo volta para px de layout
-    var top = nav.getBoundingClientRect().height * k - (mr.top + scrollY) * k, y0 = Math.min(0, top);
-    W = width; H = Math.round((hero.getBoundingClientRect().bottom - mr.top) * k - y0 + 60); wireY = top - y0; big = W > 900;
-    canvas.style.top = y0 + 'px'; canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    swags = big ? 4 : 2; sag = big ? 34 : 24;
+    var mr = main.getBoundingClientRect(), k = main.offsetWidth / mr.width, native = window.devicePixelRatio || 1; // o body tem zoom: tudo volta para px de layout
+    top = nav.getBoundingClientRect().height * k - (mr.top + scrollY) * k;
+    W = main.offsetWidth; H = Math.round((hero.getBoundingClientRect().bottom - mr.top) * k - top + 60); big = W > 900;
+    swags = big ? 4 : 2; sag = big ? 34 : 24; SH = big ? 100 : 76;
+    dpr = Math.min(native, 1.5); sdpr = Math.min(native, 2);
+    size(sky, H, dpr); size(strip, SH, sdpr);
 
     // o ano fica alinhado com o começo do texto
-    var left = (hero.querySelector('.lp-hero-copy').getBoundingClientRect().left - mr.left) * k, size = big ? 38 : 27, gap = size * .86;
-    digits = YEAR.split('').map(function (c, i) { return { c: c, x: left + size * .32 + i * gap, size: size }; });
-    var from = digits[0].x - size * .6, to = digits[3].x + size * .6;
+    var left = (hero.querySelector('.lp-hero-copy').getBoundingClientRect().left - mr.left) * k, fs = big ? 38 : 27, gap = fs * .86;
+    digits = YEAR.split('').map(function (c, i) { return { x: left + fs * .32 + i * gap, size: fs, art: art(fs * 2, fs * 2, sdpr, function (g) { digit(g, c, fs, 4, fs, 0, .45); }) }; });
+    var from = digits[0].x - fs * .6, to = digits[3].x + fs * .6, per = Math.round(W / swags / (big ? 40 : 30));
     bulbs = [];
-    var per = Math.round(W / swags / (big ? 40 : 30));
-    for (var i = 0; i < per * swags; i++) { var x = (i + .5) * W / (per * swags); if (x < from || x > to) bulbs.push({ x: x, c: WARM[i % 3], p: rnd(0, 6.28), s: rnd(.5, 1.1) }); }
+    for (var i = 0; i < per * swags; i++) { var x = (i + .5) * W / (per * swags); if (x < from || x > to) bulbs.push({ x: x, y: wire(x), c: i % 3, p: rnd(0, 6.28), s: rnd(.5, 1.1) }); }
+    globes = WARM.map(function (c) { return [0, 1].map(function (lit) { return art(48, 48, sdpr, function (g) { globe(g, 24, 17, 1, c, lit); }); }); });
+    wireArt = art(W, SH, sdpr, function (g) {
+      g.lineWidth = 1.4; g.strokeStyle = 'rgba(8,12,34,.75)'; g.beginPath();
+      for (var x = 0; x <= W; x += 6) x ? g.lineTo(x, wire(x)) : g.moveTo(0, 0);
+      g.lineTo(W, wire(W - .01)); g.stroke();
+      bulbs.forEach(function (b) { g.drawImage(globes[b.c][0], b.x - 24, b.y - 17, 48, 48); });
+    });
 
     phones = ['.lp-front', '.lp-back'].map(function (sel) {
       var r = hero.querySelector(sel).getBoundingClientRect(), w = r.width * k;
-      return { x: (r.left - mr.left) * k, y: (r.top - mr.top) * k - y0, w: w, h: r.height * k, r: w * .15 };
+      return { x: (r.left - mr.left) * k, y: (r.top - mr.top) * k - top, w: w, h: r.height * k, r: w * .15 };
     });
-    var count = Math.round(Math.min(64, W * H / 15000));
+    var y0 = Math.min(phones[0].y, phones[1].y) - 14;
+    restArt = { y: y0, h: Math.abs(phones[0].y - phones[1].y) + 60 };
+    restArt.c = art(W, restArt.h, sdpr, function (g) { g.translate(0, -y0); rest(g, phones[1], 11, phones[0].x); rest(g, phones[0], 23); });
+    var count = Math.round(Math.min(56, W * H / 16000));
     while (bits.length < count) bits.push(newBit(true));
     bits.length = count;
-  }
-
-  // fogos e confete passam por trás dos celulares
-  function clipPhones(fn) {
-    ctx.save(); phones.forEach(function (P) { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(P.x, P.y, P.w, P.h, P.r); ctx.clip('evenodd'); }); fn(); ctx.restore();
   }
 
   function launch(t) {
     side = (side + 1) % 3;
     var x, y, R, a = 1;
     if (big) { // quase sempre no lado dos celulares; de vez em quando, mais fraco, atrás do texto
-      if (side) { x = rnd(W * .56, W * .97); y = rnd(wireY + 90, phones[1].y + 6); R = rnd(90, 150); }
-      else { x = rnd(W * .06, W * .5); y = rnd(wireY + 90, H * .4); R = rnd(70, 110); a = .5; }
-    } else if (side) { x = rnd(W * .1, W * .95); y = rnd(wireY + 70, wireY + 300); R = rnd(60, 92); a = .55; }
+      if (side) { x = rnd(W * .56, W * .97); y = rnd(90, phones[1].y + 6); R = rnd(90, 150); }
+      else { x = rnd(W * .06, W * .5); y = rnd(90, H * .4); R = rnd(70, 110); a = .5; }
+    } else if (side) { x = rnd(W * .1, W * .95); y = rnd(70, 300); R = rnd(60, 92); a = .55; }
     else { x = rnd(W * .08, W * .42); y = phones[1].y - rnd(20, 70); R = rnd(55, 80); a = .85; }
     fires.push({ x: x, y: y, R: R, a: a, c: FIRE[Math.floor(Math.random() * FIRE.length)], seed: rnd(1, 1e6), t: t, up: .75, dur: rnd(1.7, 2.3), from: Math.min(H, y + rnd(200, 320)) });
   }
@@ -130,28 +141,29 @@
     } else burst(ctx, f.x, f.y, f.R, f.c, f.seed, Math.min(1, (e - f.up) / f.dur), f.a);
   }
 
-  function draw(t) {
+  function drawSky(t) {
     ctx.clearRect(0, 0, W, H);
-    clipPhones(function () {
-      if (still) { // sem movimento: três fogos abertos
-        (big ? [[.66, 120, 120, 0, 1], [.94, 170, 100, 1, 1], [.44, 100, 70, 3, .5]] : [[.84, 90, 74, 0, .55], [.3, phones[1].y - wireY - 40, 64, 1, .8]]).forEach(function (b, i) { burst(ctx, b[0] * W, wireY + b[1], b[2], FIRE[b[3]], 40 + i, .42, b[4]); });
-      } else fires.forEach(function (f) { drawFire(f, t); });
-      bits.forEach(function (b) {
-        ctx.globalAlpha = (.35 + b.z * .5) * Math.max(0, Math.min(1, (b.y - wireY) / 60)) * Math.max(0, Math.min(1, (H - b.y) / 160));
-        paper(ctx, b.x, b.y, b.s, b.r, Math.cos(t * b.f + b.p), b.c);
-      });
-      ctx.globalAlpha = 1;
+    if (still) { // sem movimento: três fogos abertos
+      (big ? [[.66, 120, 120, 0, 1], [.94, 170, 100, 1, 1], [.44, 100, 70, 3, .5]] : [[.84, 90, 74, 0, .55], [.3, phones[1].y - 40, 64, 1, .8]]).forEach(function (b, i) { burst(ctx, b[0] * W, b[1], b[2], FIRE[b[3]], 40 + i, .42, b[4]); });
+    } else fires.forEach(function (f) { drawFire(f, t); });
+    bits.forEach(function (b) {
+      ctx.globalAlpha = (.35 + b.z * .5) * Math.max(0, Math.min(1, b.y / 60)) * Math.max(0, Math.min(1, (H - b.y) / 160));
+      if (ctx.globalAlpha > 0) paper(ctx, b.x, b.y, b.s, b.r, Math.cos(t * b.f + b.p), b.c);
     });
-    rest(ctx, phones[1], 11, phones[0].x); rest(ctx, phones[0], 23);
-
-    ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(8,12,34,.75)'; ctx.beginPath();
-    for (var x = 0; x <= W; x += 6) x ? ctx.lineTo(x, wire(x)) : ctx.moveTo(0, wire(0));
-    ctx.lineTo(W, wire(W - .01)); ctx.stroke();
+    // fogos e confete passam por trás dos celulares
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.beginPath();
+    phones.forEach(function (P) { ctx.roundRect(P.x, P.y, P.w, P.h, P.r); }); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(restArt.c, 0, restArt.y, W, restArt.c.height / sdpr);
+  }
+  function drawStrip(t) {
+    sx.clearRect(0, 0, W, SH); sx.drawImage(wireArt, 0, 0, W, wireArt.height / sdpr);
     bulbs.forEach(function (b) { // acendem do centro para as pontas e depois respiram
       var on = still ? 1 : Math.max(0, Math.min(1, (t - .4 - Math.abs(b.x / W - .5) * 2.4) / .3));
-      globe(ctx, b.x, wire(b.x), 1, b.c, on * (still ? 1 : .78 + .22 * Math.sin(t * b.s * 1.6 + b.p)));
+      sx.globalAlpha = on * (still ? 1 : .78 + .22 * Math.sin(t * b.s * 1.6 + b.p));
+      if (sx.globalAlpha > 0) sx.drawImage(globes[b.c][1], b.x - 24, b.y - 17, 48, 48);
     });
-    digits.forEach(function (g, i) { digit(ctx, g.c, g.x, wire(g.x), g.size, still ? 0 : Math.sin(t * 1.1 + i * .7) * .07, still ? .4 : .45 + .35 * Math.sin(t * .8 - i * .5)); });
+    sx.globalAlpha = 1;
+    digits.forEach(function (g, i) { sx.save(); sx.translate(g.x, wire(g.x)); if (!still) sx.rotate(Math.sin(t * 1.1 + i * .7) * .07); sx.drawImage(g.art, -g.size, -4, g.size * 2, g.size * 2); sx.restore(); });
   }
 
   function step(dt, t) {
@@ -164,25 +176,29 @@
     }
   }
 
-  function relayout() { layout(); if (still) draw(0); }
-  layout();
-  requestAnimationFrame(function () { canvas.classList.add('on'); });
-  if (still) draw(0);
+  function relayout() { layout(); drawSky(clock); drawStrip(clock); }
+  var clock = 0, last = 0, id = 0, turn = 0, seen = { sky: true, strip: true };
+  relayout();
+  requestAnimationFrame(function () { sky.classList.add('on'); strip.classList.add('on'); });
   var width = innerWidth;
   addEventListener('resize', function () { if (innerWidth !== width) { width = innerWidth; relayout(); } });
-  addEventListener('load', relayout);
   if (document.fonts && document.fonts.load) document.fonts.load('800 40px Manrope').then(relayout, function () {});
-  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(hero); // troca de idioma muda a altura
+  if ('ResizeObserver' in window) { var hh = hero.offsetHeight; new ResizeObserver(function () { if (hero.offsetHeight !== hh) { hh = hero.offsetHeight; relayout(); } }).observe(hero); } // troca de idioma muda a altura
   if (still) return;
 
-  var visible = true, last = 0, clock = 0;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
-  (function loop(ts) {
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) { last = 0; return; }
-    if (last && ts - last < 15) return;
-    var dt = last ? Math.min(.05, (ts - last) / 1000) : 0;
-    last = ts; clock += dt;
-    step(dt, clock); draw(clock);
-  })(0);
+  // 30 quadros por segundo bastam, e fora da tela não roda nada
+  function loop(ts) {
+    id = requestAnimationFrame(loop);
+    if (last && ts - last < 31) return;
+    var dt = last ? Math.min(.06, (ts - last) / 1000) : 0;
+    last = ts; clock += dt; step(dt, clock); drawSky(clock);
+    if (seen.strip && (turn = !turn)) drawStrip(clock); // o cordão balança devagar: metade dos quadros
+  }
+  function check() { var on = seen.sky && !document.hidden; if (on && !id) { last = 0; id = requestAnimationFrame(loop); } if (!on && id) { cancelAnimationFrame(id); id = 0; } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === sky ? 'sky' : 'strip'] = e.isIntersecting; }); check(); });
+    io.observe(sky); io.observe(strip);
+  }
+  document.addEventListener('visibilitychange', check);
+  check();
 })();

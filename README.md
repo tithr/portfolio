@@ -38,7 +38,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 
 - `styles.css`: um arquivo só, organizado por seção.
 - `site.js`: rolagem suave (Lenis, em `lenis.min.js`), pausa das animações fora da tela, compartilhar no story e contagem de visitas.
-- `i18n.js`: textos em inglês.
+- `i18n.js`: a troca de idioma. os textos em inglês ficam em `i18n-en.js`, que só é baixado por quem lê em inglês.
 - `lp-mesh.js`: o gradiente em movimento do topo do nevy.
 - `lp-ano-novo.js`: fogos, luzes e confete, de 26 de dezembro a 6 de janeiro.
 - `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página.
@@ -54,6 +54,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 
 - `cloudflare/`: o Worker, com a lista beta, a medição e o painel de métricas, e o esquema do banco D1.
 - `tools/build-nevy.js`: monta o site do nevy em `dist-nevy/`, a partir das páginas da raiz.
+- `tools/imagens.py`: gera as versões menores dos prints. rode ao trocar um print.
 - `tools/legal-do-app.py`: copia a política e os termos do código do app para o site.
 
 ## rodando
@@ -77,11 +78,13 @@ node tools/check-i18n.js        # aponta texto sem tradução
 
 ## tradução (pt/en)
 
-- o português é o texto escrito no html; o inglês fica em `i18n.js`.
+- o português é o texto escrito no html; o inglês fica em `i18n-en.js`.
 - todo texto visível leva `data-i18n="chave"`; atributos usam `data-i18n-attr="alt:chave"`. Texto que não se traduz (código, nomes) leva `data-i18n-skip`.
 - o idioma escolhido vale para todas as páginas (fica salvo no navegador).
 - página nova: inclua `i18n.js`, `lenis.min.js`, `site.js` e o seletor `.lang-switch`.
 
 ## cache
 
-ao mudar um `.css` ou `.js`, aumente o número do `?v=` nas páginas.
+no GitHub Pages: ao mudar um `.css` ou `.js`, aumente o número do `?v=` nas páginas (o de `i18n-en.js` fica em `i18n.js`, e o de `lp-story.js`, em `site.js`).
+
+na Cloudflare, o `build-nevy.js` troca o `?v=` pela impressão do conteúdo, e o navegador guarda os arquivos por um ano.

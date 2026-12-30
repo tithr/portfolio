@@ -28,4 +28,4 @@ d = re.search(r'year: (\d+), month: (\d+), day: (\d+)', pt); y, m, day = map(int
 PT = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(); EN = 'January February March April May June July August September October November December'.split()
 for page in ('nevy-privacidade.html', 'nevy-termos.html'):
     s = open(page).read(); s, n = re.subn(r'versão [\d.]+, de [^.]*\.', 'versão %s, de %d de %s de %d.' % (V['LegalInfo.version'], day, PT[m - 1], y), s); assert n == 1; open(page, 'w').write(s)
-s = open('i18n.js').read(); s, n = re.subn(r"version [\d.]+, \w+ \d+, \d+\.", 'version %s, %s %d, %d.' % (V['LegalInfo.version'], EN[m - 1], day, y), s); assert n == 1; open('i18n.js', 'w').write(s)
+s = open('i18n-en.js').read(); s, n = re.subn(r"version [\d.]+, \w+ \d+, \d+\.", 'version %s, %s %d, %d.' % (V['LegalInfo.version'], EN[m - 1], day, y), s); assert n == 1; open('i18n-en.js', 'w').write(s)

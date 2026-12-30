@@ -34,20 +34,19 @@
     }
   }
 
+  // o peso de cada cor é exp(-(dx² + dy²)k) = exp(-dx²k) · exp(-dy²k): basta calcular por coluna e por linha
+  var EX = new Float32Array(16 * W), EY = new Float32Array(16 * H), K = 1 / (2 * SIGMA * SIGMA);
   function draw(t) {
     place(t);
-    var d = img.data, k = 1 / (2 * SIGMA * SIGMA), i = 0;
-    for (var y = 0; y < H; y++) {
-      var v = y / (H - 1);
-      for (var x = 0; x < W; x++) {
-        var u = x / (W - 1), r = 0, g = 0, b = 0, s = 0;
-        for (var p = 0; p < 16; p++) {
-          var dx = u - pts[p][0], dy = v - pts[p][1];
-          var w = Math.exp(-(dx * dx + dy * dy) * k);
-          s += w; r += colors[p][0] * w; g += colors[p][1] * w; b += colors[p][2] * w;
-        }
-        d[i++] = r / s; d[i++] = g / s; d[i++] = b / s; d[i++] = 255;
-      }
+    var d = img.data, i = 0, p, x, y;
+    for (p = 0; p < 16; p++) {
+      for (x = 0; x < W; x++) { var dx = x / (W - 1) - pts[p][0]; EX[x * 16 + p] = Math.exp(-dx * dx * K); }
+      for (y = 0; y < H; y++) { var dy = y / (H - 1) - pts[p][1]; EY[y * 16 + p] = Math.exp(-dy * dy * K); }
+    }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var r = 0, g = 0, b = 0, s = 0;
+      for (p = 0; p < 16; p++) { var w = EX[x * 16 + p] * EY[y * 16 + p], c = colors[p]; s += w; r += c[0] * w; g += c[1] * w; b += c[2] * w; }
+      d[i++] = r / s; d[i++] = g / s; d[i++] = b / s; d[i++] = 255;
     }
     ctx.putImageData(img, 0, 0);
   }
@@ -63,10 +62,13 @@
   requestAnimationFrame(function () { host.classList.add('on'); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var start = performance.now(), last = 0, visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
-  (function loop(now) {
-    if (visible && !document.hidden && now - last > 30) { last = now; draw(((now - start) / 1000 * SPEED) % 7200); }
-    requestAnimationFrame(loop);
-  })(start);
+  var start = performance.now(), last = 0, visible = true, id = 0;
+  function loop(now) {
+    if (now - last > 38) { last = now; draw(((now - start) / 1000 * SPEED) % 7200); }
+    id = requestAnimationFrame(loop);
+  }
+  function check() { var on = visible && !document.hidden; if (on && !id) id = requestAnimationFrame(loop); if (!on && id) { cancelAnimationFrame(id); id = 0; } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; check(); }).observe(host);
+  document.addEventListener('visibilitychange', check);
+  check();
 })();

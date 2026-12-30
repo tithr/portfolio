@@ -1,13 +1,33 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // rolagem suave igual nas três páginas
-  if (window.Lenis && !reduce) {
-    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false, wheelMultiplier: 0.9, touchMultiplier: 1, anchors: { offset: -88 } });
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+  const base = document.currentScript.src.replace(/site\.js.*$/, '');
+  const add = (file) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + file; s.onload = ok; s.onerror = () => no(new Error(file)); document.head.appendChild(s); });
+
+  // rolagem suave só com mouse ou trackpad: no celular o toque já é suave, então nem baixa o Lenis
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) add('lenis.min.js').then(() => {
+    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false, wheelMultiplier: 0.9, touchMultiplier: 1 });
+    let id = 0, busy = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      if (lenis.isScrolling) busy = time;
+      id = time - busy < 400 ? requestAnimationFrame(raf) : 0; // parado, não gasta nada
+    };
+    const wake = () => { if (id) return; busy = performance.now(); lenis.time = 0; id = requestAnimationFrame(raf); };
+    ['wheel', 'click', 'keydown', 'scroll'].forEach((e) => addEventListener(e, wake, { passive: true, capture: true }));
     window.trScroll = lenis;
-  }
+    // links para seções: a conta do Lenis erra quando a página já foi rolada (por causa do zoom do body)
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      const to = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!to) return;
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      lenis.scrollTo(to.getBoundingClientRect().top + scrollY - 88);
+      to.setAttribute('tabindex', to.getAttribute('tabindex') || '-1'); to.focus({ preventScroll: true });
+    });
+  }, () => {});
 
   // animações infinitas param quando saem da tela, para poupar bateria
   const animated = document.querySelectorAll('.hero, .project-art, .scroll-screen');
@@ -18,6 +38,10 @@
     animated.forEach((el) => io.observe(el));
   }
 
+  // o desenho da imagem do story só é baixado quando alguém abre o compartilhar
+  let story = null;
+  const getStory = () => story || (story = add('lp-story.js?v=5').catch((e) => { story = null; throw e; }));
+
   // botão compartilhar: abre a lista de onde começa o story (início da página ou uma seção)
   document.querySelectorAll('[data-share-toggle]').forEach((tg) => {
     const box = document.getElementById(tg.getAttribute('aria-controls'));
@@ -25,6 +49,7 @@
       const open = tg.getAttribute('aria-expanded') !== 'true';
       tg.setAttribute('aria-expanded', String(open));
       if (box) box.hidden = !open;
+      if (open) getStory().catch(() => {});
     });
   });
 
@@ -41,6 +66,7 @@
       const url = (document.querySelector('link[rel="canonical"]')?.href || location.href.split('#')[0]) + (id ? '#' + id : '');
       const name = document.querySelector('.mark')?.textContent.startsWith('nevy') ? 'nevy' : 'tiago-rosario';
       try {
+        await getStory();
         const blob = await window.nevyStory(id);
         const file = new File([blob], name + '.jpg', { type: 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
