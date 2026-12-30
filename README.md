@@ -67,7 +67,7 @@ node tools/check-i18n.js        # aponta texto sem tradução
 ## publicação
 
 - **portfólio:** cada push na `main` atualiza o GitHub Pages.
-- **nevy:** ainda não publica sozinho. depois de montar com `build-nevy.js`, é preciso enviar para a Cloudflare. o branch `nevy-dist` guarda o último site montado.
+- **nevy:** cada push na `main` também publica na Cloudflare, que roda `npx wrangler deploy` na pasta `cloudflare/`. a montagem com `build-nevy.js` acontece junto.
 
 ## regras
 
