@@ -497,11 +497,11 @@ footer a { color: var(--ink); }
 .lp .ipad-screen { position: relative; aspect-ratio: 1200 / 1741; border-radius: 3.6% / 2.6%; overflow: hidden; box-shadow: 0 0 0 1.5px #000; background: #000; }
 .lp .ipad-screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 
-/* Natal: luzes sob a barra e neve no topo da landing (lp-natal.js, só de 1/12 a 6/1) */
-.lp-natal { position: absolute; z-index: 1; left: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease-out; }
-.lp-natal.on { opacity: 1; }
+/* ano novo: fogos, luzes e confete no topo da landing (lp-ano-novo.js, só de 26/12 a 6/1) */
+.lp-festa { position: absolute; z-index: 1; left: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease-out; }
+.lp-festa.on { opacity: 1; }
 .lp .lang-switch, .lp-hero-copy { position: relative; z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .lp-natal { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-festa { transition: none; } }
 
 /* lista beta e páginas legais */
 a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
