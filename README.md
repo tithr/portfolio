@@ -13,7 +13,7 @@ portfólio de Tiago Rosario, estudante de Ciência da Computação que desenha e
 
 ## nevy
 
-<a href="https://nevy.pages.dev"><img src="img/og/nevy-2027.jpg" alt="nevy: registre o que você come com uma foto. Lista beta a partir de 12/02" width="100%"></a>
+<a href="https://nevy.pages.dev"><img src="img/og/nevy-foto-2027.jpg" alt="nevy: tire a foto, o nevy conta. Lista beta a partir de 12/02" width="100%"></a>
 
 app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com a versão para Android em desenvolvimento. a beta abre em 12 de fevereiro de 2027.
 
@@ -42,6 +42,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 - `lp-mesh.js`: o gradiente em movimento do topo do nevy.
 - `lp-ano-novo.js`: fogos, luzes e confete, de 26 de dezembro a 6 de janeiro.
 - `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página.
+- `lp-frase.js`: alterna o título do topo entre duas frases, uma por carregamento.
 - `lp-demo.js`, `lp-demo.css` e `lp-demo-alimentos.js`: a demonstração do nevy dentro do iPhone. só são baixados quando alguém toca em experimentar. os alimentos vêm do app, com `tools/demo-alimentos.py`.
 - `lp-lista.js`: a inscrição na lista beta.
 - `lp-dados.js`: a medição de visitas, anônima e sem cookies. dá para [recusar](https://nevy.pages.dev/privacidade#site).
