@@ -40,7 +40,30 @@
 
   // o desenho da imagem do story só é baixado quando alguém abre o compartilhar
   let story = null;
-  const getStory = () => story || (story = add('lp-story.js?v=6').catch((e) => { story = null; throw e; }));
+  const getStory = () => story || (story = add('lp-story.js?v=7').catch((e) => { story = null; throw e; }));
+
+  // relógio: o vídeo só é baixado quando a seção aparece, toca enquanto está na tela e pausa no toque
+  document.querySelectorAll('[data-watch]').forEach((btn) => {
+    const v = btn.querySelector('video'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lang = '', seen = false, stop = calm;
+    const go = async () => {
+      if (!seen || stop) return v.pause();
+      const now = document.documentElement.lang === 'en' ? 'en' : 'pt';
+      if (now !== lang) {
+        lang = now; btn.classList.remove('on');
+        try { // inteiro, em vez de pedaços: assim toca no Safari sem depender do servidor
+          const url = URL.createObjectURL(await (await fetch(v.dataset[now])).blob());
+          if (now !== lang) return URL.revokeObjectURL(url);
+          if (v.src) URL.revokeObjectURL(v.src);
+          v.src = url;
+        } catch (e) { lang = ''; return; }
+      }
+      v.play().then(() => btn.classList.add('on'), () => {}); // no modo pouca energia o iPhone não deixa: fica a imagem
+    };
+    btn.addEventListener('click', () => { stop = !v.paused; go(); });
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; go(); }, { threshold: .25 }).observe(btn);
+    new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  });
 
   // demonstração do nevy: só é baixada no toque
   document.querySelectorAll('[data-demo]').forEach((go) => {

@@ -12,7 +12,7 @@ const page = (s) => s
   .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
   .replaceAll('href="nevy-case"', 'href="/case"').replaceAll('href="nevy"', 'href="/"')
   .replaceAll('<link rel="icon" type="image/svg+xml" href="favicon.svg" />', '<link rel="icon" type="image/png" href="/icon.png" />\n    <link rel="apple-touch-icon" href="/icon.png" />')
-  .replace(/(href|src)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
+  .replace(/(href|src|data-pt|data-en)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
 write('index.html', page(read('nevy.html')));
 // o case usa a barra e o rodapé do nevy, sem links para o portfólio no GitHub
 const top = /<header class="nav wrap">[\s\S]*?<\/header>/, foot = /<footer class="wrap">[\s\S]*?<\/footer>/;
@@ -43,15 +43,16 @@ const stamp = (f, re) => write(f, fs.readFileSync(path.join(out, f), 'utf8').rep
 const code = fs.readdirSync(out).filter((f) => /\.(js|css)$/.test(f));
 for (const f of ['styles.css', 'lp-demo.css']) stamp(f, /(url\(["']?\/?)(fonts\/[\w.-]+)(?:\?[^"')]*)?(["']?\))/g);
 stamp('lp-demo.js', /(')(img\/nevy\/[\w.-]+\.webp)(')/g);
+stamp('i18n-en.js', /(')(img\/nevy\/[\w.-]+\.webp)(')/g); // antes do i18n.js, que leva a impressão deste
 for (const f of ['i18n.js', 'site.js']) stamp(f, /(')((?:i18n-en|lenis\.min|lp-story|lp-demo|lp-demo-alimentos)\.(?:js|css))(?:\?v=\d+)?(')/g);
 for (const f of fs.readdirSync(out).filter((n) => n.endsWith('.html'))) {
-  stamp(f, /((?:src|href)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png))(?:\?v=\d+)?(")/g);
+  stamp(f, /((?:src|href|data-pt|data-en)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png|mp4))(?:\?v=\d+)?(")/g);
   stamp(f, /((?:srcset|imagesrcset)="|, )\/?(img\/nevy\/[\w.-]+\.webp)( \d+w)/g);
 }
 const forever = ['/fonts/*', '/img/nevy/*', '/icon.png', ...code.map((f) => '/' + f)].map((p) => `${p}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('');
 // cabeçalhos de segurança: só o próprio site roda código aqui, e ninguém embute a página em outra
 write('_headers', `/*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://script.google.com https://script.googleusercontent.com; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://script.google.com https://script.googleusercontent.com; font-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

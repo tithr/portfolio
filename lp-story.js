@@ -89,8 +89,8 @@
       var b = li.querySelector('b'), s = li.querySelector('span'), i = li.querySelector('i');
       return b ? { t: clean(b), d: clean(s), s: clean(i) } : { t: clean(li), d: '', s: '' };
     });
-    var imgs = pick('.phone-screen img, .ipad-screen img');
-    return { el: el, eyebrow: clean(pick('.eyebrow')[0]), title: clean(title), text: clean(text), items: items, imgs: imgs, tablet: !!pick('.ipad-screen')[0], hero: !id || el === document.querySelector('main section') };
+    var imgs = pick('.phone-screen img, .ipad-screen img, .lp-watch img');
+    return { el: el, eyebrow: clean(pick('.eyebrow')[0]), title: clean(title), text: clean(text), items: items, imgs: imgs, tablet: !!pick('.ipad-screen')[0], watch: !!pick('.lp-watch')[0], hero: !id || el === document.querySelector('main section') };
   }
 
   window.nevyStory = async function (id) {
@@ -122,7 +122,9 @@
     if (s.text) y += write(ctx, s.text, M, y, { size: s.imgs.length || s.items.length ? 38 : 50, min: 34, rows: s.imgs.length || s.items.length ? 5 : 10, max: wide, weight: 500, track: -.02, lead: 1.42, color: '#e0e3ee' }) + 10;
 
     var top = y + 96;
-    if (s.tablet) {
+    if (s.watch) { // o relógio já vem inteiro na imagem
+      var wh = Math.min(1180, H - top - 40), ww = wh * s.imgs[0].naturalWidth / s.imgs[0].naturalHeight; ctx.drawImage(s.imgs[0], (W - ww) / 2, top - 60, ww, wh);
+    } else if (s.tablet) {
       var tw = Math.min(840, (H - top + 260) / 1.45); device(ctx, s.imgs[0], (W - tw) / 2, top, tw, true);
     } else if (s.imgs.length >= 2) {
       var front = s.hero ? s.imgs[1] : s.imgs[0], back = s.hero ? s.imgs[0] : s.imgs[1], fw = 520;
