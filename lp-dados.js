@@ -4,8 +4,8 @@
 (function () {
   if (navigator.globalPrivacyControl || navigator.webdriver || !navigator.sendBeacon) return;
   try { if (localStorage.getItem('tr-sem-medicao')) return; } catch (e) {}
-  if (!/(^|\.)(tithr\.github\.io|workers\.dev)$/.test(location.hostname)) return;
-  var URL_ = /workers\.dev$/.test(location.hostname) ? '/api/visita' : 'https://nevy.tithr.workers.dev/api/visita';
+  if (!/(^|\.)(tithr\.github\.io|tithr\.workers\.dev|nevy\.pages\.dev)$/.test(location.hostname)) return;
+  var URL_ = /\.dev$/.test(location.hostname) ? '/api/visita' : 'https://nevy.pages.dev/api/visita';
   var id = ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, function (c) { return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
   var send = function (o) { if (window.nevyParar) return; o.id = id; navigator.sendBeacon(URL_, JSON.stringify(o)); };
   var q = new URLSearchParams(location.search), ref = '';

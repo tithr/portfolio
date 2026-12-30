@@ -2,7 +2,7 @@
 // Uso: node tools/build-nevy.js [endereço]
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(root, 'dist-nevy');
-const SITE = process.argv[2] || 'https://nevy.tithr.workers.dev', OLD = 'https://tithr.github.io/portfolio';
+const SITE = process.argv[2] || 'https://nevy.pages.dev', OLD = 'https://tithr.github.io/portfolio';
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, s) => fs.writeFileSync(path.join(out, f), s);
 const page = (s) => s
@@ -22,7 +22,7 @@ write('case.html', page(read('nevy-case.html')
   .replace(/<a class="case-more"[\s\S]*?<\/a>/, '')
   .replace(/<a href="\.\/#contato" data-i18n="case\.follow\.cta">[\s\S]*?<\/a>/, '<a href="/#avisar" data-i18n="lp.cta">entrar na lista beta</a>')
   .replace('content="Tiago Rosario" />', 'content="nevy" />')
-  .replace(/( *)<script src="lenis/, '$1<script src="lp-dados.js?v=2" defer></script>\n$1<script src="lenis')));
+  .replace(/( *)<script src="lenis/, '$1<script src="lp-dados.js?v=4" defer></script>\n$1<script src="lenis')));
 write('privacidade.html', page(read('nevy-privacidade.html')));
 write('termos.html', page(read('nevy-termos.html')));
 write('404.html', page(read('nevy-termos.html'))

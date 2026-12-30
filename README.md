@@ -9,16 +9,16 @@ portfólio de Tiago Rosario, estudante de Ciência da Computação que desenha e
 | site | endereço | onde roda |
 |---|---|---|
 | portfólio | [tithr.github.io/portfolio](https://tithr.github.io/portfolio/) | GitHub Pages |
-| nevy, o app | [nevy.tithr.workers.dev](https://nevy.tithr.workers.dev) | Cloudflare |
+| nevy, o app | [nevy.pages.dev](https://nevy.pages.dev) | Cloudflare |
 
 ## nevy
 
-<a href="https://nevy.tithr.workers.dev"><img src="img/og/nevy-2027.jpg" alt="nevy: registre o que você come com uma foto. Lista beta a partir de 12/02" width="100%"></a>
+<a href="https://nevy.pages.dev"><img src="img/og/nevy-2027.jpg" alt="nevy: registre o que você come com uma foto. Lista beta a partir de 12/02" width="100%"></a>
 
 app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com a versão para Android em desenvolvimento. a beta abre em 12 de fevereiro de 2027.
 
-- [entrar na lista beta](https://nevy.tithr.workers.dev/#avisar)
-- [ler o case de design e código](https://nevy.tithr.workers.dev/case)
+- [entrar na lista beta](https://nevy.pages.dev/#avisar)
+- [ler o case de design e código](https://nevy.pages.dev/case)
 
 ## outros projetos
 
@@ -44,7 +44,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 - `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página.
 - `lp-demo.js`, `lp-demo.css` e `lp-demo-alimentos.js`: a demonstração do nevy dentro do iPhone. só são baixados quando alguém toca em experimentar. os alimentos vêm do app, com `tools/demo-alimentos.py`.
 - `lp-lista.js`: a inscrição na lista beta.
-- `lp-dados.js`: a medição de visitas, anônima e sem cookies. dá para [recusar](https://nevy.tithr.workers.dev/privacidade#site).
+- `lp-dados.js`: a medição de visitas, anônima e sem cookies. dá para [recusar](https://nevy.pages.dev/privacidade#site).
 
 **imagens e fonte**
 
@@ -53,6 +53,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 
 **servidor do nevy**
 
+- `cloudflare/pages/`: o endereço curto, nevy.pages.dev. só repassa os pedidos ao Worker; o antigo nevy.tithr.workers.dev continua valendo.
 - `cloudflare/`: o Worker, com a lista beta, a medição e o painel de métricas, e o esquema do banco D1.
 - `tools/build-nevy.js`: monta o site do nevy em `dist-nevy/`, a partir das páginas da raiz.
 - `tools/imagens.py`: gera as versões menores dos prints. rode ao trocar um print.

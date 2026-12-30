@@ -8,7 +8,7 @@ const ORIGINS = ['https://tithr.github.io'];
 const CONSENT = 'v1: tenho 18 anos ou mais e aceito receber e-mails sobre a beta do nevy. Posso sair da lista quando quiser.';
 // só caracteres comuns de e-mail, começando por letra ou número (evita fórmula ao abrir a lista numa planilha)
 const EMAIL = /^[a-z0-9][a-z0-9._%+'-]{0,63}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
-const HOSTS = ['nevy.tithr.workers.dev', 'tithr.github.io'];
+const HOSTS = ['nevy.pages.dev', 'nevy.tithr.workers.dev', 'tithr.github.io'];
 
 // IPv6: um mesmo aparelho troca de endereço dentro do /64, então o limite conta o bloco
 const who = (request) => { const ip = request.headers.get('CF-Connecting-IP') || 'x'; return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; };

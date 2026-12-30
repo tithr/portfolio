@@ -148,6 +148,7 @@
     const [de, ate] = range(), mine = ++turn;
     if (!de || !ate || (de !== 'tudo' && (de > ate || span(de, ate) > 400))) { $('faixa').textContent = !de || !ate ? 'escolha as duas datas.' : de > ate ? 'a primeira data precisa vir antes da segunda.' : 'escolha até 400 dias.'; return; }
     const r = await fetch(API + 'dados?de=' + de + '&ate=' + ate); if (mine !== turn) return; if (r.status === 401) return login(); if (!r.ok) return login('não deu para carregar agora. Recarregue a página.');
+    try { localStorage.setItem('tr-sem-medicao', '1'); } catch (e) {} // quem abre o painel é o dono: as visitas deste navegador não contam
     const d = await r.json(); if (mine !== turn) return; draw(d); if ($('painel').hidden) trash(); $('entrar').hidden = true; $('painel').hidden = false;
   }
   $('ver-lista').addEventListener('click', async () => {
