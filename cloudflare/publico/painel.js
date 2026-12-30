@@ -37,7 +37,7 @@
   $('sair').addEventListener('click', async () => { await post('sair'); location.reload(); });
 
   /* gráficos: uma série cada, uma cor só, valor escrito ao lado */
-  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', ipad_s: 'iPad', watch: 'Apple Watch', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
+  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', testar: 'demonstração', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', ipad_s: 'iPad', watch: 'Apple Watch', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
   const name = (k) => NAMES[k] || k || 'não identificado';
   const day = (iso) => iso.slice(8) + '/' + iso.slice(5, 7);
   function card(title, body, hint) { const c = el('section', 'card'); c.append(el('h2', '', title)); if (hint) { const p = el('p', 'muted small', hint); p.style.margin = '-8px 0 12px'; c.append(p); } c.append(body); return c; }
@@ -80,6 +80,7 @@
       card('da visita à inscrição', bars([{ k: 'visitou', n: f.visitas }, { k: 'viu o formulário', n: f.viu }, { k: 'começou', n: f.comecou }, { k: 'se inscreveu', n: f.inscreveu }], f.visitas)),
       card('de onde vieram', bars(d.origem, total)),
       card('até onde leram', bars(d.secoes, f.visitas, (k) => (k === 'ipad' ? 'nevy no iPad' : name(k))), 'visitas que chegaram a cada parte, na ordem da página'),
+      d.demo ? card('demonstração', bars(d.demo, f.visitas, (k) => k), 'visitas que usaram o nevy de teste na página') : '',
       ...(one ? [] : [card('hora do dia', byHour())]),
       card('aparelho', bars(d.aparelho, total)), card('navegador', bars(d.navegador, total)),
       card('estado', bars(d.estado, br), 'só visitas do Brasil, estimado pela conexão'), card('país', bars(d.pais, total, (k) => { try { return new Intl.DisplayNames('pt-BR', { type: 'region' }).of(k.toUpperCase()); } catch (e) { return name(k); } })),

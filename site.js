@@ -42,6 +42,25 @@
   let story = null;
   const getStory = () => story || (story = add('lp-story.js?v=5').catch((e) => { story = null; throw e; }));
 
+  // demonstração do nevy: só é baixada no toque
+  document.querySelectorAll('[data-demo]').forEach((go) => {
+    const sec = go.closest('section'), label = go.querySelector('span');
+    const show = (key, pt) => { label.textContent = window.trI18n ? window.trI18n.say(key, pt) : pt; };
+    const css = () => new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'lp-demo.css?v=1'; l.onload = ok; l.onerror = no; document.head.appendChild(l); });
+    go.addEventListener('click', async () => {
+      if (go.getAttribute('aria-busy') === 'true') return;
+      go.setAttribute('aria-busy', 'true'); show('lp.demo.load', 'carregando…');
+      try {
+        await Promise.all([css(), add('lp-demo-alimentos.js?v=1'), add('lp-demo.js?v=1')]);
+        const screen = go.parentElement;
+        window.nevyDemo.open(screen, () => { sec.querySelector('.lp-demo-end').hidden = false; });
+        sec.classList.add('ready'); sec.querySelector('.lp-demo-try').hidden = false; go.remove();
+        screen.querySelector('.dm').setAttribute('tabindex', '-1'); screen.querySelector('.dm').focus({ preventScroll: true });
+      } catch (e) { go.removeAttribute('aria-busy'); show('lp.demo.fail', 'não carregou. toque para tentar de novo'); }
+    });
+    sec.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => window.nevyDemo && window.nevyDemo.type(b.textContent.trim())));
+  });
+
   // botão compartilhar: abre a lista de onde começa o story (início da página ou uma seção)
   document.querySelectorAll('[data-share-toggle]').forEach((tg) => {
     const box = document.getElementById(tg.getAttribute('aria-controls'));

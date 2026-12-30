@@ -42,6 +42,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 - `lp-mesh.js`: o gradiente em movimento do topo do nevy.
 - `lp-ano-novo.js`: fogos, luzes e confete, de 26 de dezembro a 6 de janeiro.
 - `lp-story.js`: desenha na hora a imagem do "compartilhar no story", a partir do que está na página.
+- `lp-demo.js`, `lp-demo.css` e `lp-demo-alimentos.js`: a demonstração do nevy dentro do iPhone. só são baixados quando alguém toca em experimentar. os alimentos vêm do app, com `tools/demo-alimentos.py`.
 - `lp-lista.js`: a inscrição na lista beta.
 - `lp-dados.js`: a medição de visitas, anônima e sem cookies. dá para [recusar](https://nevy.tithr.workers.dev/privacidade#site).
 

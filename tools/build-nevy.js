@@ -29,7 +29,7 @@ write('404.html', page(read('nevy-termos.html'))
   .replace(/<article class="legal wrap">[\s\S]*<\/article>/, '<article class="legal wrap"><h1 data-i18n="e404.h">página não encontrada</h1><p><a href="/" data-i18n="e404.a">voltar para o início</a></p></article>')
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />')
   .replace(/<title[^>]*>[^<]*/, '<title data-i18n="e404.t">nevy · página não encontrada'));
-for (const f of ['i18n.js', 'i18n-en.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-ano-novo.js', 'lp-story.js', 'styles.css']) write(f, read(f));
+for (const f of ['i18n.js', 'i18n-en.js', 'lenis.min.js', 'lp-dados.js', 'lp-mesh.js', 'lp-ano-novo.js', 'lp-story.js', 'lp-demo.js', 'lp-demo.css', 'lp-demo-alimentos.js', 'styles.css']) write(f, read(f));
 write('lp-lista.js', read('lp-lista.js').replace(/var ENDPOINT = '[^']*'/, "var ENDPOINT = '/api/lista'"));
 write('site.js', read('site.js').replace('page: window.location.pathname', "page: 'nevy' + window.location.pathname"));
 fs.cpSync(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true });
@@ -41,8 +41,9 @@ fs.copyFileSync(path.join(root, 'cloudflare/icon.png'), path.join(out, 'icon.png
 const hash = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 10);
 const stamp = (f, re) => write(f, fs.readFileSync(path.join(out, f), 'utf8').replace(re, (all, a, file, z) => (fs.existsSync(path.join(out, file)) ? a + file + '?h=' + hash(file) + z : all)));
 const code = fs.readdirSync(out).filter((f) => /\.(js|css)$/.test(f));
-stamp('styles.css', /(url\(["']?\/?)(fonts\/[\w.-]+)(?:\?[^"')]*)?(["']?\))/g);
-for (const f of ['i18n.js', 'site.js']) stamp(f, /(')((?:i18n-en|lenis\.min|lp-story)\.js)(?:\?v=\d+)?(')/g);
+for (const f of ['styles.css', 'lp-demo.css']) stamp(f, /(url\(["']?\/?)(fonts\/[\w.-]+)(?:\?[^"')]*)?(["']?\))/g);
+stamp('lp-demo.js', /(')(img\/nevy\/[\w.-]+\.webp)(')/g);
+for (const f of ['i18n.js', 'site.js']) stamp(f, /(')((?:i18n-en|lenis\.min|lp-story|lp-demo|lp-demo-alimentos)\.(?:js|css))(?:\?v=\d+)?(')/g);
 for (const f of fs.readdirSync(out).filter((n) => n.endsWith('.html'))) {
   stamp(f, /((?:src|href)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png))(?:\?v=\d+)?(")/g);
   stamp(f, /((?:srcset|imagesrcset)="|, )\/?(img\/nevy\/[\w.-]+\.webp)( \d+w)/g);

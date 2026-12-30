@@ -23,7 +23,7 @@
     <meta name="theme-color" content="#07090e" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/nevy/16-hoje.webp" imagesrcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" imagesizes="210px" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=66" />
+    <link rel="stylesheet" href="styles.css?v=67" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"nevy","operatingSystem":"iOS, iPadOS","applicationCategory":"HealthApplication","inLanguage":"pt-BR","description":"App de iPhone e iPad para registrar comida, treino e corrida com poucos toques. Em desenvolvimento.","author":{"@type":"Person","name":"Tiago Rosario","url":"https://tithr.github.io/portfolio/"}}</script>
   </head>
   <body class="case-page lp">
@@ -61,6 +61,26 @@
           <figure class="phone android lp-back"><div class="phone-screen"><img data-i18n-attr="alt:alt.and3" src="img/nevy/32-android-widgets.webp" srcset="img/nevy/32-android-widgets-480.webp 480w, img/nevy/32-android-widgets-640.webp 640w, img/nevy/32-android-widgets.webp 804w" sizes="210px" alt="widgets do nevy na tela inicial do Android, com calorias, proteína e água." width="804" height="1789" decoding="async" /></div></figure>
           <figure class="phone lp-front"><div class="phone-screen"><img data-i18n-attr="alt:alt.hoje" src="img/nevy/16-hoje.webp" srcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" sizes="210px" alt="tela do dia com a lista de refeições, o total de calorias, os macros e o botão de câmera no centro." width="402" height="874" fetchpriority="high" decoding="async" /></div></figure>
         </div>
+      </section>
+
+      <section class="lp-section lp-split lp-demo wrap" id="testar">
+        <div class="lp-split-copy">
+          <p class="eyebrow" data-i18n="lp.demo.e">experimente</p>
+          <h2 data-i18n="lp.demo.h">teste o nevy aqui mesmo.</h2>
+          <p data-i18n="lp.demo.p">escreva o que comeu, fotografe um prato de exemplo ou some um copo de água, e veja o dia mudar.</p>
+          <p class="lp-demo-note" data-i18n="lp.demo.note">é uma demonstração com alguns alimentos comuns, não o app completo. O que você escrever não sai do seu navegador.</p>
+          <div class="lp-demo-try" hidden>
+            <p data-i18n="lp.demo.try">sem ideia? toque em uma:</p>
+            <ul>
+              <li><button type="button" data-say data-i18n="lp.demo.t1">duas maçãs</button></li>
+              <li><button type="button" data-say data-i18n="lp.demo.t2">arroz, feijão e 150g de frango</button></li>
+              <li><button type="button" data-say data-i18n="lp.demo.t3">pão de queijo e café com leite</button></li>
+              <li><button type="button" data-say data-i18n="lp.demo.t4">um copo de água</button></li>
+            </ul>
+          </div>
+          <p class="lp-demo-end" hidden><span data-i18n="lp.demo.end">gostou? o app faz isso com muito mais alimentos.</span> <a class="lp-btn" href="#avisar" data-i18n="lp.cta">entrar na lista beta</a></p>
+        </div>
+        <figure class="phone lp-demo-phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.hoje2" src="img/nevy/16-hoje.webp" srcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" sizes="210px" alt="tela do dia com refeições, total de 1.179 calorias e macros." width="402" height="874" loading="lazy" decoding="async" /><button type="button" class="lp-demo-go" data-demo><span data-i18n="lp.demo.go">experimentar</span></button></div></figure>
       </section>
 
       <section class="lp-section wrap" id="como">
@@ -187,7 +207,7 @@
         <p class="eyebrow" data-i18n="lp.build.e">em construção</p>
         <div class="case-copy">
           <h2 data-i18n="lp.build.h">onde o projeto está.</h2>
-          <p data-i18n="lp.build.p">o nevy ainda não está na App Store. Ele está em desenvolvimento e em testes no iPhone e no iPad. A versão para Android também está em desenvolvimento. As telas de iPhone e iPad desta página são do app de verdade, rodando. As de Android são do projeto. Algumas coisas ainda vão mudar até o lançamento.</p>
+          <p data-i18n="lp.build.p">o nevy ainda não está na App Store. Ele está em desenvolvimento e em testes no iPhone e no iPad. A versão para Android também está em desenvolvimento. As imagens de iPhone e iPad desta página são do app de verdade, rodando; a demonstração é uma recriação. As de Android são do projeto. Algumas coisas ainda vão mudar até o lançamento.</p>
         </div>
         <ol class="case-timeline">
           <li><b data-i18n="t1.b">definição</b><span data-i18n="t1.s">escopo, revisão do Figma e arquitetura</span><i data-i18n="st.done">feito</i></li>
@@ -251,6 +271,6 @@
     <script src="lp-mesh.js?v=4" defer></script>
     <script src="lp-ano-novo.js?v=2" defer></script>
     <script src="lp-lista.js?v=6" defer></script>
-    <script src="site.js?v=6" defer></script>
+    <script src="site.js?v=7" defer></script>
   </body>
 </html>

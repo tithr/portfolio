@@ -1,5 +1,9 @@
 // textos em inglês. Só é baixado por quem vê o site em inglês (i18n.js)
 window.trEN = {
+    'lp.demo.e': 'try it', 'lp.demo.h': 'try nevy right here.', 'lp.demo.p': 'type what you ate, photograph a sample plate or add a glass of water, and watch the day change.',
+    'lp.demo.note': 'this is a demo with some common foods, not the full app. What you type never leaves your browser.',
+    'lp.demo.try': 'no ideas? tap one:', 'lp.demo.t1': 'two apples', 'lp.demo.t2': 'rice, beans and 150g of chicken', 'lp.demo.t3': 'cheese bread and coffee with milk', 'lp.demo.t4': 'a glass of water',
+    'lp.demo.end': 'liked it? the app does this with many more foods.', 'lp.demo.go': 'try it', 'lp.demo.load': 'loading…', 'lp.demo.fail': 'could not load. tap to try again',
     'lp.watch.e': 'Apple Watch', 'lp.watch.h': 'your day on your wrist.', 'lp.watch.p': 'see the day\'s calories, protein and water without picking up the iPhone, add a glass of water with one tap and start a run, a walk or a workout from the watch.',
     'alt.watch': 'nevy screen introducing the app on Apple Watch, with run, walk and gym.', 'share.s.watch': 'Apple Watch',
     'site.p2': 'The state is estimated from the connection, without using the device location. If you would rather stay out, tap below. The choice applies to this browser.',
@@ -108,7 +112,7 @@ window.trEN = {
     'lp.p3.h': 'delete everything', 'lp.p3.p': 'one tap in settings deletes the account and the records.',
     'lp.build.e': 'in progress',
     'lp.build.h': 'where the project is.',
-    'lp.build.p': 'nevy is not on the App Store yet. It is in development and being tested on iPhone and iPad. The Android version is in development too. The iPhone and iPad screens on this page are the real app, running. The Android ones are from the project. Some things will still change before launch.',
+    'lp.build.p': 'nevy is not on the App Store yet. It is in development and being tested on iPhone and iPad. The Android version is in development too. The iPhone and iPad images on this page are the real app, running; the demo is a recreation. The Android ones are from the project. Some things will still change before launch.',
     'lp.end.e': 'beta list',
     'lp.end.cta': 'beta on Feb 12<span>.</span>',
     'lp.end.note': 'from Feb 12, nevy will be open to the beta list. A chance to test the app before everyone else.',

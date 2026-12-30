@@ -3,7 +3,7 @@
   const base = document.currentScript.src.replace(/i18n\.js.*$/, '');
   let EN = null, loading = null;
   const load = () => loading || (loading = new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = base + 'i18n-en.js?v=1';
+    const s = document.createElement('script'); s.src = base + 'i18n-en.js?v=2';
     s.onload = () => { EN = window.trEN; ok(); }; s.onerror = () => { loading = null; no(new Error('i18n')); };
     document.head.appendChild(s);
   }));
