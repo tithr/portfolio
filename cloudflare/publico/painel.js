@@ -5,7 +5,7 @@
   const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, '0')).join('');
   const code = (/^#criar=([0-9a-f]{64})$/.exec(location.hash) || [])[1];
   if (code) history.replaceState(null, '', '/metricspanel');
-  let rows = [], now = null, turn = 0;
+  let people = [], now = null, turn = 0;
 
   async function derive(pass, salt) {
     const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
@@ -36,56 +36,102 @@
   });
   $('sair').addEventListener('click', async () => { await post('sair'); location.reload(); });
 
-  /* gráficos: uma série cada, uma cor só, valor escrito ao lado */
-  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', testar: 'demonstração', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', ipad_s: 'iPad', watch: 'Apple Watch', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
-  const name = (k) => NAMES[k] || k || 'não identificado';
-  const day = (iso) => iso.slice(8) + '/' + iso.slice(5, 7);
-  function card(title, body, hint) { const c = el('section', 'card'); c.append(el('h2', '', title)); if (hint) { const p = el('p', 'muted small', hint); p.style.margin = '-8px 0 12px'; c.append(p); } c.append(body); return c; }
-  function bars(list, total, label = name) {
-    const box = el('div'); if (!list.some((d) => d.n)) return el('p', 'empty', 'ainda sem dados neste período.');
-    const max = Math.max(...list.map((d) => d.n));
-    list.forEach((d) => { const r = el('div', 'row'), t = el('span', '', label(d.k)), tr = el('span'), i = el('i'), n = el('em', '', nf.format(d.n) + ' '); t.title = label(d.k); i.style.width = (d.n / max * 100) + '%'; tr.append(i); n.append(el('small', '', pct(d.n, total))); r.append(t, tr, n); box.append(r); });
+  /* peças da tela: linha que enche, anel, colunas */
+  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', testar: 'experimente', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', watch: 'Apple Watch', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
+  const name = (k) => NAMES[k] || k || 'não identificado', visits = (n) => nf.format(n) + (n === 1 ? ' visita' : ' visitas');
+  const day = (iso) => iso.slice(8) + '/' + iso.slice(5, 7), none = () => el('p', 'vazio', 'ainda sem dados neste período.');
+  const part = (title, hint, body) => { const f = document.createDocumentFragment(); f.append(el('h2', '', title)); if (hint) f.append(el('p', 'soft', hint)); f.append(body); return f; };
+  const block = (...x) => { const d = el('div'); d.append(...x); return d; }, pair = (...x) => { const d = el('div', 'dupla'); d.append(...x); return d; };
+  // a cápsula enche na proporção do total, e não da maior linha: metade cheia é metade das pessoas
+  function rows(list, total, color = '', label = name) {
+    if (!list.some((d) => d.n)) return none();
+    const ul = el('ul', 'lin ' + color);
+    list.forEach((d) => { const li = el('li', d.n ? '' : 'zero'), i = el('i'); i.dataset.w = Math.min(100, total ? d.n / total * 100 : 0) + '%'; li.append(i, el('span', '', label(d.k)), el('b', '', nf.format(d.n)), el('small', '', pct(d.n, total))); ul.append(li); });
+    return ul;
+  }
+  function rings(list) {
+    const box = el('div', 'aneis'), NS = 'http://www.w3.org/2000/svg';
+    list.forEach(({ k, n, of, c, hint }) => {
+      const a = el('div', 'anel'), d = el('div'), svg = document.createElementNS(NS, 'svg'), len = 2 * Math.PI * 52, p = of ? Math.min(1, n / of) : 0; svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < (p ? 2 : 1); i++) { const o = document.createElementNS(NS, 'circle'); o.setAttribute('cx', 60); o.setAttribute('cy', 60); o.setAttribute('r', 52); if (i) { o.style.strokeDasharray = len; o.style.strokeDashoffset = len; o.dataset.o = len * (1 - p); o.style.setProperty('--traco', c); } svg.append(o); }
+      d.append(svg, el('b', '', nf.format(n))); const t = el('p', '', k); t.append(el('small', '', hint || pct(n, of))); a.append(d, t); box.append(a);
+    });
     return box;
   }
   const tip = $('tip');
   function cols(list, label, ends) {
-    const wrap = el('div'); if (!list.some((d) => d.n)) return el('p', 'empty', 'ainda sem dados neste período.');
-    const max = Math.max(2, ...list.map((d) => d.n)), top = max + (max % 2), c = el('div', 'cols');
+    if (!list.some((d) => d.n || d.i)) return none();
+    const wrap = el('div', 'grafico'), max = Math.max(1, ...list.map((d) => d.n)), c = el('div', 'cols');
     list.forEach((d) => {
-      const b = el('button'), i = el('i'), text = label(d); b.type = 'button'; b.setAttribute('aria-label', text); i.style.height = (d.n / top * 100) + '%'; b.append(i);
-      const show = () => { tip.textContent = text; tip.hidden = false; const r = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(8, r.bottom - d.n / top * r.height - tip.offsetHeight - 8) + 'px'; };
+      const b = el('button', d.n ? '' : 'zero'), i = el('i'), text = label(d); b.type = 'button'; b.setAttribute('aria-label', text); i.dataset.h = (d.n / max * 88) + '%'; if (d.i) b.append(el('u')); b.append(i);
+      const show = () => { tip.textContent = text; tip.hidden = false; const r = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(8, i.getBoundingClientRect().top - tip.offsetHeight - 22) + 'px'; };
       b.addEventListener('pointerenter', show); b.addEventListener('focus', show); b.addEventListener('click', show); b.addEventListener('pointerleave', () => { tip.hidden = true; }); b.addEventListener('blur', () => { tip.hidden = true; }); c.append(b);
     });
-    const ax = el('div', 'axis'); ends.forEach((t) => ax.append(el('span', '', t))); wrap.append(el('p', 'max', nf.format(top)), c, ax); return wrap;
+    const ax = el('div', 'eixo'); ends.forEach((t) => ax.append(el('span', '', t))); wrap.append(c, ax); return wrap;
   }
   addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+  const cover = (n, text, pill) => { const c = el('div', 'capa'); c.append(el('strong', '', nf.format(n)), el('span', '', text)); if (pill) c.append(el('em', '', pill)); return c; };
+  const say = (html) => { const p = el('p', 'fala'); html.forEach((x) => p.append(typeof x === 'string' ? x : el('b', '', x[0]))); return p; };
+  const put = (id, ...x) => document.querySelector('[data-tela="' + id + '"]').replaceChildren(...x.filter(Boolean));
+  // enche as cápsulas, os anéis e as colunas da tela que está aberta
+  const fill = () => requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelectorAll('.tela:not([hidden]) [data-w]').forEach((e) => { e.style.width = e.dataset.w; }); document.querySelectorAll('.tela:not([hidden]) [data-h]').forEach((e) => { e.style.height = e.dataset.h; }); document.querySelectorAll('.tela:not([hidden]) [data-o]').forEach((e) => { e.style.strokeDashoffset = e.dataset.o; }); dispatchEvent(new Event('painel-mudou')); }));
 
+  const BLUE = '127,147,245', SKY = '124,200,242', GOLD = '255,180,94', LEAF = '70,196,104';
   function draw(d) {
     const by = Object.fromEntries(d.visitas.map((v) => [v.k, v.n])), ins = Object.fromEntries(d.inscricoes.map((v) => [v.k, v.n]));
     const size = span(d.de, d.ate), one = size === 1, end = d.ate === today() ? 'hoje' : day(d.ate);
     const all = Array.from({ length: size }, (_, i) => { const k = plus(d.de, i); return { k, n: by[k] || 0, i: ins[k] || 0 }; });
-    const total = all.reduce((s, x) => s + x.n, 0), news = all.reduce((s, x) => s + x.i, 0), f = d.funil;
+    const total = all.reduce((s, x) => s + x.n, 0), news = all.reduce((s, x) => s + x.i, 0), f = d.funil, t = d.demo, sum = (l) => l.reduce((s, x) => s + x.n, 0);
     const time = d.tempo >= 60 ? Math.floor(d.tempo / 60) + 'min ' + (d.tempo % 60) + 's' : d.tempo + 's';
-    $('tiles').replaceChildren(...[['visitas', nf.format(total), one ? 'neste dia' : 'em ' + size + ' dias'], ['na lista beta', nf.format(d.lista), nf.format(news) + (news === 1 ? ' nova' : ' novas') + ' no período'], ['inscrição', pct(f.inscreveu, f.visitas), 'das visitas à página inicial'], ['tempo na página', time, 'metade fica mais que isso']].map(([a, b, c]) => { const t = el('div', 'tile'); t.append(el('span', '', a), el('b', '', b), el('small', '', c)); return t; }));
-    const h = Object.fromEntries(d.hora.map((x) => [x.k, x.n])), hours = Array.from({ length: 24 }, (_, k) => ({ k, n: h[k] || 0 })), iosTotal = d.ios.reduce((s, x) => s + x.n, 0), br = d.estado.reduce((s, x) => s + x.n, 0);
-    const visits = (n) => nf.format(n) + (n === 1 ? ' visita' : ' visitas'), byHour = () => cols(hours, (x) => `${x.k}h: ${visits(x.n)}`, ['0h', '6h', '12h', '18h', '23h']);
-    // um dia: por hora. Mais de 3 meses: por semana, para as barras não virarem um risco
+    const h = Object.fromEntries(d.hora.map((x) => [x.k, x.n])), hours = Array.from({ length: 24 }, (_, k) => ({ k, n: h[k] || 0 })), byHour = () => cols(hours, (x) => `${x.k}h: ${visits(x.n)}`, ['0h', '6h', '12h', '18h', '23h']);
+    // mais de 3 meses: por semana, para as colunas não virarem um risco
     const weeks = size > 92 ? all.reduce((w, x, i) => { if (i % 7 === 0) w.push({ k: x.k, to: x.k, n: 0, i: 0 }); const l = w[w.length - 1]; l.n += x.n; l.i += x.i; l.to = x.k; return w; }, []) : null, list = weeks || all;
-    $('t-dias').textContent = 'visitas por ' + (one ? 'hora' : weeks ? 'semana' : 'dia');
-    $('g-dias').replaceChildren(one ? byHour() : cols(list, (x) => `${x.to && x.to !== x.k ? day(x.k) + ' a ' + day(x.to) : day(x.k)}: ${visits(x.n)}, ${nf.format(x.i)} inscriç${x.i === 1 ? 'ão' : 'ões'}`, list.length > 2 ? [day(d.de), day(list[list.length >> 1].k), end] : [day(d.de), end]));
+    const signs = (n) => nf.format(n) + (n === 1 ? ' inscrição' : ' inscrições');
+
+    // resumo
+    const diff = d.antes ? Math.round((total - d.antes) / d.antes * 100) : null, pill = diff === null ? null : diff === 0 ? 'igual ao anterior' : (diff > 0 ? '+' : '−') + nf.format(Math.abs(diff)) + '% que antes';
+    const best = d.origem[0], phone = d.aparelho[0], peak = hours.reduce((a, x) => (x.n > a.n ? x : a), hours[0]);
+    const chart = one ? byHour() : cols(list, (x) => `${x.to && x.to !== x.k ? day(x.k) + ' a ' + day(x.to) : day(x.k)}: ${visits(x.n)}, ${signs(x.i)}`, list.length > 2 ? [day(d.de), day(list[list.length >> 1].k), end] : [day(d.de), end]);
+    if (!one && news) { const l = el('p', 'leg'); l.append(el('span', '', 'visitas'), el('span', '', weeks ? 'semana com inscrição' : 'dia com inscrição')); chart.append(l); }
+    put('resumo', cover(total, total === 1 ? 'visita' : 'visitas', pill),
+      total ? say([...(best ? ['a origem mais comum foi ', [name(best.k)], ' e o aparelho, ', [name(phone.k)], '. '] : []), 'o horário mais forte é ', [peak.k + 'h'], '. metade fica mais de ', [time], '.']) : null,
+      part('visitas por ' + (one ? 'hora' : weeks ? 'semana' : 'dia'), '', chart),
+      part('da visita à inscrição', 'só da página inicial.', f.visitas ? rings([{ k: 'viram a página', n: f.visitas, of: f.visitas, c: BLUE }, { k: 'viram o formulário', n: f.viu, of: f.visitas, c: SKY }, { k: 'começaram', n: f.comecou, of: f.visitas, c: GOLD }, { k: 'se inscreveram', n: f.inscreveu, of: f.visitas, c: LEAF }]) : none()),
+      part('até onde leram', 'na ordem da página.', rows(d.secoes, f.visitas, '', (k) => (k === 'ipad' ? 'nevy no iPad' : name(k)))));
+
+    // experimente
+    const open = t.abriu || 0, R = (l) => l.map(([k, n]) => ({ k, n: t[n] || 0 })), asked = R([['ler código de barras', 'q-codigo'], ['ler tabela nutricional', 'q-tabela'], ['ditar a refeição', 'q-ditar'], ['treino', 'q-treino'], ['perfil e ajustes', 'q-ajustes']]).sort((a, b) => b.n - a.n);
+    put('teste', cover(open, open === 1 ? 'pessoa testou' : 'pessoas testaram', f.visitas ? pct(open, f.visitas) + ' das visitas' : null),
+      open ? say(['de quem abriu o experimente, ', [pct(t.refeicao, open)], ' registrou uma refeição e ', [pct(t['3mais'], open)], ' registrou três ou mais. ', [nf.format(t.inscreveu)], t.inscreveu === 1 ? ' entrou na lista beta.' : ' entraram na lista beta.']) : say(['quando alguém tocar em experimentar no site, o que a pessoa fez aparece aqui.']),
+      ...(open ? [
+        part('o que registraram', '', rings([{ k: 'refeição escrita', n: t.refeicao, of: open, c: BLUE }, { k: 'foto do prato', n: t.foto, of: open, c: GOLD }, { k: 'água', n: t.agua, of: open, c: SKY }, { k: 'entraram na lista', n: t.inscreveu, of: open, c: LEAF }])),
+        pair(block(part('como escreveram', '', rows(R([['digitaram', 'texto'], ['tocaram em uma sugestão', 'sugestao'], ['usaram refeição rápida', 'rapida'], ['escreveram algo que a demonstração não conhece', 'nao-conhece']]), open))),
+          block(part('caminho da foto', '', rows(R([['abriram a câmera', 'camera'], ['tiraram a foto', 'tirou'], ['ajustaram as gramas', 'ajustou'], ['registraram', 'foto']]), open, 'laranja')))),
+        pair(block(part('procuraram, mas só tem no app', 'o que mais despertou interesse.', rows(asked, open, 'vinho'))),
+          block(part('mexeram no dia', '', rows(R([['abriram uma refeição', 'detalhe'], ['apagaram uma refeição', 'apagou'], ['abriram os macros', 'macros'], ['tocaram em entrar na lista', 'lista']]), open, 'folha'))))] : []));
+
+    // público
+    const br = sum(d.estado), ios = sum(d.ios), land = (k) => { try { return new Intl.DisplayNames('pt-BR', { type: 'region' }).of(k.toUpperCase()); } catch (e) { return name(k); } };
+    put('publico', part('de onde vieram', '', rows(d.origem, total)), one ? null : part('hora do dia', '', byHour()),
+      pair(block(part('aparelho', '', rows(d.aparelho, total, 'agua'))), block(part('navegador', '', rows(d.navegador, total, 'agua')))),
+      pair(block(part('estado', 'só do Brasil, estimado pela conexão.', rows(d.estado, br, 'folha'))), block(part('país', '', rows(d.pais, total, 'folha', land)))),
+      part('versão do iOS', 'só quem abriu no Safari. O nevy pede iOS 26.', rows(d.ios, ios, 'laranja', (k) => 'iOS ' + k)));
+
+    // lista
+    $('lista-topo').replaceChildren(cover(d.lista, d.lista === 1 ? 'pessoa na lista' : 'pessoas na lista', news ? '+' + nf.format(news) + ' no período' : null));
+
     now = { de: d.de, ate: d.ate, n: total, total: d.total }; $('zerar').disabled = !d.total;
     $('faixa').textContent = one ? full(d.de) : full(d.de) + ' a ' + full(d.ate);
-    $('antes').disabled = $('periodo').value === 'tudo'; $('depois').disabled = d.ate >= today();
-    $('grid').replaceChildren(
-      card('da visita à inscrição', bars([{ k: 'visitou', n: f.visitas }, { k: 'viu o formulário', n: f.viu }, { k: 'começou', n: f.comecou }, { k: 'se inscreveu', n: f.inscreveu }], f.visitas)),
-      card('de onde vieram', bars(d.origem, total)),
-      card('até onde leram', bars(d.secoes, f.visitas, (k) => (k === 'ipad' ? 'nevy no iPad' : name(k))), 'visitas que chegaram a cada parte, na ordem da página'),
-      d.demo ? card('demonstração', bars(d.demo, f.visitas, (k) => k), 'visitas que usaram o nevy de teste na página') : '',
-      ...(one ? [] : [card('hora do dia', byHour())]),
-      card('aparelho', bars(d.aparelho, total)), card('navegador', bars(d.navegador, total)),
-      card('estado', bars(d.estado, br), 'só visitas do Brasil, estimado pela conexão'), card('país', bars(d.pais, total, (k) => { try { return new Intl.DisplayNames('pt-BR', { type: 'region' }).of(k.toUpperCase()); } catch (e) { return name(k); } })),
-      card('versão do iOS', bars(d.ios, iosTotal, (k) => 'iOS ' + k), 'só quem abriu no Safari. O nevy pede iOS 26'));
+    $('antes').disabled = $('periodo').value === 'tudo'; $('depois').disabled = d.ate >= today(); fill();
   }
+  // abas de baixo, como dieta e treino no app
+  const tabs = [...document.querySelectorAll('[data-aba]')];
+  function show(id, keep) {
+    tabs.forEach((b, i) => { const on = b.dataset.aba === id; if (on) { b.setAttribute('aria-current', 'page'); document.querySelector('.marca').style.transform = 'translateX(' + i * 100 + '%)'; } else b.removeAttribute('aria-current'); });
+    document.querySelectorAll('.tela').forEach((s) => { s.hidden = s.dataset.tela !== id; }); if (!keep) scrollTo(0, 0); fill();
+  }
+  tabs.forEach((b) => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.aba); show(b.dataset.aba); }));
+  const first = location.hash.slice(1); if (tabs.some((b) => b.dataset.aba === first)) show(first, true);
   /* período: sempre pelo dia de Brasília */
   const today = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
   const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -125,13 +171,13 @@
     const { lixeira } = await r.json();
     $('lixeira').replaceChildren(...(lixeira.length ? lixeira.map((x) => {
       const row = el('div', 'lote'), info = el('div', '', count(x.n) + (x.de === x.ate ? ' de ' + full(x.de) : ' de ' + full(x.de) + ' a ' + full(x.ate))), when = new Date(x.quando.replace(' ', 'T') + 'Z');
-      const left = Math.max(0, Math.ceil(30 - (Date.now() - when) / 864e5)), back = el('button', '', 'restaurar'), del = el('button', '', 'apagar de vez'); back.type = del.type = 'button';
+      const left = Math.max(0, Math.ceil(30 - (Date.now() - when) / 864e5)), back = el('button', 'brilho verde', 'restaurar'), del = el('button', '', 'apagar de vez'); back.type = del.type = 'button';
       info.append(el('small', '', 'zerado em ' + when.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '. ' + (left === 1 ? 'Some em 1 dia.' : left ? 'Some em ' + left + ' dias.' : 'Some hoje.')));
       back.addEventListener('click', () => { back.disabled = del.disabled = true; act('restaurar', { id: x.id }, count(x.n) + (x.n === 1 ? ' voltou' : ' voltaram') + ' para o painel.'); });
       let sure = 0;
       del.addEventListener('click', () => { if (!sure) { del.textContent = 'apagar mesmo? não volta'; sure = setTimeout(() => { sure = 0; del.textContent = 'apagar de vez'; }, 5000); return; } clearTimeout(sure); back.disabled = del.disabled = true; act('apagar', { id: x.id }, 'apagado de vez.'); });
       row.append(info, back, del); return row;
-    }) : [el('p', 'empty', 'a lixeira está vazia.')]));
+    }) : [el('p', 'vazio', 'a lixeira está vazia.')]));
   }
   const ask = $('confirma');
   $('zerar').addEventListener('click', () => {
@@ -149,20 +195,19 @@
     if (!de || !ate || (de !== 'tudo' && (de > ate || span(de, ate) > 400))) { $('faixa').textContent = !de || !ate ? 'escolha as duas datas.' : de > ate ? 'a primeira data precisa vir antes da segunda.' : 'escolha até 400 dias.'; return; }
     const r = await fetch(API + 'dados?de=' + de + '&ate=' + ate); if (mine !== turn) return; if (r.status === 401) return login(); if (!r.ok) return login('não deu para carregar agora. Recarregue a página.');
     try { localStorage.setItem('tr-sem-medicao', '1'); } catch (e) {} // quem abre o painel é o dono: as visitas deste navegador não contam
-    const d = await r.json(); if (mine !== turn) return; draw(d); if ($('painel').hidden) trash(); $('entrar').hidden = true; $('painel').hidden = false;
+    const d = await r.json(); if (mine !== turn) return; const start = $('painel').hidden; $('entrar').hidden = true; $('painel').hidden = false; draw(d); if (start) trash();
   }
   $('ver-lista').addEventListener('click', async () => {
-    const box = $('lista'); if (box.firstChild) { box.replaceChildren(); $('baixar').hidden = true; $('ver-lista').textContent = 'mostrar e-mails'; return; }
-    const r = await fetch(API + 'lista'); if (!r.ok) return login(); rows = (await r.json()).lista;
+    const box = $('lista'); if (box.firstChild) { box.replaceChildren(); $('baixar').hidden = true; $('ver-lista').textContent = 'mostrar e-mails'; fill(); return; }
+    const r = await fetch(API + 'lista'); if (!r.ok) return login(); people = (await r.json()).lista;
     $('ver-lista').textContent = 'esconder e-mails';
-    if (!rows.length) return box.replaceChildren(el('p', 'empty', 'ninguém na lista ainda.'));
-    const t = el('table'), head = el('tr'); ['e-mail', 'idioma', 'entrou em'].forEach((x) => head.append(el('th', '', x))); t.append(head);
-    rows.forEach((x) => { const tr = el('tr'); [x.email, x.lang, new Date(x.created_at).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })].forEach((v) => tr.append(el('td', '', v))); t.append(tr); });
-    box.replaceChildren(t); $('baixar').hidden = false;
+    if (!people.length) return box.replaceChildren(el('p', 'vazio', 'ninguém na lista ainda.'));
+    const ul = el('ul', 'lin'); people.forEach((x) => { const li = el('li'); li.append(el('span', '', x.email), el('small', '', x.lang + ' · ' + new Date(x.created_at).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' }))); ul.append(li); });
+    box.replaceChildren(ul); $('baixar').hidden = false; fill();
   });
   $('baixar').addEventListener('click', () => {
     const safe = (v) => '"' + String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"';
-    const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [['email', 'idioma', 'data'], ...rows.map((x) => [x.email, x.lang, x.created_at])].map((l) => l.map(safe).join(';')).join('\r\n')], { type: 'text/csv' })); a.download = 'lista-beta-nevy.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [['email', 'idioma', 'data'], ...people.map((x) => [x.email, x.lang, x.created_at])].map((l) => l.map(safe).join(';')).join('\r\n')], { type: 'text/csv' })); a.download = 'lista-beta-nevy.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
 
   if (code) login(); else load();

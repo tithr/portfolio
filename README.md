@@ -55,6 +55,7 @@ app que junta comida, treino e corrida. está em testes no iPhone e no iPad, com
 
 **servidor do nevy**
 
+- `cloudflare/publico/`: o painel do dono. o vidro das barras usa a [liquidGL](https://github.com/naughtyduk/liquidGL) (licença MIT), copiada em `liquidgl.js`.
 - `cloudflare/pages/`: o endereço curto, nevy.pages.dev. só repassa os pedidos ao Worker; o antigo nevy.tithr.workers.dev continua valendo.
 - `cloudflare/`: o Worker, com a lista beta, a medição e o painel de métricas, e o esquema do banco D1.
 - `tools/build-nevy.js`: monta o site do nevy em `dist-nevy/`, a partir das páginas da raiz.

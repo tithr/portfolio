@@ -15,7 +15,7 @@ window.trEN = {
     'lp.data.more': 'see or opt out',
     'site.h': 'about this website',
     'site.p1': 'The rest of this page is about the app. This website is simpler:',
-    'site.l1': '<b>visits:</b> we measure where the visit came from, the state, the type of device and browser, the language, time on the page, sections seen and buttons tapped. We do not store IP or city, do not use cookies and do not link the visit to your email. We keep this for 12 months.',
+    'site.l1': '<b>visits:</b> we measure where the visit came from, the state, the type of device and browser, the language, time on the page, sections seen and buttons tapped, including in the demo, without the text you type in it. We do not store IP or city, do not use cookies and do not link the visit to your email. We keep this for 12 months.',
     'site.l2': '<b>beta list:</b> we keep your email, language, the date and the text you agreed to, only to talk about the beta. When you reach the form, Cloudflare checks the device and IP to block bots. To leave the list, write to the contact below.',
     'site.l3': '<b>where it lives:</b> on Cloudflare, which hosts the site and may process data outside Brazil. A simple visit count also goes through Google.',
     'e404.h': 'page not found', 'e404.a': 'back to the start', 'e404.t': 'nevy · page not found',

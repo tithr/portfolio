@@ -101,22 +101,28 @@ export async function painel(request, env, url, who) {
     if (from < back(366)) from = back(366);
   }
   if (!valid(from) || !valid(to) || from > to || Date.parse(to) - Date.parse(from) > 400 * 86400e3) return json(400, { ok: false });
+  const before = (n) => new Date(Date.parse(from + 'T12:00:00Z') + n * 86400e3).toISOString().slice(0, 10);
   const q = (sql) => env.DB.prepare(sql).bind(from, to);
   const top = (col, extra = '') => q(`SELECT ${col} AS k, count(*) AS n FROM visitas WHERE dia BETWEEN ?1 AND ?2 ${extra} GROUP BY 1 ORDER BY n DESC LIMIT 8`);
   const has = (list, v) => `sum(instr(',' || ${list} || ',', ',${v},') > 0)`;
   const SEC = ['testar', 'como', 'treino', 'corrida', 'metas', 'ipad', 'android', 'watch', 'dia', 'privacidade', 'andamento', 'avisar'];
+  // demonstração ("experimente"): cada ação conta uma vez por visita
+  const DEMO = ['abriu', 'texto', 'sugestao', 'rapida', 'agua', 'camera', 'tirou', 'ajustou', 'foto', 'detalhe', 'apagou', 'macros', '3mais', 'nao-conhece', 'q-codigo', 'q-tabela', 'q-ditar', 'q-treino', 'q-ajustes', 'lista'];
+  const did = (v) => `instr(',' || acoes || ',', ',${v},') > 0`;
   const HOME = "AND pagina IN ('/', '/portfolio/nevy', '/portfolio/nevy.html')";
   const r = (await env.DB.batch([
     q("SELECT dia AS k, count(*) AS n FROM visitas WHERE dia BETWEEN ?1 AND ?2 GROUP BY dia"),
     q("SELECT date(created_at, '-3 hours') AS k, count(*) AS n FROM beta_list WHERE date(created_at, '-3 hours') BETWEEN ?1 AND ?2 GROUP BY 1"),
     env.DB.prepare('SELECT count(*) AS n FROM beta_list'),
-    q(`SELECT count(*) AS visitas, ${has('secoes', 'avisar')} AS viu, ${has('acoes', 'form-comecou')} AS comecou, ${has('acoes', 'inscreveu')} AS inscreveu, ${has('acoes', 'demo-abriu')} AS demo, ${has('acoes', 'demo-texto')} AS demo_texto, ${has('acoes', 'demo-foto')} AS demo_foto, ${has('acoes', 'demo-agua')} AS demo_agua, ${SEC.map((s) => `${has('secoes', s)} AS s_${s}`).join(', ')} FROM visitas WHERE dia BETWEEN ?1 AND ?2 ${HOME}`),
+    q(`SELECT count(*) AS visitas, ${has('secoes', 'avisar')} AS viu, ${has('acoes', 'form-comecou')} AS comecou, ${has('acoes', 'inscreveu')} AS inscreveu, ${SEC.map((s) => `${has('secoes', s)} AS s_${s}`).join(', ')} FROM visitas WHERE dia BETWEEN ?1 AND ?2 ${HOME}`),
     q(`SELECT segundos AS s FROM visitas WHERE dia BETWEEN ?1 AND ?2 ${HOME} ORDER BY segundos LIMIT 1 OFFSET (SELECT count(*) / 2 FROM visitas WHERE dia BETWEEN ?1 AND ?2 ${HOME})`),
     top("CASE WHEN utm_source <> '' THEN utm_source ELSE origem END", "AND origem <> 'interno'"), top('aparelho'), top('navegador'),
     top('estado', "AND pais = 'br' AND estado <> ''"), top('pais'), top('versao_ios', "AND versao_ios <> ''"),
     q('SELECT hora AS k, count(*) AS n FROM visitas WHERE dia BETWEEN ?1 AND ?2 GROUP BY hora'),
-    env.DB.prepare('SELECT count(*) AS n FROM visitas')
+    env.DB.prepare('SELECT count(*) AS n FROM visitas'),
+    q(`SELECT ${DEMO.map((k) => `sum(${did('demo-' + k)}) AS "${k}"`).join(', ')}, sum(${did('inscreveu')}) AS inscreveu, sum(${did('demo-texto')} OR ${did('demo-sugestao')} OR ${did('demo-rapida')}) AS refeicao FROM visitas WHERE dia BETWEEN ?1 AND ?2 AND ${did('demo-abriu')}`),
+    env.DB.prepare('SELECT count(*) AS n FROM visitas WHERE dia BETWEEN ? AND ?').bind(before(-Math.round((Date.parse(to) - Date.parse(from)) / 86400e3) - 1), before(-1))
   ])).map((x) => x.results);
   const f = r[3][0] || {};
-  return json(200, { de: from, ate: to, total: r[12][0].n, visitas: r[0], inscricoes: r[1], lista: r[2][0].n, funil: { visitas: f.visitas || 0, viu: f.viu || 0, comecou: f.comecou || 0, inscreveu: f.inscreveu || 0 }, demo: [['demo', 'abriram'], ['demo_texto', 'escreveram uma refeição'], ['demo_foto', 'registraram a foto'], ['demo_agua', 'somaram água']].map(([k, n]) => ({ k: n, n: f[k] || 0 })), secoes: SEC.map((k) => ({ k, n: f['s_' + k] || 0 })), tempo: r[4][0] ? r[4][0].s : 0, origem: r[5], aparelho: r[6], navegador: r[7], estado: r[8], pais: r[9], ios: r[10], hora: r[11] });
+  return json(200, { de: from, ate: to, total: r[12][0].n, visitas: r[0], inscricoes: r[1], lista: r[2][0].n, funil: { visitas: f.visitas || 0, viu: f.viu || 0, comecou: f.comecou || 0, inscreveu: f.inscreveu || 0 }, demo: Object.fromEntries(Object.entries(r[13][0] || {}).map(([k, n]) => [k, n || 0])), antes: r[14][0].n, secoes: SEC.map((k) => ({ k, n: f['s_' + k] || 0 })), tempo: r[4][0] ? r[4][0].s : 0, origem: r[5], aparelho: r[6], navegador: r[7], estado: r[8], pais: r[9], ios: r[10], hora: r[11] });
 }

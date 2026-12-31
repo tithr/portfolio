@@ -3,7 +3,7 @@
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const str = (v, n = 60) => String(v ?? '').toLowerCase().replace(/[^\p{L}\p{N} ._\/-]/gu, '').slice(0, n);
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v)) || 0));
-const list = (v) => (Array.isArray(v) ? v : []).slice(0, 20).map((x) => str(x, 24)).filter(Boolean).join(',');
+const list = (v) => (Array.isArray(v) ? v : []).slice(0, 48).map((x) => str(x, 24)).filter(Boolean).join(',');
 
 export function device(ua, touch) {
   const os = /iPhone/.test(ua) ? 'iphone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'ipad' : /Android/.test(ua) ? 'android' : /Macintosh/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : /Linux|CrOS/.test(ua) ? 'linux' : 'outro';
@@ -15,7 +15,7 @@ export function device(ua, touch) {
 
 export async function visita(request, env) {
   const text = await request.text();
-  if (text.length > 2000) return 413;
+  if (text.length > 3000) return 413;
   let d; try { d = JSON.parse(text); } catch { return 400; }
   if (!d || typeof d !== 'object' || !ID.test(d.id)) return 400;
   const ua = request.headers.get('User-Agent') || '';

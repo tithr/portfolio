@@ -80,7 +80,7 @@
 
   /* ---- telas ---- */
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root, host, meals = [], plate = [], busy = false, sheetFrom = null, toastId = 0, shown = 0, onLog = null;
+  var root, host, meals = [], plate = [], busy = false, sheetFrom = null, toastId = 0, shown = 0, onLog = null, logged = 0;
   var $ = function (s) { return root.querySelector(s); };
   var mark = function (n) { if (window.nevyMark) window.nevyMark(n); };
   var find = function (n) { return foods.filter(function (f) { return f.pt === n; })[0]; };
@@ -128,19 +128,19 @@
 
   function add(m, slow) {
     if (meals.length >= 14) { toast(t('full')); return false; }
-    meals.push(m); m.wait = slow && !still; draw(true); bottom();
+    meals.push(m); if (++logged === 3) mark('demo-3mais'); m.wait = slow && !still; draw(true); bottom();
     var done = function () { m.wait = false; if (meals.indexOf(m) >= 0) draw(false); if (onLog) onLog(); };
     if (m.wait) setTimeout(done, 750); else done();
     return true;
   }
-  function submit(text) { // devolve true se virou refeição
+  function submit(text, how) { // devolve true se virou refeição
     text = text.trim(); if (!text) return false;
     var w = waterIn(text), items = parse(text);
     if (!items.length && !w) { hint(t('unknown')); mark('demo-nao-conhece'); return false; }
     if (!items.length && !w.ml) { hint(t('noml')); return false; }
     hint('');
     if (!add({ text: text, items: items, ml: w ? w.ml : 0 }, true)) return false;
-    if (items.length) mark('demo-texto'); if (w && w.ml) mark('demo-agua');
+    if (items.length) mark(how || 'demo-texto'); if (w && w.ml) mark('demo-agua');
     return true;
   }
 
@@ -158,33 +158,33 @@
   function newPlate() { plate = [['brócolis', 100], ['cenoura', 50], ['carne moída', 100], ['arroz integral', 120], ['repolho', 150]].map(function (x) { return { f: find(x[0]), grams: x[1] }; }); $('.foods').innerHTML = ''; paintPlate(); }
 
   var ACT = {
-    locked: function () { if (!busy) toast(t('codeNote')); },
-    set: function () { toast(t('setNote')); }, mic: function () { toast(t('micNote')); }, train: function () { toast(t('trainNote')); },
-    macros: function (b) { var o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o); },
+    locked: function (b) { if (!busy) { toast(t('codeNote')); mark(b === $('.dm-locks button') ? 'demo-q-codigo' : 'demo-q-tabela'); } },
+    set: function () { toast(t('setNote')); mark('demo-q-ajustes'); }, mic: function () { toast(t('micNote')); mark('demo-q-ditar'); }, train: function () { toast(t('trainNote')); mark('demo-q-treino'); },
+    macros: function (b) { var o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o); mark('demo-macros'); },
     plus: function () {
       sheet('<h3>' + t('quick') + '</h3><p>' + t('quickP') + '</p><button type="button" class="dm-opt dm-glass water" data-a="glass"><span>' + t('glass') + '</span><b>250ml</b></button>' + t('list').map(function (x) { return '<button type="button" class="dm-opt dm-glass" data-quick="' + esc(x) + '"><span>' + esc(x) + '</span><b>' + num(sum(parse(x)).kcal) + 'kcal</b></button>'; }).join(''));
     },
     glass: function () { unsheet(); if (add({ text: t('water'), items: [], ml: 250 })) mark('demo-agua'); },
-    unsheet: unsheet, cam: function () { newPlate(); go('cam'); $('.go').focus({ preventScroll: true }); }, home: function () { go('day'); },
+    unsheet: unsheet, cam: function () { mark('demo-camera'); newPlate(); go('cam'); $('.go').focus({ preventScroll: true }); }, home: function () { go('day'); },
     shoot: function () {
-      if (busy) return; busy = true; $('.dm-cam').classList.add('scan'); $('.dm-say').textContent = t('seeing') + '…';
+      if (busy) return; busy = true; mark('demo-tirou'); $('.dm-cam').classList.add('scan'); $('.dm-say').textContent = t('seeing') + '…';
       setTimeout(function () { busy = false; if (!root.isConnected || !$('.dm-cam').classList.contains('on')) return; $('.dm-cam').classList.remove('scan'); $('.dm-say').textContent = t('aim'); $('.dm-scroll').scrollTop = 0; go('res'); $('.dm-res h3').focus({ preventScroll: true }); }, still ? 300 : 1700);
     },
     log: function () { go('day'); if (add({ text: t('plate'), items: plate })) mark('demo-foto'); },
-    del: function (b) { meals.splice(+b.dataset.i, 1); unsheet(); draw(false); }
+    del: function (b) { mark('demo-apagou'); meals.splice(+b.dataset.i, 1); unsheet(); draw(false); }
   };
   function click(e) {
     var b = e.target.closest('[data-a],[data-meal],[data-quick],[data-step]'); if (!b || !root.contains(b)) return;
     if (b.dataset.a) return ACT[b.dataset.a](b);
-    if (b.dataset.quick) { unsheet(); return submit(b.dataset.quick); }
-    if (b.dataset.step) { var x = plate[+b.dataset.i]; x.grams = Math.max(0, Math.min(500, x.grams + 10 * b.dataset.step)); return paintPlate(); }
-    var i = +b.dataset.meal, m = meals[i]; if (!m || m.wait) return;
+    if (b.dataset.quick) { unsheet(); return submit(b.dataset.quick, 'demo-rapida'); }
+    if (b.dataset.step) { mark('demo-ajustou'); var x = plate[+b.dataset.i]; x.grams = Math.max(0, Math.min(500, x.grams + 10 * b.dataset.step)); return paintPlate(); }
+    var i = +b.dataset.meal, m = meals[i]; if (!m || m.wait) return; mark('demo-detalhe');
     sheet('<h3>' + esc(m.text) + '</h3>' + (m.items.length ? '<p>' + t('howP') + '</p>' : '') + '<div class="dm-lines">' + m.items.filter(function (y) { return y.grams; }).map(function (y) { return '<div><span>' + esc(y.f[L]) + '<br><small>' + y.grams + 'g</small></span><span>' + num(y.f.kcal * y.grams / 100) + 'kcal</span></div>'; }).join('') + (m.ml ? '<div><span>' + t('water') + '</span><span>' + liters(m.ml) + '</span></div>' : '') + '</div><button type="button" class="dm-opt dm-glass" data-a="del" data-i="' + i + '" style="justify-content:center">' + t('del') + '</button><button type="button" class="dm-opt dm-glass" data-a="unsheet" style="justify-content:center">' + t('close') + '</button>');
   }
 
   window.nevyDemo = {
-    open: function (screen, logged) {
-      host = screen; onLog = logged; index(); L = document.documentElement.lang === 'en' ? 'en' : 'pt';
+    open: function (screen, done) {
+      host = screen; onLog = done; index(); L = document.documentElement.lang === 'en' ? 'en' : 'pt';
       root = document.createElement('div'); root.className = 'dm'; root.setAttribute('role', 'group'); root.setAttribute('data-i18n-skip', '');
       host.appendChild(root); build(); newPlate(); go('day');
       root.addEventListener('click', click);
@@ -199,7 +199,7 @@
     type: function (text) { // digita sozinho, letra por letra, a partir das sugestões de fora do aparelho
       if (busy) return; go('day'); unsheet();
       var i = $('.dm-form input'), n = 0; busy = true; i.value = ''; hint(''); bottom();
-      (function k() { if (!i.isConnected) { busy = false; return; } if (still) n = text.length; i.value = text.slice(0, ++n); if (n < text.length) return setTimeout(k, 34); setTimeout(function () { busy = false; if (submit(text)) i.value = ''; }, 260); })();
+      (function k() { if (!i.isConnected) { busy = false; return; } if (still) n = text.length; i.value = text.slice(0, ++n); if (n < text.length) return setTimeout(k, 34); setTimeout(function () { busy = false; if (submit(text, 'demo-sugestao')) i.value = ''; }, 260); })();
     }
   };
 })();

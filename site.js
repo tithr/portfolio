@@ -67,13 +67,14 @@
       if (go.getAttribute('aria-busy') === 'true') return;
       go.setAttribute('aria-busy', 'true'); show('lp.demo.load', 'carregando…');
       try {
-        await Promise.all([css(), add('lp-demo-alimentos.js?v=1'), add('lp-demo.js?v=1')]);
+        await Promise.all([css(), add('lp-demo-alimentos.js?v=1'), add('lp-demo.js?v=2')]);
         const screen = go.parentElement;
         window.nevyDemo.open(screen, () => { sec.querySelector('.lp-demo-end').hidden = false; });
         sec.classList.add('ready'); sec.querySelector('.lp-demo-try').hidden = false; go.remove();
         screen.querySelector('.dm').setAttribute('tabindex', '-1'); screen.querySelector('.dm').focus({ preventScroll: true });
       } catch (e) { go.removeAttribute('aria-busy'); show('lp.demo.fail', 'não carregou. toque para tentar de novo'); }
     });
+    sec.querySelector('.lp-demo-end a').addEventListener('click', () => window.nevyMark && window.nevyMark('demo-lista'));
     sec.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => window.nevyDemo && window.nevyDemo.type(b.textContent.trim())));
   });
 
