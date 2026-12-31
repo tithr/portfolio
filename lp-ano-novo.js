@@ -84,7 +84,7 @@
 
   // altura do fio em x: cada barriga é uma parábola presa nas pontas. y = 0 é a base da barra
   function wire(x) { var u = (x / (W / swags)) % 1; return sag * 4 * u * (1 - u); }
-  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .6 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 72 + z * 78, r: rnd(0, 6.28), vr: rnd(-2.8, 2.8), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
+  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .68 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 72 + z * 78, r: rnd(0, 6.28), vr: rnd(-2.8, 2.8), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
   function art(w, h, k, paint) { var c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var g = c.getContext('2d'); g.scale(k, k); paint(g); return c; }
   function size(c, h, k) { c.style.top = top + 'px'; c.style.width = W + 'px'; c.style.height = h + 'px'; c.width = Math.round(W * k); c.height = Math.round(h * k); c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); }
 
@@ -119,7 +119,7 @@
     var y0 = Math.min(phones[0].y, phones[1].y) - 14;
     restArt = { y: y0, h: Math.abs(phones[0].y - phones[1].y) + 60 };
     restArt.c = art(W, restArt.h, sdpr, function (g) { g.translate(0, -y0); rest(g, phones[1], 11, phones[0].x); rest(g, phones[0], 23); });
-    var count = Math.round(Math.min(56, W * H / 16000));
+    var count = W < 700 ? 60 : Math.round(Math.min(95, W * H / 10500)); // no celular a tela é menor, mas o montinho precisa aparecer
     while (bits.length < count) bits.push(newBit(true));
     bits.length = count;
   }
