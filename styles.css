@@ -573,3 +573,21 @@ a.lp-btn, .status.lp-off { text-decoration: none; cursor: pointer; }
 .lp-watch button:focus-visible { outline: 2px solid #9dbcff; outline-offset: 3px; }
 .lp-watch video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .lp-watch .on video { opacity: 1; }
+
+/* página curta: e-mail na abertura, passos ao lado da demonstração, aparelhos em abas */
+.lp-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lp-form-topo { max-width: 540px; margin-top: 30px; }
+.lp-form-topo .lp-form-row input { border-color: rgba(255,255,255,.6); background: rgba(7,9,20,.42); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } .lp-form-topo .lp-form-row input::placeholder { color: #d6daea; }
+.lp-form-topo .lp-btn { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } .lp-form-topo .lp-btn:hover:not(:disabled) { background: rgba(255,255,255,.26); }
+.lp-form-topo .lp-check { margin-top: 14px; color: #e4e7f3; font-size: 13px; } .lp-form-topo .lp-form-msg { margin-top: 8px; color: #fff; } .lp-form-topo .lp-form-msg:empty { min-height: 0; margin: 0; } .lp-form-topo .lp-form-msg.bad { color: #ffd0c6; }
+.lp-hero .lp-soon { max-width: none; margin-top: 18px; } .lp-hero .lp-soon .lp-link { display: inline-block; padding: 6px 0; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.lp-passos { display: grid; gap: 12px; max-width: 520px; margin: 26px 0 0; padding: 0; list-style: none; } .lp-passos li { color: #d2d2d7; font-size: 16px; line-height: 1.5; } .lp-passos b { color: #f5f5f7; }
+.lp-abas { display: inline-flex; gap: 4px; margin: 30px 0 0; padding: 5px; border-radius: 99px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.lp-abas button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: none; color: #d2d2d7; font: inherit; font-size: 15px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; transition: background-color .25s, color .25s; -webkit-tap-highlight-color: transparent; } .lp-abas [aria-selected=true] { background: #263384; color: #fff; } .lp-abas button:focus-visible { outline: 2px solid #9dbcff; outline-offset: 2px; }
+.lp-ap:not([hidden]) { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; min-height: 560px; margin-top: 34px; animation: lp-end .45s ease-out; } .lp-ap > p { max-width: 440px; margin: 0; color: #d2d2d7; font-size: 17px; letter-spacing: -.015em; line-height: 1.58; } .lp-ap .lp-duo { margin: 0 auto; width: 100%; } .lp .lp-ap .ipad { --iw: min(100%, 380px); }
+.lp-feats-4 { grid-template-columns: repeat(4, 1fr); } .lp-feats-5 { margin-top: 18px; }
+.lp-mais summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: #9dbcff; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; } .lp-mais summary::-webkit-details-marker { display: none; } .lp-mais summary::after { content: "+"; margin-left: 8px; font-size: 20px; } .lp-mais[open] summary::after { content: "−"; }
+#avisar .lp-form + .lp-note { margin: 26px 0 0; max-width: 560px; }
+@media (max-width: 860px) { .lp-ap:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 26px; min-height: 0; margin-top: 24px; } .lp .lp-ap .ipad { --iw: min(100%, 300px); } .lp-ap .lp-watch { width: min(250px, 72%); } .lp-ap .lp-duo { max-width: 340px; gap: 14px; } .lp-feats-4 { grid-template-columns: 1fr 1fr; } .lp-demo .lp-split-copy > .lp-passos { order: 4; margin-top: 30px; } .lp-demo .lp-split-copy > .lp-demo-note { order: 5; } .lp-section { padding-top: 78px; } }
+@media (max-width: 650px) { .lp-abas { display: flex; } .lp-abas button { flex: 1; padding: 0 8px; } .lp-feats-4 { margin-top: 30px; } .lp-feats-4 li { padding: 18px 16px 20px; } .lp-feats-4 b { font-size: 17px; } .lp-feats-4 span { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .lp-ap:not([hidden]) { animation: none; } }

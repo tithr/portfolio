@@ -84,7 +84,7 @@
       var slow = setTimeout(function () { if (sending && !asking) tell(say('form.slow', 'confirmando que você é uma pessoa. Pode levar alguns segundos…')); }, 4000);
       post(email).then(function (d) {
         if (d.ja) { mark('ja-inscrito'); return tell(say('form.dup', 'esse e-mail já está na lista, já salvamos. Não é necessária uma nova inscrição. Quando a versão beta for disponibilizada, avisaremos.')); }
-        form.reset(); mark('inscreveu'); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.'));
+        form.reset(); mark('inscreveu'); mark(form.hasAttribute('data-espera') ? 'lista-topo' : 'lista-fim'); tell(say('form.ok', 'pronto, você está na lista. A gente escreve quando a beta abrir.'));
       }).catch(function (e) {
         var robo = e && e.message === 'robo', code = e && e.status !== undefined ? e.status : 'x'; mark(robo ? 'erro-robo' : 'erro-envio-' + code);
         tell(robo ? say('form.robo', 'a verificação contra robôs não respondeu, e o e-mail não foi salvo. Tente de novo ou abra o site em outro navegador.')

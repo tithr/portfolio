@@ -23,7 +23,7 @@
     <meta name="theme-color" content="#07090e" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/nevy/16-hoje.webp" imagesrcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" imagesizes="210px" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=70" />
+    <link rel="stylesheet" href="styles.css?v=71" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"nevy","operatingSystem":"iOS, iPadOS","applicationCategory":"HealthApplication","inLanguage":"pt-BR","description":"App de iPhone e iPad para registrar comida, treino e corrida com poucos toques. Em desenvolvimento.","author":{"@type":"Person","name":"Tiago Rosario","url":"https://tithr.github.io/portfolio/"}}</script>
   </head>
   <body class="case-page lp">
@@ -31,9 +31,9 @@
     <header class="nav wrap">
       <a class="mark" href="nevy" aria-label="nevy, voltar ao topo" data-i18n-attr="aria-label:lp.aria.top">nevy<span>.</span></a>
       <nav aria-label="navegação principal" data-i18n-attr="aria-label:aria.nav">
-        <a href="#como" data-i18n="lp.nav.how">como funciona</a>
+        <a href="#testar" data-i18n="lp.nav.how">experimente</a>
+        <a href="#aparelhos" data-i18n="lp.nav.status">aparelhos</a>
         <a href="#privacidade" data-i18n="lp.nav.privacy">privacidade</a>
-        <a href="#andamento" data-i18n="lp.nav.status">andamento</a>
       </nav>
       <a class="status lp-off" href="#avisar" data-i18n="lp.nav.off">lista beta · 12/02</a>
     </header>
@@ -47,16 +47,17 @@
           <h1 data-i18n="lp.hero.h">tire a foto. o&nbsp;nevy&nbsp;conta<span>.</span></h1>
           <script src="lp-frase.js?v=1"></script>
           <p class="case-lead" data-i18n="lp.hero.p">o nevy junta comida, treino e corrida num app só. Fotografe o prato ou escreva “duas maçãs”, e a refeição entra.</p>
-          <div class="lp-cta">
-            <a class="lp-btn" href="#avisar" data-i18n="lp.cta">entrar na lista beta</a>
-            <a class="lp-link" href="#como" data-i18n="lp.hero.more">ver como funciona ↓</a>
-          </div>
-          <p class="lp-soon" data-i18n="lp.soon">a partir do dia 12/02, o nevy estará disponível para a lista beta. Uma chance de testar o app antes de todo mundo.</p>
-          <ul class="lp-trust">
-            <li data-i18n="lp.trust1">sem anúncios</li>
-            <li data-i18n="lp.trust2">sem venda de dados</li>
-            <li data-i18n="lp.trust3">feito em português</li>
-          </ul>
+          <form class="lp-form lp-form-topo" data-espera novalidate>
+            <label for="topo-email" class="lp-so-leitor" data-i18n="form.label">seu e-mail</label>
+            <div class="lp-form-row">
+              <input id="topo-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="seu e-mail" data-i18n-attr="placeholder:form.label" />
+              <button class="lp-btn" type="submit" data-i18n="lp.cta">entrar na lista beta</button>
+            </div>
+            <input class="lp-hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="lp-check"><input type="checkbox" name="consent" required /><span data-i18n="form.consent">tenho 18 anos ou mais e aceito receber e-mails sobre a beta do nevy. Posso sair da lista quando quiser.</span></label>
+            <p class="lp-form-msg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="lp-soon"><span data-i18n="lp.soon">beta em 12/02, para quem estiver na lista.</span> <a class="lp-link" href="#testar" data-i18n="lp.hero.more">teste agora, sem instalar ↓</a></p>
         </div>
         <div class="lp-hero-art" aria-hidden="false">
           <figure class="phone android lp-back"><div class="phone-screen"><img data-i18n-attr="alt:alt.and3" src="img/nevy/32-android-widgets.webp" srcset="img/nevy/32-android-widgets-480.webp 480w, img/nevy/32-android-widgets-640.webp 640w, img/nevy/32-android-widgets.webp 804w" sizes="210px" alt="widgets do nevy na tela inicial do Android, com calorias, proteína e água." width="804" height="1789" decoding="async" /></div></figure>
@@ -80,151 +81,87 @@
             </ul>
           </div>
           <p class="lp-demo-end" hidden><span data-i18n="lp.demo.end">gostou? o app faz isso com muito mais alimentos.</span> <a class="lp-btn" href="#avisar" data-i18n="lp.cta">entrar na lista beta</a></p>
+          <ol class="lp-passos">
+            <li><b data-i18n="lp.s1.h">fotografe ou escreva.</b> <span data-i18n="lp.s1.p">uma foto do prato, ou uma frase como “duas maçãs”.</span></li>
+            <li><b data-i18n="lp.s2.h">confira.</b> <span data-i18n="lp.s2.p">o nevy sugere os alimentos e as porções. Você corrige o que quiser.</span></li>
+            <li><b data-i18n="lp.s3.h">registre.</b> <span data-i18n="lp.s3.p">calorias e macros do dia se atualizam na mesma tela.</span></li>
+          </ol>
         </div>
         <figure class="phone lp-demo-phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.hoje2" src="img/nevy/16-hoje.webp" srcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" sizes="210px" alt="tela do dia com refeições, total de 1.179 calorias e macros." width="402" height="874" loading="lazy" decoding="async" /><button type="button" class="lp-demo-go" data-demo><span data-i18n="lp.demo.go">experimentar</span></button></div></figure>
       </section>
 
-      <section class="lp-section wrap" id="como">
-        <p class="eyebrow" data-i18n="lp.how.e">como funciona</p>
-        <h2 data-i18n="lp.how.h">três toques, e a refeição está registrada.</h2>
-        <div class="lp-steps">
-          <article>
-            <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.camera2" src="img/nevy/04-camera.webp" alt="câmera identificando um prato." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-            <h3 data-i18n="lp.s1.h">fotografe ou escreva.</h3>
-            <p data-i18n="lp.s1.p">a câmera e o campo de texto ficam na tela principal. Uma foto do prato ou uma frase como “duas maçãs”.</p>
-          </article>
-          <article>
-            <figure class="phone"><div class="phone-screen scroll-screen lp-static"><div class="scroll-track"><img data-i18n-attr="alt:alt.resultado" src="img/nevy/05-resultado-completo.webp" alt="resultado: prato identificado, com macros, lista de alimentos estimados e o botão registrar." width="402" height="1254" loading="lazy" decoding="async" /></div><div class="scroll-bar" aria-hidden="true"><span class="scroll-x" data-i18n-skip>×</span><span class="scroll-go"><span data-i18n="res.log">registrar</span><b data-i18n-skip>✓</b></span></div></div></figure>
-            <h3 data-i18n="lp.s2.h">confira o que ele entendeu.</h3>
-            <p data-i18n="lp.s2.p">o nevy sugere os alimentos, as porções e os macros. Você edita o que quiser, e nada entra no histórico até você tocar em registrar.</p>
-          </article>
-          <article>
-            <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.hoje2" src="img/nevy/16-hoje.webp" srcset="img/nevy/16-hoje-480.webp 480w, img/nevy/16-hoje-640.webp 640w, img/nevy/16-hoje.webp 804w" sizes="210px" alt="tela do dia com refeições, total de 1.179 calorias e macros." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-            <h3 data-i18n="lp.s3.h">o dia em uma tela só.</h3>
-            <p data-i18n="lp.s3.p">calorias, macros e refeições escritas do jeito que você falaria. Sem abrir menus para saber como você está.</p>
-          </article>
-        </div>
-      </section>
-
       <section class="lp-section lp-split wrap" id="treino">
         <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.act.e">treino e corrida</p>
+          <p class="eyebrow" data-i18n="lp.act.e">treino, corrida e metas</p>
           <h2 data-i18n="lp.act.h">o dia inteiro, não só o prato.</h2>
-          <p data-i18n="lp.act.p">o app sugere o treino do dia. Você toca em continuar e vai marcando cada exercício. A corrida mede tempo, distância, ritmo, percurso e elevação, e a sessão aparece na tela de bloqueio. Comida, treino e corrida ficam juntos no calendário.</p>
+          <p data-i18n="lp.act.p">o app sugere o treino do dia e acompanha a corrida na tela de bloqueio, com o percurso no mapa. A meta se ajusta toda semana ao que você registrou, sem julgar nem mandar comer menos.</p>
         </div>
         <div class="case-trio">
-          <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.historico" src="img/nevy/06-historico.webp" alt="detalhe de um dia no histórico: treino D com tempo, gasto e exercícios feitos, e logo abaixo a alimentação do dia." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-          <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.corrida" src="img/nevy/12-corrida.webp" alt="detalhe de uma corrida de 5 km no histórico, com tempo, distância, gasto e ritmo médio." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
           <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.treino" src="img/nevy/07-treino.webp" alt="treino A em andamento, com a legenda de cores e os exercícios ainda não iniciados." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-        </div>
-      </section>
-
-      <section class="lp-section lp-split lp-split-rev wrap" id="corrida">
-        <div class="lp-duo">
           <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.lock" src="img/nevy/13-tela-bloqueio.webp" alt="tela de bloqueio do iPhone com a corrida em andamento: 0,25 km, ritmo de 4:15 por km e os botões pausar e finalizar." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
           <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.mapa" src="img/nevy/14-corrida-mapa.webp" alt="corrida salva no calendário, com tempo, distância, gasto, ritmo médio e o percurso desenhado no mapa." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
         </div>
-        <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.run.e">corrida</p>
-          <h2 data-i18n="lp.run.h">o tempo na tela de bloqueio, o percurso no mapa.</h2>
-          <p data-i18n="lp.run.p">durante a corrida, o tempo, a distância e o ritmo ficam na tela de bloqueio, com pausar e finalizar a um toque. Ao terminar, o percurso fica desenhado no mapa dentro do dia, junto do que você comeu e treinou.</p>
-        </div>
       </section>
 
-      <section class="lp-section lp-split wrap" id="metas">
-        <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.goal.e">metas</p>
-          <h2 data-i18n="lp.goal.h">uma meta para o seu objetivo.</h2>
-          <p data-i18n="lp.goal.p">perder peso, ser mais saudável ou ganhar massa muscular. A cada semana, o nevy compara o que você registrou com o seu peso e ajusta a referência, que nunca desce abaixo da sua taxa metabólica basal. Os comentários não julgam nem mandam comer menos, e quem prefere pode ver o dia sem números.</p>
+      <section class="lp-section wrap" id="aparelhos">
+        <p class="eyebrow" data-i18n="lp.dev.e">aparelhos</p>
+        <h2 data-i18n="lp.dev.h">no bolso, no pulso e na mesa.</h2>
+        <div class="lp-abas" role="tablist" aria-label="aparelhos" data-i18n-attr="aria-label:lp.dev.e">
+          <button type="button" role="tab" id="aba-watch" data-i18n-skip aria-controls="ap-watch" aria-selected="true">Apple Watch</button>
+          <button type="button" role="tab" id="aba-ipad" data-i18n-skip aria-controls="ap-ipad" aria-selected="false" tabindex="-1">iPad</button>
+          <button type="button" role="tab" id="aba-android" data-i18n-skip aria-controls="ap-android" aria-selected="false" tabindex="-1">Android</button>
         </div>
-        <div class="case-trio">
-          <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.metricas" src="img/nevy/17-metricas.webp" srcset="img/nevy/17-metricas-480.webp 480w, img/nevy/17-metricas-640.webp 640w, img/nevy/17-metricas.webp 804w" sizes="210px" alt="métricas: referência de 1.949 kcal por dia e a meta adaptativa, que ajusta o gasto pelo peso." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-          <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.resumo" src="img/nevy/18-resumo-semana.webp" srcset="img/nevy/18-resumo-semana-480.webp 480w, img/nevy/18-resumo-semana-640.webp 640w, img/nevy/18-resumo-semana.webp 804w" sizes="210px" alt="resumo da semana com o melhor dia de proteína, dias registrados e médias de calorias e proteína." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
-          <figure class="phone"><div class="phone-screen"><img data-i18n-attr="alt:alt.widgets" src="img/nevy/19-widgets.webp" srcset="img/nevy/19-widgets-480.webp 480w, img/nevy/19-widgets-640.webp 640w, img/nevy/19-widgets.webp 804w" sizes="210px" alt="widgets de hoje e de água, com o quanto falta para a referência do dia." width="402" height="874" loading="lazy" decoding="async" /></div></figure>
+        <div class="lp-ap" role="tabpanel" id="ap-watch" aria-labelledby="aba-watch">
+          <p data-i18n="lp.watch.p">veja calorias, macros e água sem pegar o iPhone, some um copo de água com um toque e comece o treino pelo relógio.</p>
+          <figure class="lp-watch"><img data-i18n-attr="alt:alt.watch" src="img/nevy/relogio.webp" alt="nevy no Apple Watch: calorias, macros e água do dia, com um botão de mais 250 ml." width="870" height="1440" loading="lazy" decoding="async" /><button type="button" data-watch data-i18n-attr="aria-label:lp.watch.play" aria-label="vídeo do nevy no relógio: pausar ou continuar"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="img/nevy/relogio.mp4"></video></button></figure>
         </div>
-      </section>
-
-      <section class="lp-section lp-split lp-split-rev wrap" id="ipad">
-        <figure class="ipad"><div class="ipad-screen"><img data-i18n-attr="alt:alt.ipad" src="img/nevy/15-ipad-hoje.webp" srcset="img/nevy/15-ipad-hoje-800.webp 800w, img/nevy/15-ipad-hoje.webp 1200w" sizes="373px" alt="o nevy no iPad: refeições do dia à esquerda e o calendário de histórico à direita." width="1200" height="1741" loading="lazy" decoding="async" /></div></figure>
-        <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.ipad.e">iPhone e iPad</p>
-          <h2 data-i18n="lp.ipad.h">também no iPad.</h2>
+        <div class="lp-ap" role="tabpanel" id="ap-ipad" aria-labelledby="aba-ipad" hidden>
           <p data-i18n="lp.ipad.p">a tela maior mostra a comida do dia e o calendário lado a lado, sem trocar de tela.</p>
+          <figure class="ipad"><div class="ipad-screen"><img data-i18n-attr="alt:alt.ipad" src="img/nevy/15-ipad-hoje.webp" srcset="img/nevy/15-ipad-hoje-800.webp 800w, img/nevy/15-ipad-hoje.webp 1200w" sizes="373px" alt="o nevy no iPad: refeições do dia à esquerda e o calendário de histórico à direita." width="1200" height="1741" loading="lazy" decoding="async" /></div></figure>
         </div>
-      </section>
-
-      <section class="lp-section lp-split lp-split-rev wrap" id="android">
-        <div class="case-trio">
+        <div class="lp-ap" role="tabpanel" id="ap-android" aria-labelledby="aba-android" hidden>
+          <p data-i18n="lp.and.p">a versão para Android está em desenvolvimento, com widgets na tela inicial. Estas são as telas do projeto. A beta também abre em 12/02.</p>
+          <div class="lp-duo">
           <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and1" src="img/nevy/30-android-hoje.webp" srcset="img/nevy/30-android-hoje-480.webp 480w, img/nevy/30-android-hoje-640.webp 640w, img/nevy/30-android-hoje.webp 804w" sizes="210px" alt="tela do dia no Android, com tapioca, arroz, feijão e frango, água e o total de 752 kcal." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
           <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and2" src="img/nevy/31-android-dia.webp" srcset="img/nevy/31-android-dia-480.webp 480w, img/nevy/31-android-dia-640.webp 640w, img/nevy/31-android-dia.webp 804w" sizes="210px" alt="um dia no Android, com a corrida, os macros e as refeições registradas." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
-          <figure class="phone android"><div class="phone-screen"><img data-i18n-attr="alt:alt.and4" src="img/nevy/33-android-treino.webp" srcset="img/nevy/33-android-treino-480.webp 480w, img/nevy/33-android-treino-640.webp 640w, img/nevy/33-android-treino.webp 804w" sizes="210px" alt="treino no Android, com o calendário e os botões de corrida e treino." width="804" height="1789" loading="lazy" decoding="async" /></div></figure>
+          </div>
         </div>
-        <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.and.e">Android</p>
-          <h2 data-i18n="lp.and.h">o nevy também vai para o Android.</h2>
-          <p data-i18n="lp.and.p">a versão para Android está em desenvolvimento, com widgets na tela inicial e o mesmo jeito simples de registrar. Estas são as telas do projeto. A beta abre em 12/02 no iPhone, no iPad e no Android.</p>
-        </div>
-      </section>
-
-      <section class="lp-section lp-split wrap" id="watch">
-        <div class="lp-split-copy">
-          <p class="eyebrow" data-i18n="lp.watch.e">Apple Watch</p>
-          <h2 data-i18n="lp.watch.h">seu dia no pulso.</h2>
-          <p data-i18n="lp.watch.p">veja calorias, proteína e água do dia sem pegar o iPhone, some um copo de água com um toque e comece a corrida, a caminhada ou o treino pelo relógio.</p>
-        </div>
-        <figure class="lp-watch"><img data-i18n-attr="alt:alt.watch" src="img/nevy/relogio.webp" alt="nevy no Apple Watch: calorias, macros e água do dia, com um botão de mais 250 ml." width="870" height="1440" loading="lazy" decoding="async" /><button type="button" data-watch data-i18n-attr="aria-label:lp.watch.play" aria-label="vídeo do nevy no relógio: pausar ou continuar"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="img/nevy/relogio.mp4"></video></button></figure>
       </section>
 
       <section class="lp-section wrap" id="dia">
         <p class="eyebrow" data-i18n="lp.feat.e">no dia a dia</p>
         <h2 data-i18n="lp.feat.h">pensado para não atrapalhar.</h2>
-        <ul class="lp-feats">
+        <ul class="lp-feats lp-feats-4">
+          <li><b data-i18n="lp.f7.h">comida brasileira</b><span data-i18n="lp.f7.p">arroz, feijão, pf e marmita: os valores vêm de tabelas brasileiras de alimentos.</span></li>
           <li><b data-i18n="lp.f1.h">funciona sem internet</b><span data-i18n="lp.f1.p">sem conexão, a foto fica guardada e você diz o que era depois.</span></li>
           <li><b data-i18n="lp.f2.h">Apple Saúde</b><span data-i18n="lp.f2.p">grava treinos, corridas e peso no app Saúde e lê seu peso e batimentos.</span></li>
+          <li><b data-i18n="lp.f8.h">widgets e Siri</b><span data-i18n="lp.f8.p">acompanhe o dia pela tela de início e registre a refeição falando.</span></li>
+        </ul>
+        <details class="lp-mais">
+          <summary data-i18n="lp.feat.more">ver mais</summary>
+          <ul class="lp-feats lp-feats-5">
           <li><b data-i18n="lp.f3.h">tela de bloqueio</b><span data-i18n="lp.f3.p">acompanhe treino, caminhada ou corrida na tela de bloqueio e na Dynamic Island.</span></li>
           <li><b data-i18n="lp.f4.h">números com origem</b><span data-i18n="lp.f4.p">toda caloria mostra de onde veio: estimativa do nevy ou valor informado por você.</span></li>
           <li><b data-i18n="lp.f5.h">histórico em calendário</b><span data-i18n="lp.f5.p">cada dia com a comida, o treino e a corrida no mesmo lugar.</span></li>
           <li><b data-i18n="lp.f6.h">para compartilhar</b><span data-i18n="lp.f6.p">gere uma imagem do seu dia, treino ou corrida e mande para quem quiser.</span></li>
-          <li><b data-i18n="lp.f7.h">comida brasileira</b><span data-i18n="lp.f7.p">arroz, feijão, pf e marmita: os valores vêm de tabelas brasileiras de alimentos.</span></li>
-          <li><b data-i18n="lp.f8.h">widgets e Siri</b><span data-i18n="lp.f8.p">acompanhe o dia pela tela de início e registre a refeição falando.</span></li>
           <li><b data-i18n="lp.f9.h">resumo da semana</b><span data-i18n="lp.f9.p">os últimos sete dias em números, sem julgamento.</span></li>
-        </ul>
+          </ul>
+        </details>
       </section>
 
       <section class="lp-section lp-split wrap" id="privacidade">
         <div class="lp-split-copy">
           <p class="eyebrow" data-i18n="lp.priv.e">privacidade</p>
           <h2 data-i18n="lp.priv.h">sua foto só sai com a sua permissão.</h2>
-          <p data-i18n="lp.priv.p">para reconhecer um prato ou uma tabela nutricional, a foto é enviada a uma inteligência artificial, sem seu nome nem e-mail e só se você permitir. O nevy não tem anúncios, não vende dados e não segue você em outros apps. A análise de uso é opcional, e a política de privacidade explica cada dado que o app usa.</p>
+          <p data-i18n="lp.priv.p">ela é analisada por inteligência artificial sem o seu nome nem e-mail. Sem anúncios, sem venda de dados, e um toque apaga tudo.</p>
           <p class="lp-legal"><a href="nevy-privacidade" data-i18n="legal.npriv">política de privacidade</a><a href="nevy-termos" data-i18n="legal.nterms">termos de uso</a></p>
         </div>
-        <ul class="lp-feats lp-feats-col">
-          <li><b data-i18n="lp.p1.h">sem anúncios</b><span data-i18n="lp.p1.p">nada de propaganda dentro do app.</span></li>
-          <li><b data-i18n="lp.p3.h">apague tudo</b><span data-i18n="lp.p3.p">um toque em configurações apaga a conta e os registros.</span></li>
-        </ul>
-      </section>
-
-      <section class="case-section wrap" id="andamento">
-        <p class="eyebrow" data-i18n="lp.build.e">em construção</p>
-        <div class="case-copy">
-          <h2 data-i18n="lp.build.h">onde o projeto está.</h2>
-          <p data-i18n="lp.build.p">o nevy ainda não está na App Store. Ele está em desenvolvimento e em testes no iPhone e no iPad. A versão para Android também está em desenvolvimento. As telas de iPhone, iPad e Apple Watch desta página são do app de verdade, rodando; a demonstração é uma recriação. As de Android são do projeto. Algumas coisas ainda vão mudar até o lançamento.</p>
-        </div>
-        <ol class="case-timeline">
-          <li><b data-i18n="t1.b">definição</b><span data-i18n="t1.s">escopo, revisão do Figma e arquitetura</span><i data-i18n="st.done">feito</i></li>
-          <li><b data-i18n="t2.b">fundação</b><span data-i18n="t2.s">projeto em SwiftUI, design system, onboarding e configurações</span><i data-i18n="st.done">feito</i></li>
-          <li><b data-i18n="t3.b">alimentação</b><span data-i18n="t3.s">tela do dia, câmera, reconhecimento dos alimentos, edição e histórico</span><i data-i18n="st.test">em teste</i></li>
-          <li><b data-i18n="t4.b">atividade</b><span data-i18n="t4.s">treino com demonstração dos exercícios, corrida com percurso e elevação, sessão na tela de bloqueio e integração com o Saúde do iPhone</span><i data-i18n="st.doing">em andamento</i></li>
-          <li><b data-i18n="t5.b">constância</b><span data-i18n="t5.s">resumo da semana, meta que se ajusta, widgets, Siri e Apple Watch</span><i data-i18n="st.doing">em andamento</i></li>
-          <li><b data-i18n="t7.b">Android</b><span data-i18n="t7.s">versão para Android, com as mesmas telas e widgets na tela inicial</span><i data-i18n="st.doing">em andamento</i></li>
-          <li><b data-i18n="t6.b">lançamento</b><span data-i18n="t6.s">testes, acessibilidade, desempenho e App Store</span><i data-i18n="st.next">próximo</i></li>
-        </ol>
       </section>
 
       <section class="case-next wrap" id="avisar">
         <p class="eyebrow" data-i18n="lp.end.e">lista beta</p>
         <p class="lp-big" data-i18n="lp.end.cta">beta em 12/02<span>.</span></p>
-        <p class="lp-note" data-i18n="lp.end.note">a partir do dia 12/02, o nevy estará disponível para a lista beta. Uma chance de testar o app antes de todo mundo.</p>
+        <p class="lp-note" data-i18n="lp.end.note">uma chance de testar o app antes de todo mundo.</p>
         <form class="lp-form" id="lista" novalidate>
           <label for="lista-email" data-i18n="form.label">seu e-mail</label>
           <div class="lp-form-row">
@@ -235,6 +172,7 @@
           <label class="lp-check"><input type="checkbox" name="consent" required /><span data-i18n="form.consent">tenho 18 anos ou mais e aceito receber e-mails sobre a beta do nevy. Posso sair da lista quando quiser.</span></label>
           <p class="lp-form-msg" role="status" aria-live="polite"></p>
         </form>
+        <p class="lp-note" data-i18n="lp.build.p">o nevy ainda não está nas lojas: está em testes no iPhone e no iPad, e em desenvolvimento no Android. As telas desta página são do app de verdade, menos a demonstração, que é uma recriação, e as do Android, que são do projeto.</p>
         <a class="case-more" href="nevy-case" data-i18n="lp.end.case">como o nevy foi desenhado e programado: <b>ver o case</b> →</a>
         <a class="share share-wa" href="https://wa.me/?text=conheci%20o%20nevy%2C%20um%20app%20que%20registra%20o%20que%20voc%C3%AA%20come%20com%20uma%20foto.%20a%20lista%20beta%20abre%20em%2012/02%3A%20https%3A//nevy.pages.dev/%3Futm_source%3Dwhatsapp%26utm_campaign%3Dindicacao" target="_blank" rel="noopener" data-i18n-attr="href:share.wahref"><span data-i18n="share.wa">compartilhar no WhatsApp</span></a>
         <button class="share" type="button" data-share-toggle aria-expanded="false" aria-controls="share-picker"><span data-i18n="share.btn">compartilhar no story</span></button>
@@ -242,16 +180,11 @@
           <p data-i18n="share.pick">escolha o que mostrar no story</p>
           <ul>
           <li><button type="button" data-share=""><span data-i18n="share.s.top">início da página</span></button></li>
-          <li><button type="button" data-share="como"><span data-i18n="share.s.como">como funciona</span></button></li>
-          <li><button type="button" data-share="treino"><span data-i18n="share.s.treino">treino e corrida</span></button></li>
-          <li><button type="button" data-share="corrida"><span data-i18n="share.s.corrida">corrida</span></button></li>
-          <li><button type="button" data-share="metas"><span data-i18n="share.s.metas">metas</span></button></li>
-          <li><button type="button" data-share="ipad"><span data-i18n="share.s.ipad">nevy no iPad</span></button></li>
-          <li><button type="button" data-share="android"><span data-i18n="share.s.and">nevy no Android</span></button></li>
-          <li><button type="button" data-share="watch"><span data-i18n="share.s.watch">Apple Watch</span></button></li>
+          <li><button type="button" data-share="testar"><span data-i18n="share.s.como">experimente</span></button></li>
+          <li><button type="button" data-share="treino"><span data-i18n="share.s.treino">treino, corrida e metas</span></button></li>
+          <li><button type="button" data-share="aparelhos"><span data-i18n="share.s.dev">aparelhos</span></button></li>
           <li><button type="button" data-share="dia"><span data-i18n="share.s.dia">no dia a dia</span></button></li>
           <li><button type="button" data-share="privacidade"><span data-i18n="share.s.priv">privacidade</span></button></li>
-          <li><button type="button" data-share="andamento"><span data-i18n="share.s.status">andamento</span></button></li>
           <li><button type="button" data-share="avisar"><span data-i18n="share.s.beta">beta em 12/02</span></button></li>
           </ul>
         </div><span class="share-note" role="status" aria-live="polite"></span>
@@ -267,11 +200,11 @@
       <a href="https://github.com/tithr" target="_blank" rel="noreferrer">github ↗</a>
       <span class="footer-note"><span data-i18n="lp.data.note">sem cookies. Medimos as visitas de forma anônima.</span> <a href="nevy-privacidade#site" data-i18n="lp.data.more">ver ou recusar</a></span>
     </footer>
-    <script src="i18n.js?v=49" defer></script>
+    <script src="i18n.js?v=50" defer></script>
     <script src="lp-dados.js?v=5" defer></script>
     <script src="lp-mesh.js?v=4" defer></script>
     <script src="lp-ano-novo.js?v=3" defer></script>
-    <script src="lp-lista.js?v=8" defer></script>
-    <script src="site.js?v=12" defer></script>
+    <script src="lp-lista.js?v=9" defer></script>
+    <script src="site.js?v=13" defer></script>
   </body>
 </html>

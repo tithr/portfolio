@@ -37,7 +37,7 @@
   $('sair').addEventListener('click', async () => { await post('sair'); location.reload(); });
 
   /* peças da tela: linha que enche, anel, colunas */
-  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', testar: 'experimente', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', watch: 'Apple Watch', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
+  const NAMES = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', safari: 'Safari', chrome: 'Chrome', instagram: 'Instagram', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', tiktok: 'TikTok', facebook: 'Facebook', edge: 'Edge', opera: 'Opera', samsung: 'Samsung', firefox: 'Firefox', direto: 'direto', outro: 'outro', testar: 'experimente', como: 'como funciona', treino: 'treino', corrida: 'corrida', metas: 'metas', aparelhos: 'aparelhos', dia: 'no dia a dia', privacidade: 'privacidade', andamento: 'andamento', avisar: 'lista beta' };
   const name = (k) => NAMES[k] || k || 'não identificado', visits = (n) => nf.format(n) + (n === 1 ? ' visita' : ' visitas');
   const day = (iso) => iso.slice(8) + '/' + iso.slice(5, 7), none = () => el('p', 'vazio', 'ainda sem dados neste período.');
   const part = (title, hint, body) => { const f = document.createDocumentFragment(); f.append(el('h2', '', title)); if (hint) f.append(el('p', 'soft', hint)); f.append(body); return f; };
@@ -96,8 +96,9 @@
     put('resumo', cover(total, total === 1 ? 'visita' : 'visitas', pill),
       total ? say([...(best ? ['a origem mais comum foi ', [name(best.k)], ' e o aparelho, ', [name(phone.k)], '. '] : []), 'o horário mais forte é ', [peak.k + 'h'], '. metade fica mais de ', [time], '.']) : null,
       part('visitas por ' + (one ? 'hora' : weeks ? 'semana' : 'dia'), '', chart),
-      part('da visita à inscrição', 'só da página inicial.', f.visitas ? rings([{ k: 'viram a página', n: f.visitas, of: f.visitas, c: BLUE }, { k: 'viram o formulário', n: f.viu, of: f.visitas, c: SKY }, { k: 'começaram', n: f.comecou, of: f.visitas, c: GOLD }, { k: 'se inscreveram', n: f.inscreveu, of: f.visitas, c: LEAF }]) : none()),
-      part('até onde leram', 'na ordem da página.', rows(d.secoes, f.visitas, '', (k) => (k === 'ipad' ? 'nevy no iPad' : name(k)))));
+      part('da visita à inscrição', 'só da página inicial.', f.visitas ? rings([{ k: 'viram a página', n: f.visitas, of: f.visitas, c: BLUE }, { k: 'foram até o fim', n: f.viu, of: f.visitas, c: SKY }, { k: 'começaram', n: f.comecou, of: f.visitas, c: GOLD }, { k: 'se inscreveram', n: f.inscreveu, of: f.visitas, c: LEAF }]) : none()),
+      part('até onde leram', 'na ordem da página.', rows(d.secoes, f.visitas)),
+      f.topo + f.fim ? part('onde se inscreveram', '', rows([{ k: 'na abertura da página', n: f.topo }, { k: 'no fim da página', n: f.fim }], f.topo + f.fim, 'folha', (k) => k)) : null);
 
     // experimente
     const open = t.abriu || 0, R = (l) => l.map(([k, n]) => ({ k, n: t[n] || 0 })), asked = R([['ler código de barras', 'q-codigo'], ['ler tabela nutricional', 'q-tabela'], ['ditar a refeição', 'q-ditar'], ['treino', 'q-treino'], ['perfil e ajustes', 'q-ajustes']]).sort((a, b) => b.n - a.n);

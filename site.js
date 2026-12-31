@@ -58,6 +58,18 @@
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; go(); }, { threshold: .25 }).observe(btn);
   });
 
+  // aparelhos: abas com setas do teclado. Quem está num Android começa pela aba do Android
+  document.querySelectorAll('.lp-abas').forEach((bar) => {
+    const tabs = [...bar.querySelectorAll('[role=tab]')];
+    const open = (tab, focus) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) tab.focus();
+    };
+    bar.addEventListener('click', (e) => { const t = e.target.closest('[role=tab]'); if (t) { open(t); if (window.nevyMark) window.nevyMark(t.id); } });
+    bar.addEventListener('keydown', (e) => { const i = tabs.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && i >= 0) { e.preventDefault(); open(tabs[(i + d + tabs.length) % tabs.length], true); } });
+    if (/Android/.test(navigator.userAgent)) open(document.getElementById('aba-android'));
+  });
+
   // demonstração do nevy: só é baixada no toque
   document.querySelectorAll('[data-demo]').forEach((go) => {
     const sec = go.closest('section'), label = go.querySelector('span');
