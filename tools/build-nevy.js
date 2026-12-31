@@ -12,7 +12,7 @@ const page = (s) => s
   .replaceAll('href="nevy-privacidade#site"', 'href="/privacidade#site"').replaceAll('href="nevy-privacidade"', 'href="/privacidade"').replaceAll('href="nevy-termos"', 'href="/termos"')
   .replaceAll('href="nevy-case"', 'href="/case"').replaceAll('href="nevy"', 'href="/"')
   .replaceAll('<link rel="icon" type="image/svg+xml" href="favicon.svg" />', '<link rel="icon" type="image/png" href="/icon.png" />\n    <link rel="apple-touch-icon" href="/icon.png" />')
-  .replace(/(href|src|data-pt|data-en)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
+  .replace(/(href|src|data-src)="(styles|fonts|img|i18n|lenis|lp-|site)/g, '$1="/$2');
 write('index.html', page(read('nevy.html')));
 // o case usa a barra e o rodapé do nevy, sem links para o portfólio no GitHub
 const top = /<header class="nav wrap">[\s\S]*?<\/header>/, foot = /<footer class="wrap">[\s\S]*?<\/footer>/;
@@ -46,7 +46,7 @@ stamp('lp-demo.js', /(')(img\/nevy\/[\w.-]+\.webp)(')/g);
 stamp('i18n-en.js', /(')(img\/nevy\/[\w.-]+\.webp)(')/g); // antes do i18n.js, que leva a impressão deste
 for (const f of ['i18n.js', 'site.js']) stamp(f, /(')((?:i18n-en|lenis\.min|lp-story|lp-demo|lp-demo-alimentos)\.(?:js|css))(?:\?v=\d+)?(')/g);
 for (const f of fs.readdirSync(out).filter((n) => n.endsWith('.html'))) {
-  stamp(f, /((?:src|href|data-pt|data-en)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png|mp4))(?:\?v=\d+)?(")/g);
+  stamp(f, /((?:src|href|data-src)="\/)((?:fonts\/|img\/nevy\/)?[\w.-]+\.(?:js|css|woff2|webp|png|mp4))(?:\?v=\d+)?(")/g);
   stamp(f, /((?:srcset|imagesrcset)="|, )\/?(img\/nevy\/[\w.-]+\.webp)( \d+w)/g);
 }
 const forever = ['/fonts/*', '/img/nevy/*', '/icon.png', ...code.map((f) => '/' + f)].map((p) => `${p}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('');
