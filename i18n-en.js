@@ -24,6 +24,7 @@ window.trEN = {
     'form.ph': 'you@example.com',
     'form.consent': 'I am 18 or older and agree to receive emails about the nevy beta. I can leave the list whenever I want.',
     'form.bad': 'check the email and try again.',
+    'form.accent': 'the email cannot have accents or special characters. Check it and try again.', 'form.many': 'too many tries in a row. Wait a minute and try again.',
     'form.need': 'tick the box to join the list.',
     'form.sending': 'sending…',
     'form.slow': 'checking that you are a person. This can take a few seconds…', 'form.touch': 'tap the box above to confirm you are a person.', 'form.robo': 'the bot check did not respond, and your email was not saved. Try again or open the site in another browser.',

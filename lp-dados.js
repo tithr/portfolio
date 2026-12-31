@@ -37,7 +37,7 @@
     var h = a.getAttribute('href') || '';
     add(acts, a.dataset.lang ? 'idioma-' + a.dataset.lang : 'share' in a.dataset ? 'story' : a.hasAttribute('data-share-toggle') ? 'compartilhar' : h === '#avisar' ? 'botao-lista' : h === '#como' ? 'como-funciona' : /nevy-case/.test(h) ? 'case' : /privacidade$/.test(h) ? 'privacidade' : /termos$/.test(h) ? 'termos' : /wa\.me/.test(h) ? 'whatsapp' : /^mailto/.test(h) ? 'contato' : /github\.com/.test(h) ? 'github' : '');
   }, true);
-  document.addEventListener('focusin', function (e) { if (e.target.id === 'lista-email') add(acts, 'form-comecou'); });
+  document.addEventListener('focusin', function (e) { if (e.target.matches('.lp-form [name=email]')) add(acts, 'form-comecou'); });
 
   // manda o resumo quando a pessoa sai ou troca de app
   document.addEventListener('visibilitychange', function () {

@@ -22,7 +22,7 @@ write('case.html', page(read('nevy-case.html')
   .replace(/<a class="case-more"[\s\S]*?<\/a>/, '')
   .replace(/<a href="\.\/#contato" data-i18n="case\.follow\.cta">[\s\S]*?<\/a>/, '<a href="/#avisar" data-i18n="lp.cta">entrar na lista beta</a>')
   .replace('content="Tiago Rosario" />', 'content="nevy" />')
-  .replace(/( *)<script src="lenis/, '$1<script src="lp-dados.js?v=4" defer></script>\n$1<script src="lenis')));
+  .replace(/( *)<script src="lenis/, '$1<script src="lp-dados.js?v=5" defer></script>\n$1<script src="lenis')));
 write('privacidade.html', page(read('nevy-privacidade.html')));
 write('termos.html', page(read('nevy-termos.html')));
 write('404.html', page(read('nevy-termos.html'))
