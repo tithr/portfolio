@@ -62,7 +62,7 @@
   document.querySelectorAll('[data-demo]').forEach((go) => {
     const sec = go.closest('section'), label = go.querySelector('span');
     const show = (key, pt) => { label.textContent = window.trI18n ? window.trI18n.say(key, pt) : pt; };
-    const css = () => new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'lp-demo.css?v=1'; l.onload = ok; l.onerror = no; document.head.appendChild(l); });
+    const css = () => new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'lp-demo.css?v=2'; l.onload = ok; l.onerror = no; document.head.appendChild(l); });
     go.addEventListener('click', async () => {
       if (go.getAttribute('aria-busy') === 'true') return;
       go.setAttribute('aria-busy', 'true'); show('lp.demo.load', 'carregando…');
