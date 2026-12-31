@@ -84,7 +84,7 @@
 
   // altura do fio em x: cada barriga é uma parábola presa nas pontas. y = 0 é a base da barra
   function wire(x) { var u = (x / (W / swags)) % 1; return sag * 4 * u * (1 - u); }
-  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .6 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 24 + z * 34, r: rnd(0, 6.28), vr: rnd(-1.6, 1.6), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
+  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .6 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 72 + z * 78, r: rnd(0, 6.28), vr: rnd(-2.8, 2.8), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
   function art(w, h, k, paint) { var c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var g = c.getContext('2d'); g.scale(k, k); paint(g); return c; }
   function size(c, h, k) { c.style.top = top + 'px'; c.style.width = W + 'px'; c.style.height = h + 'px'; c.width = Math.round(W * k); c.height = Math.round(h * k); c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); }
 
@@ -137,7 +137,7 @@
         if (P.heap[bin] - low < 1.5) break;
         bin += l < r ? -1 : 1;
       }
-      if (P.heap[bin] > 15) return true;
+      if (P.heap[bin] > 18) return true;
       var s = b.s * 1.05, up = s * .42; dx = Math.max(P.w * .05, Math.min(P.w * .95, bin * 5 + rnd(-2, 2)));
       pile.push({ at: i, bin: bin, dx: dx, dy: edge(P, dx) - P.heap[bin] - s * .24, up: up, s: s, r: b.r % 3.14, to: rnd(-.4, .4), f: Math.cos(t * b.f + b.p), c: b.c, t: t, life: rnd(35, 60) });
       P.heap[bin] += up; return true;
