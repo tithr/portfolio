@@ -79,19 +79,19 @@
   // duas camadas: o céu (fogos e confete) e, por cima, só a faixa do cordão. O que não se mexe é desenhado uma vez
   function layer() { var c = document.createElement('canvas'); c.className = 'lp-festa'; c.setAttribute('aria-hidden', 'true'); main.insertBefore(c, main.firstChild); return c; }
   var strip = layer(), sky = layer(), sx = strip.getContext('2d'), ctx = sky.getContext('2d');
-  var W = 0, H = 0, SH = 0, top = 0, dpr = 1, sdpr = 1, swags = 2, sag = 30, big = false, bulbs = [], digits = [], phones = [], bits = [], fires = [], next = .4, side = 0, wireArt = null, restArt = null, globes = [], pile = [];
+  var W = 0, H = 0, SH = 0, top = 0, dpr = 1, sdpr = 1, swags = 2, sag = 30, big = false, bulbs = [], digits = [], phones = [], bits = [], fires = [], next = .4, side = 0, wireArt = null, restArt = null, globes = [], pile = [], loose = [], scale = 1, sv = 0, slow = 0, at = 0, awake = 0;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
   // altura do fio em x: cada barriga é uma parábola presa nas pontas. y = 0 é a base da barra
   function wire(x) { var u = (x / (W / swags)) % 1; return sag * 4 * u * (1 - u); }
-  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .68 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 72 + z * 78, r: rnd(0, 6.28), vr: rnd(-2.8, 2.8), p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
+  function newBit(any) { var z = Math.random(), P = !any && Math.random() < .68 && phones[Math.random() < .65 ? 0 : 1]; return { x: P ? rnd(P.x, P.x + P.w) : rnd(0, W), y: any ? rnd(0, H) : -rnd(0, 60), z: z, s: 4 + z * 4.5, v: 72 + z * 78, r: rnd(0, 6.28), vr: rnd(-2.8, 2.8), vx: 0, vy: 90, p: rnd(0, 6.28), f: rnd(1.6, 4), c: PAPER[Math.floor(Math.random() * PAPER.length)] }; }
   function art(w, h, k, paint) { var c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var g = c.getContext('2d'); g.scale(k, k); paint(g); return c; }
   function size(c, h, k) { c.style.top = top + 'px'; c.style.width = W + 'px'; c.style.height = h + 'px'; c.width = Math.round(W * k); c.height = Math.round(h * k); c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); }
 
   function layout() {
     var mr = main.getBoundingClientRect(), k = main.offsetWidth / mr.width, native = window.devicePixelRatio || 1; // o body tem zoom: tudo volta para px de layout
     top = nav.getBoundingClientRect().height * k - (mr.top + scrollY) * k;
-    W = main.offsetWidth; H = Math.round((hero.getBoundingClientRect().bottom - mr.top) * k - top + 60); big = W > 900;
+    scale = k; W = main.offsetWidth; H = Math.round((hero.getBoundingClientRect().bottom - mr.top) * k - top + 60); big = W > 900;
     swags = big ? 4 : 2; sag = big ? 34 : 24; SH = big ? 100 : 76;
     dpr = Math.min(native, 1.5); sdpr = Math.min(native, 2);
     size(sky, H, dpr); size(strip, SH, sdpr);
@@ -139,7 +139,7 @@
       }
       if (P.heap[bin] > 18) return true;
       var s = b.s * 1.05, up = s * .42; dx = Math.max(P.w * .05, Math.min(P.w * .95, bin * 5 + rnd(-2, 2)));
-      pile.push({ at: i, bin: bin, dx: dx, dy: edge(P, dx) - P.heap[bin] - s * .24, up: up, s: s, r: b.r % 3.14, to: rnd(-.4, .4), f: Math.cos(t * b.f + b.p), c: b.c, t: t, life: rnd(35, 60) });
+      pile.push({ at: i, bin: bin, base: P.heap[bin], dx: dx, dy: edge(P, dx) - P.heap[bin] - s * .24, up: up, s: s, r: b.r % 3.14, to: rnd(-.4, .4), f: Math.cos(t * b.f + b.p), c: b.c, t: t, z: b.z, life: b.life > 7 ? b.life : rnd(35, 60) });
       P.heap[bin] += up; return true;
     }
     return false;
@@ -176,7 +176,7 @@
     if (still) { // sem movimento: três fogos abertos
       (big ? [[.66, 120, 120, 0, 1], [.94, 170, 100, 1, 1], [.44, 100, 70, 3, .5]] : [[.84, 90, 74, 0, .55], [.3, phones[1].y - 40, 64, 1, .8]]).forEach(function (b, i) { burst(ctx, b[0] * W, b[1], b[2], FIRE[b[3]], 40 + i, .42, b[4]); });
     } else fires.forEach(function (f) { drawFire(f, t); });
-    bits.forEach(function (b) {
+    bits.concat(loose).forEach(function (b) {
       ctx.globalAlpha = (.35 + b.z * .5) * Math.max(0, Math.min(1, b.y / 60)) * Math.max(0, Math.min(1, (H - b.y) / 160));
       if (ctx.globalAlpha > 0) paper(ctx, b.x, b.y, b.s, b.r, Math.cos(t * b.f + b.p), b.c);
     });
@@ -200,11 +200,33 @@
     if (t > next) { launch(t); next = t + rnd(.8, 1.6); }
     fires = fires.filter(function (f) { return t - f.t < f.up + f.dur; });
     pile = pile.filter(function (q) { var keep = t - q.t < q.life; if (!keep) { var h = phones[q.at].heap; h[q.bin] = Math.max(0, h[q.bin] - q.up); } return keep; });
+    scroll(dt); shake(dt, t);
     var wind = Math.sin(t * .2) * 8;
-    for (var i = 0; i < bits.length; i++) {
-      var b = bits[i], before = b.y; b.y += b.v * dt; b.x += (wind + Math.sin(t * b.f * .5 + b.p) * 14) * dt; b.r += b.vr * dt;
-      if (land(b, before, t) || b.y > H || b.x < -20 || b.x > W + 20) bits[i] = newBit(false);
-    }
+    for (var i = 0; i < bits.length; i++) if (move(bits[i], dt, t, wind)) bits[i] = newBit(false);
+    loose = loose.filter(function (b) { return !move(b, dt, t, wind); });
+  }
+  // física da rolagem: o ar não acompanha a página, então o papel fica para trás e depois volta a cair
+  function scroll(dt) {
+    var y = scrollY * scale, v = dt ? Math.max(-2600, Math.min(2600, (y - at) / dt)) : 0; at = y;
+    sv += (v - sv) * Math.min(1, dt * 18); slow += (sv - slow) * Math.min(1, dt * 5);
+    if (Math.abs(sv) > 25) awake = clock + 1.2;
+  }
+  function move(b, dt, t, wind) {
+    var before = b.y, k = Math.min(1, dt * (4.6 - b.z * 1.8)), push = sv * (.2 + b.z * .22);
+    b.vy += (b.v + push - b.vy) * k; b.vx += (wind + Math.sin(t * b.f * .5 + b.p) * (14 + Math.min(90, Math.abs(sv) * .07)) - b.vx) * k;
+    b.y = Math.max(-90, b.y + b.vy * dt); b.x += b.vx * dt; b.r += b.vr * (1 + Math.min(4, Math.abs(b.vy - b.v) / 90)) * dt;
+    return land(b, before, t) || b.y > H || b.x < -20 || b.x > W + 20;
+  }
+  // quando o celular desce de repente (ou para de subir), o que está solto em cima do montinho salta
+  function shake(dt, t) {
+    var lift = slow - sv; if (lift < 160) return;
+    var odds = Math.min(.5, lift / 900 * dt * 9), jump = Math.min(430, 70 + lift * .3);
+    pile = pile.filter(function (q) {
+      var P = phones[q.at], h = P.heap; if (loose.length > 140 || q.base + q.up < h[q.bin] - 4 || Math.random() > odds) return true;
+      h[q.bin] = Math.max(0, h[q.bin] - q.up);
+      loose.push({ x: P.x + q.dx, y: P.y + edge(P, q.dx) - h[q.bin] - 2, z: q.z, s: q.s / 1.05, v: 72 + q.z * 78, vx: rnd(-.45, .45) * jump, vy: -jump * rnd(.45, 1), r: q.r, vr: rnd(-6, 6), p: rnd(0, 6.28), f: rnd(1.6, 4), c: q.c, life: q.life - (t - q.t) });
+      return false;
+    });
   }
 
   function relayout() { layout(); drawSky(clock); drawStrip(clock); }
@@ -220,14 +242,14 @@
   // 30 quadros por segundo bastam, e fora da tela não roda nada
   function loop(ts) {
     id = requestAnimationFrame(loop);
-    if (last && ts - last < 31) return;
+    if (last && ts - last < (clock < awake ? 15 : 31)) return; // rolando, vai a 60 para acompanhar o dedo
     var dt = last ? Math.min(.06, (ts - last) / 1000) : 0;
     last = ts; clock += dt; step(dt, clock); drawSky(clock);
     if (seen.strip && (turn = !turn)) drawStrip(clock); // o cordão balança devagar: metade dos quadros
   }
-  function check() { var on = seen.sky && !document.hidden; if (on && !id) { last = 0; id = requestAnimationFrame(loop); } if (!on && id) { cancelAnimationFrame(id); id = 0; } }
+  function check() { var on = seen.sky && !document.hidden; if (on && !id) { last = 0; at = scrollY * scale; sv = slow = 0; id = requestAnimationFrame(loop); } if (!on && id) { cancelAnimationFrame(id); id = 0; } }
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === sky ? 'sky' : 'strip'] = e.isIntersecting; }); check(); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === sky ? 'sky' : 'strip'] = e.isIntersecting; }); check(); }, { rootMargin: '160px 0px' });
     io.observe(sky); io.observe(strip);
   }
   document.addEventListener('visibilitychange', check);
